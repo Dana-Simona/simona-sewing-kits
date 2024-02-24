@@ -1,12 +1,9 @@
-import LandingPage from "@/components/landingPage/landingPage";
-import TodoPage from "../commons/todoPage/todoPage";
+import Header from "@/commons/header/header";
 
 const Home: React.FC = () => {
     return (
         <>
-            <TodoPage />
-            <LandingPage />
-            Home
+            <Header />
         </>
     )
 }

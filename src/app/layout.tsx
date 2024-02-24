@@ -1,3 +1,5 @@
+import './globals.css';
+
 export const metadata = {
     title: 'Simona Sewing Kits',
     description: 'Simona Sewing Kits',
