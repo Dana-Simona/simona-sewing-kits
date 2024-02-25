@@ -11,8 +11,11 @@ const config: Config = {
         'primaryPink': '#FFC3B0',
         'titleGreen': '#C3E991',
         'selectBlue': '#7B31F5',
-        'selectSecondary': '#BD98FA'
-      }
+        'selectSecondary': '#BD98FA',
+      },
+      zIndex: {
+        '-1': '-1',
+      },
     },
   },
   plugins: [],

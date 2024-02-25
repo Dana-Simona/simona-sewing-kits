@@ -1,14 +1,12 @@
-export { } from './header.css'
+import HeaderActions from './headerActions/headerActions';
 
 const Header: React.FC = () => {
     return (
-        <header className='flex w-full justify-between'>
+        <header className='flex w-full justify-between mt-2'>
             <div>
                 Logo
             </div>
-            <div>
-                actions
-            </div>
+            <HeaderActions />
             <div>
                 Account
             </div>
