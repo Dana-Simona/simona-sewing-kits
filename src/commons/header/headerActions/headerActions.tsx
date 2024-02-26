@@ -17,7 +17,6 @@ const actions: HeaderActionType[] = [
 ]
 
 const HeaderActions: React.FC = () => {
-
     return (
         <div className='flex gap-10'>
             {

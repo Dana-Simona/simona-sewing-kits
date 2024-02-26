@@ -1,8 +1,7 @@
-'use client'
+'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import { HeaderActionType } from '../headerActionsType';
 
@@ -14,25 +13,19 @@ const HeaderAction: React.FC<Props> = ({ actionButton }) => {
     const pathName = usePathname();
 
     return (
-        <AnimatePresence >
-            <Link
-                className='cursor-pointer px-7 pt-0.5 pb-1.5 rounded-3xl w-full'
-                href={actionButton.linkSrc}
-            >
-                <span className='z-20'>
-                    {actionButton.title}
-                </span>
-                {
-                    (pathName === actionButton.linkSrc) ?
-                        <motion.div
-                            className='bg-primaryPink h-8 -z-1 m-[-26px] rounded-3xl'
-                            layoutId='underline'
-                        />
-                        : null
-                }
-            </Link>
-        </AnimatePresence>
-    )
-}
+        <Link
+            className='cursor-pointer px-7 pt-0.5 pb-1.5 rounded-3xl relative flex justify-center'
+            href={actionButton.linkSrc}
+        >
+            <span>{actionButton.title}</span>
+            {pathName === actionButton.linkSrc ? (
+                <motion.div
+                    className='bg-primaryPink h-8 top-0 rounded-3xl absolute w-full -z-1'
+                    layoutId='chosenActionBackground'
+                />
+            ) : null}
+        </Link>
+    );
+};
 
 export default HeaderAction;

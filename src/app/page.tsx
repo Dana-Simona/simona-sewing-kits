@@ -1,11 +1,11 @@
-import Header from "@/commons/header/header";
+import Header from '@/commons/header/header';
 
 const Home: React.FC = () => {
     return (
         <>
             <Header />
         </>
-    )
-}
+    );
+};
 
 export default Home;
