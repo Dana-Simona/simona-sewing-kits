@@ -78,10 +78,6 @@ const config = {
             scale: {
                 '130': '1.3',
             },
-            screens: {
-                'short': { 'raw': '(max-height: 900px)'},
-                'tall': { 'raw': '(min-height: 901px)'},
-            }
         },
     },
     plugins: [require('tailwindcss-animate')],

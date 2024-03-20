@@ -1,33 +1,15 @@
-import TopLeftVideoStepBg from './videoStepBackground/topLeft';
-import BottomLeftVideoStepBg from './videoStepBackground/bottomLeft';
-import VideoStepBackground from './videoStepBackground';
-import TopRightVideoStepBg from './videoStepBackground/topRight';
-import BottomRightVideoStepBg from './videoStepBackground/bottomRight';
-import EdgeVideoStepBg from './videoStepBackground/edge';
-
-const placeholderText =
-    'Thread the twin needle: thread one thread through the machine as you normally would, pull in through the left needle thread the second thread from a bobbin as you normally would, but don’t pull in thorough the top hook of the needles, pull through the right needle';
-
-export const bgClassName = 'absolute'; //TODO: rm and replace
+import VideoStep from './videoStepBackground/videoStep';
+import VideoStepText from './videoStepBackground/videoStepText/videoStepText';
 
 const LandingPage: React.FC = () => {
     return (
-        <div className='w-[100vw] h-[100vh] flex justify-center items-center'>
-            <div className='flex h-[100vh] overflow-hidden'>
-                <div className='w-[100vw]'>
-                    <TopLeftVideoStepBg />
-                    <BottomLeftVideoStepBg />
+        <div className='w-[100vw] h-[100vh] flex justify-center items-center p-5'>
+            <div className='w-[calc(100%-5.5rem-40px)] h-[calc(100%-40px)] bg-[#2F2E2D] rounded-[52px] flex items-center justify-center absolute left-0 ml-[5.5rem] p-7'>
+                <div className='w-full h-full bg-white rounded-3xl'>
+                    <VideoStep />
                 </div>
-                <div className='w-[100vw]'>
-                    <TopRightVideoStepBg />
-                    <BottomRightVideoStepBg />
-                </div>
-                <EdgeVideoStepBg className={`${bgClassName} top-0 w-full`} />
-                <EdgeVideoStepBg className={`${bgClassName} bottom-0 w-full`} />
-                <EdgeVideoStepBg className={`${bgClassName} left-[4.3rem] top-[5vh] rotate-90 origin-bottom-left w-[90vh]`} />
-                <EdgeVideoStepBg className={`${bgClassName} right-0 origin-bottom-right -rotate-90 w-[90vh]`} />
             </div>
-            {/* <div className='bg-slate-700 absolute w-[20vw] h-[20vh] left-10 '></div> */}
+            <VideoStepText />
         </div>
     );
 };
