@@ -1,8 +1,8 @@
-const NextVideoIcon: React.FC = () => {
+const BackToVideosIcon: React.FC = () => {
     return (
         <svg
-            width='19'
-            height='12'
+            width='22'
+            height='15'
             viewBox='0 0 19 12'
             fill='none'
             xmlns='http://www.w3.org/2000/svg'
@@ -15,4 +15,4 @@ const NextVideoIcon: React.FC = () => {
     );
 };
 
-export default NextVideoIcon;
+export default BackToVideosIcon;

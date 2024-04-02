@@ -19,6 +19,9 @@ const config = {
                 titleGreen: '#C3E991',
                 selectBlue: '#7B31F5',
                 selectSecondary: '#BD98FA',
+                blurPink: '#d8a3a3b3',
+                blurGray: '#373737b3',
+                outfitSelected: '#251e16c4',
                 border: 'hsl(var(--border))',
                 input: 'hsl(var(--input))',
                 ring: 'hsl(var(--ring))',
@@ -57,6 +60,8 @@ const config = {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',
                 sm: 'calc(var(--radius) - 4px)',
+                '4xl': '2rem',
+                '5xl': '3rem',
             },
             keyframes: {
                 'accordion-down': {
@@ -76,7 +81,7 @@ const config = {
                 'accordion-up': 'accordion-up 0.2s ease-out',
             },
             scale: {
-                '130': '1.3',
+                '122': '1.22',
             },
         },
     },
