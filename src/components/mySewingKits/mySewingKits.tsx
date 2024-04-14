@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import PlainItem from '@/commons/Items/plainItem';
 import EmptyNewCard from '@/commons/emptyNewCard/emptyNewCard';
-import { allMockItems } from '@/models/interfaces/item';
+import { allMockItems } from '@/models/interfaces/sewingKitItem';
 import { mockUser } from '@/models/interfaces/user';
 import { intersectionBy } from 'lodash';
 
@@ -9,14 +10,15 @@ const MySewingKits: React.FC = () => {
     const userOwnedItems = intersectionBy(allMockItems, currentUserOwnedItemsIds, 'id');
 
     return (
-        <div className='flex'>
+        <div className='flex gap-10 flex-wrap p-11'>
             {userOwnedItems.map((item) => (
                 <PlainItem
-                    item={item}
                     key={item.id}
+                    item={item}
+                    href='/'
                 />
             ))}
-            <EmptyNewCard />
+            <EmptyNewCard href='' />
         </div>
     );
 };

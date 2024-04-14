@@ -5,6 +5,10 @@ const config = {
     content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
     prefix: '',
     theme: {
+        fontFamily: {
+            main: ['"Julius Sans One"', 'sans-serif'],
+            secondary:['"Judson"', 'serif']
+        },
         container: {
             center: true,
             padding: '2rem',

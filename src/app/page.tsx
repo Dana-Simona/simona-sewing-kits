@@ -6,8 +6,8 @@ const Home: React.FC = () => {
     return (
         <>
             {/* <Header /> */}
-            {/* <LandingPage /> */}
-            <MySewingKits />
+            <LandingPage />
+            {/* <MySewingKits /> */}
         </>
     );
 };

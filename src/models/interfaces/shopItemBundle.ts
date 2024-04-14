@@ -1,9 +1,9 @@
 import { Tools } from './tools';
 import { FabricTypes } from '../enums/fabricTypes';
 import { GarmentTypes } from '../enums/garmentTypes';
-import { Item, mockItem1, mockItem2, mockItem3 } from './item';
+import { SewingKitItem, mockItem1, mockItem2, mockItem3 } from './sewingKitItem';
 
-export interface SewingKit {
+export interface ShopItemsBundle {
     id: string;
     title: string;
     toolsNeeded: Tools[];
@@ -22,7 +22,7 @@ export interface SewingKit {
         isModest: boolean;
         collection: string;
     };
-    colors: Item[];
+    colors: SewingKitItem[];
     additionalImagesSrc?: string[];
 }
 

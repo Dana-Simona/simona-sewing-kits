@@ -1,7 +1,7 @@
-import { SewingKit } from '@/models/interfaces/sewingKit';
+import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
 
 interface Props {
-    sewingKitId: SewingKit;
+    sewingKitId: ShopItemsBundle;
     isFavorite: boolean;
 }
 

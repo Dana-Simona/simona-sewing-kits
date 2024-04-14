@@ -1,10 +1,20 @@
+'use client';
+import { motion } from 'framer-motion';
 import { PlusIcon } from 'lucide-react';
 
-const EmptyNewCard: React.FC = () => {
+interface Props {
+    href: string;
+}
+
+const EmptyNewCard: React.FC<Props> = ({ href }) => {
     return (
-        <div className='rounded-3xl w-64 h-80 bg-white border-dashed border-4 border-black flex justify-center items-center'>
+        <motion.a
+            href={href}
+            className='rounded-3xl w-64 h-80 min-w-64 bg-white border-dashed border-4 border-black flex justify-center items-center cursor-pointer'
+            whileHover={{ scale: 1.03 }}
+        >
             <PlusIcon className='w-20 h-20' />
-        </div>
+        </motion.a>
     );
 };
 
