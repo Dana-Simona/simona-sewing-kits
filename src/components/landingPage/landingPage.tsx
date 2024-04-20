@@ -1,24 +1,26 @@
+'use client';
+import { LAPTOP_WIDTH, ScreenLessThanLaptop, ScreenLessThanPhone, ScreenLessThanTablet } from '@/models/utils/mediaQuery';
 import LandingPageActions from './actions/landingPageActions';
 import SignUpButton from './signUp/signUpButton';
 import LandingPageTitle from './title/landingPageTitle';
+import LandingPageActionsPhone from './actions/landingPageActionsPhone';
 
 const LandingPage: React.FC = () => {
+    const isPhone = ScreenLessThanPhone();
+    const isLaptop = typeof window !== 'undefined' ? window.innerWidth < LAPTOP_WIDTH - 300 : false;
+
     return (
-        <div className='w-full h-full md:bg-pink-300 lg:bg-lime-200 sm:bg-purple-400 xl:bg-blue-400 2xl:bg-orange-400'>
-            {/* bg-gradient-to-b from-[#FBE6DA] to-[#F9F3EE] */}
+        <div className='w-[100vw] h-[100vh] bg-gradient-to-b from-[#FBE6DA] to-[#F9F3EE]'>
             <img
                 src='/placeholders/landingPageCharacter.png'
-                className='w-[45%] fixed right-[4vw] z-0 bottom-0'
+                className='h-full fixed right-[4vw] z-0 bottom-0 object-cover '
             />
             <div className='flex items-center z-10 relative'>
                 <LandingPageTitle />
-                <SignUpButton />
+                {!isLaptop && <SignUpButton />}
             </div>
-            <LandingPageActions />
-            {/* <img
-                src='/figmaRefs/landingPage.png'
-                className='fixed top-0 left-0 w-full h-full opacity-15'
-            /> */}
+            {isLaptop && <SignUpButton />}
+            {isPhone ? <LandingPageActionsPhone /> : <LandingPageActions />}
         </div>
     );
 };

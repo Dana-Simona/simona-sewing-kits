@@ -5,9 +5,14 @@ const config = {
     content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
     prefix: '',
     theme: {
+        screens: {
+            phone: { max: '700px' },
+            tablet: { max: '800px' },
+            laptop: { max: '1550px' },
+        },
         fontFamily: {
             main: ['"Julius Sans One"', 'sans-serif'],
-            secondary:['"Judson"', 'serif']
+            secondary: ['"Judson"', 'serif'],
         },
         container: {
             center: true,

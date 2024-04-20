@@ -27,10 +27,10 @@ const ActionExploreMore: React.FC<Props> = ({ className, imgSrc }) => {
                     width='534.6'
                     height='413.6'
                     filterUnits='userSpaceOnUse'
-                    color-interpolation-filters='sRGB'
+                    colorInterpolationFilters='sRGB'
                 >
                     <feFlood
-                        flood-opacity='0'
+                        floodOpacity='0'
                         result='BackgroundImageFix'
                     />
                     <feColorMatrix

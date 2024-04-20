@@ -27,10 +27,10 @@ const ActionFreeSewingPattern: React.FC<Props> = ({ className, imgSrc }) => {
                     width='433.366'
                     height='303'
                     filterUnits='userSpaceOnUse'
-                    color-interpolation-filters='sRGB'
+                    colorInterpolationFilters='sRGB'
                 >
                     <feFlood
-                        flood-opacity='0'
+                        floodOpacity='0'
                         result='BackgroundImageFix'
                     />
                     <feColorMatrix
