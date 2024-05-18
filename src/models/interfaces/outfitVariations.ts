@@ -5,6 +5,6 @@ export interface OutfitVariations {
     itemId: string;
     color: BasicColors;
     pngSrc: string;
-    x: number; //position on the model
+    x: number;
     y: number;
 }

@@ -1,5 +1,5 @@
 'use client';
-import { LAPTOP_WIDTH, ScreenLessThanLaptop, ScreenLessThanPhone, ScreenLessThanTablet } from '@/models/utils/mediaQuery';
+import { LAPTOP_WIDTH, ScreenLessThanPhone } from '@/models/utils/mediaQuery';
 import LandingPageActions from './actions/landingPageActions';
 import SignUpButton from './signUp/signUpButton';
 import LandingPageTitle from './title/landingPageTitle';

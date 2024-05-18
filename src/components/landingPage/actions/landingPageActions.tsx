@@ -19,10 +19,11 @@ const LandingPageActions: React.FC = () => {
     const MoreThanLaptop = typeof window && window.innerWidth >= LAPTOP_WIDTH;
 
     return (
-        <div className='relative w-fit'>
+        <div className='relative w-fit'
+            style={{ height: MoreThanLaptop ? '70vh' : 'auto' }}>
             <>
                 <motion.div
-                    className='relative'
+                    className='relative z-20'
                     animate={MoreThanLaptop ? { x: 0 } : { x: 100 }}
                 >
                     <ActionExploreMore
@@ -30,8 +31,9 @@ const LandingPageActions: React.FC = () => {
                         imgSrc='/placeholders/outfitPic2.jpg'
                     />
                     <Link
-                        href='/'
-                        className='bg-primaryPink w-72 h-14 items-center flex justify-center rounded-full text-4xl font-secondary absolute left-[28rem] top-[12.5rem]'
+                        href='/sewingKits'
+                        className='bg-primaryPink w-72 h-14 items-center flex justify-center 
+                        rounded-full text-4xl font-secondary absolute left-[28rem] top-[12.5rem]'
                     >
                         {EXPLORE}
                     </Link>
@@ -60,7 +62,7 @@ const LandingPageActions: React.FC = () => {
                         imgSrc='/placeholders/outfitPic3.jpg'
                     />
                     <Link
-                        href='/'
+                        href='/outfitBuilder'
                         className='w-[17rem] h-14 items-center text-center flex justify-center rounded-full text-4xl font-secondary'
                     >
                         <OutfitBuilderButton className='absolute bottom-[-3rem] left-[2.5rem] scale-125' />
@@ -69,7 +71,8 @@ const LandingPageActions: React.FC = () => {
                     </Link>
                     <Link
                         href='/'
-                        className='bg-primaryPink w-[17rem] h-14 items-center text-center flex justify-center rounded-full text-4xl font-secondary absolute right-[5rem] bottom-[-3.7rem]'
+                        className='bg-primaryPink w-[17rem] h-14 items-center text-center flex justify-center 
+                        rounded-full text-4xl font-secondary absolute right-[5rem] bottom-[-3.7rem]'
                     >
                         {FIND_OUTFITS}
                     </Link>
