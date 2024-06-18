@@ -5,7 +5,7 @@ export const metadata = {
     description: 'Simona Sewing Kits',
 }
 
-const RootLayout = ({ children, }: { children: React.ReactNode }) => {
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
     return (
         <html lang="en">
             <body className='bg-backgroundMain'>{children}</body>
