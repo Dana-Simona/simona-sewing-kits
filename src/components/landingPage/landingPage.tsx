@@ -10,12 +10,6 @@ const LandingPage: React.FC = () => {
     const isPhone = ScreenLessThanPhone();
     const isLaptop = typeof window !== 'undefined' ? window.innerWidth < LAPTOP_WIDTH - 300 : false;
 
-    // console.log('DB_USER:', process.env.NEXT_PUBLIC_DB_USER);
-    // console.log('DB_PASSWORD:', process.env.NEXT_PUBLIC_DB_PASSWORD);
-    // console.log('DB_HOST:', process.env.NEXT_PUBLIC_DB_HOST);
-    // console.log('DB_PORT:', process.env.NEXT_PUBLIC_DB_PORT);
-    // console.log('DB_NAME:', process.env.NEXT_PUBLIC_DB_NAME);
-
     useEffect(() => {
         const getData = async () => {
             try {
