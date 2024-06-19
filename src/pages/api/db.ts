@@ -1,15 +1,28 @@
-import NextAuth from "next-auth"
-import GithubProvider from "next-auth/providers/github"
+// pages/api/db.ts
+import { NextApiRequest, NextApiResponse } from 'next';
+const { Client } = require('pg');
 
-export const authOptions = {
-    // Configure one or more authentication providers
-    providers: [
-        GithubProvider({
-            clientId: process.env.GITHUB_ID as string,
-            clientSecret: process.env.GITHUB_SECRET as string,
-        }),
-        // ...add more providers here
-    ],
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+    const client = new Client({
+        user: process.env.NEXT_PUBLIC_DB_USER,
+        password: String(process.env.NEXT_PUBLIC_DB_PASSWORD),
+        host: process.env.NEXT_PUBLIC_DB_HOST,
+        port: parseInt(process.env.NEXT_PUBLIC_DB_PORT || '5432', 10),
+        database: process.env.NEXT_PUBLIC_DB_NAME,
+    });
+
+    try {
+        await client.connect();
+        console.log('Connected to PostgreSQL database');
+
+        const result = await client.query('SELECT * FROM users');
+        console.log('Query result:', result.rows);
+
+        res.status(200).json(result.rows);
+    } catch (err: any) {
+        console.error('Error connecting to PostgreSQL database', err);
+        res.status(500).json({ error: 'Error connecting to PostgreSQL database', details: err.message });
+    } finally {
+        await client.end();
+    }
 }
-
-export default NextAuth(authOptions)
