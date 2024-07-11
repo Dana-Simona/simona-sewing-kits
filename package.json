@@ -23,7 +23,8 @@
     "react-player": "^2.15.1",
     "shadcn-ui": "^0.2.3",
     "tailwind-merge": "^2.2.1",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "two.js": "^0.8.14"
   },
   "devDependencies": {
     "@types/lodash": "^4.17.0",
