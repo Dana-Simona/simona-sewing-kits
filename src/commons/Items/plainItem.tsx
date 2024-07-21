@@ -5,17 +5,16 @@ import Link from 'next/link';
 
 interface Props {
     item: SewingKitItem;
-    href: string;
     className?: string;
 }
 
-const PlainItem: React.FC<Props> = ({ item, className, href }) => {
+const PlainItem: React.FC<Props> = ({ item, className }) => {
     return (
         <motion.div
-            className={`rounded-3xl w-64 h-80 cursor-pointer overflow-hidden relative ${className}`}
+            className={`rounded-3xl w-96 h-[35rem] cursor-pointer overflow-hidden relative min-w-64 min-h-80 ${className}`}
             whileHover={{ boxShadow: '-1px 1px 20px 7px #97828261' }}
         >
-            <Link href={href}>
+            <Link href={item.src}>
                 <img
                     src={item.src}
                     className='w-full h-full object-cover z-10 absolute top-0'
