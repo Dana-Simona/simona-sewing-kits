@@ -1,26 +1,24 @@
 'use client';
 import { interpolate } from 'flubber';
-import React, { useState, SVGProps, useRef, useEffect } from 'react';
-import { motion, animate } from 'framer-motion';
-import { SvgMorphInfo } from '../interfaces/svgMorphInfo';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, animate, SVGMotionProps } from 'framer-motion';
+import { SvgMorphType } from '../interfaces/svgMorphInfo';
 
-interface ComponentProps {
-	pathsInfo: SvgMorphInfo[];
+interface Props extends SVGMotionProps<SVGPathElement> {
+	pathsInfo: SvgMorphType;
 }
 
-type Props = ComponentProps & SVGProps<SVGPathElement>;
-
-const SVGMorph: React.FC<Props> = ({ pathsInfo, fill }) => {
+const SVGMorph: React.FC<Props> = ({ pathsInfo, ...props }) => {
 	const ref = useRef(null);
 	const [pathIndex, setPathIndex] = useState<number>(0);
 
-	const paths = pathsInfo.map((pathInfo) => pathInfo.path);
+	const paths = typeof pathsInfo !== 'string' ? pathsInfo.map((pathInfo) => pathInfo.path) : [];
 
 	useEffect(() => {
-		if (pathIndex + 1 !== paths.length) {
+		if (typeof pathsInfo !== 'string' && pathIndex + 1 < paths.length) {
 			animate(0, 1, {
-				duration: pathsInfo[pathIndex].duration ?? 1,
-				ease: pathsInfo[pathIndex].ease ?? 'easeInOut',
+				duration: pathsInfo[pathIndex]?.duration ?? 1,
+				ease: pathsInfo[pathIndex]?.ease ?? 'easeInOut',
 				onUpdate: (latest) => {
 					const interpolator = interpolate(paths[pathIndex], paths[pathIndex + 1]);
 					const targetPath = interpolator(latest);
@@ -30,13 +28,13 @@ const SVGMorph: React.FC<Props> = ({ pathsInfo, fill }) => {
 				onComplete: () => setPathIndex(pathIndex + 1),
 			});
 		}
-	}, [pathIndex]);
+	}, [pathIndex, pathsInfo]);
 
 	useEffect(() => {
 		setPathIndex(0);
 	}, [pathsInfo]);
 
-	return <motion.path fill={fill} d={paths[0]} ref={ref} />;
+	return <motion.path {...props} d={typeof pathsInfo === 'string' ? pathsInfo : paths[0]} ref={ref} />;
 };
 
 export default SVGMorph;

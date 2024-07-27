@@ -5,3 +5,5 @@ export interface SvgMorphInfo {
 	duration?: number;
 	ease?: Easing | Easing[] | undefined;
 }
+
+export type SvgMorphType = SvgMorphInfo[] | string;
