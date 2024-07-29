@@ -1,23 +1,25 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { motion, useAnimation, Variants } from 'framer-motion';
 
-import FavoritableItemCard from './favoritableItemCard';
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
 import {
 	FavoritableAnimation_hover,
 	FavoritableAnimation_leaveHover,
 	favoritableCardBase,
 } from '@/models/paths/favoritableCard';
-import FullHeartIcon from '@/assets/icons/favoriteHeart/fullHeartIcon';
 import HeartIcon from '@/assets/icons/favoriteHeart/heartIcon';
-import { useState } from 'react';
 import { SvgMorphType } from '@/models/interfaces/svgMorphInfo';
+import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import FullHeartIcon from '@/assets/icons/favoriteHeart/fullHeartIcon';
+
+import FavoritableItemCard from './favoritableItemCard';
 
 interface Props {
 	item: SewingKitItem;
 	isFavorite: boolean;
 	className?: string;
+	handleLikeToggle: (itemId: string) => void;
 }
 
 const variants: Variants = {
@@ -33,15 +35,12 @@ const variants: Variants = {
 	},
 };
 
-const FavoritableItem: React.FC<Props> = ({ item, className }) => {
-	const [currentAnimationPath, setCurrentAnimationPath] = useState<SvgMorphType>(favoritableCardBase);
+const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, className }) => {
 	const controls = useAnimation();
-
-	const [isFavorite, setISFavorite] = useState<boolean>(false);
+	const [currentAnimationPath, setCurrentAnimationPath] = useState<SvgMorphType>(favoritableCardBase);
 
 	const handleLikeClick = () => {
-		// setCurrentAnimationPath(FavoritableAnimation_like);
-		setISFavorite((prev) => !prev);
+		handleLikeToggle(item.id);
 		controls.start(variants.favorClick);
 	};
 

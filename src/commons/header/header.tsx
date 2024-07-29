@@ -1,3 +1,4 @@
+import Account from './account';
 import HeaderActions from './headerActions/headerActions';
 
 const Header: React.FC = () => {
@@ -9,7 +10,7 @@ const Header: React.FC = () => {
             </div>
             <HeaderActions />
             <div>
-                Account
+                <Account/>
             </div>
         </header>
     )

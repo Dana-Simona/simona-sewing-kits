@@ -30,7 +30,7 @@ VALUES
         'user1',
         'John Doe',
         'john@example.com',
-        '{"favorite1", "favorite2", "favorite3"}',
+        '{"kit1", "kit2", "kit3"}',
         '{"item1", "item2", "item3"}',
         '{"tool1", "tool2", "tool3"}'
     ),
@@ -38,7 +38,7 @@ VALUES
         'user2',
         'Jane Smith',
         'jane@example.com',
-        '{"favorite4", "favorite5", "favorite6"}',
+        '{"kit1", "kit5", "kit2"}',
         '{"item4", "item5", "item6"}',
         '{"tool4", "tool5", "tool6"}'
     ),
