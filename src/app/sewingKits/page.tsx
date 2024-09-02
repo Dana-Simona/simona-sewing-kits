@@ -1,7 +1,7 @@
 import Header from '@/commons/header/header';
 
 import Banner from './content/banner';
-import Filter from './content/filter';
+import Filter from './content/filter/filter';
 import SewingKitsItems from './content/sewingKitsItems';
 import CustomPagination from '@/commons/pagination/customPagination';
 
@@ -12,9 +12,7 @@ const sewingKits: React.FC = () => {
 			<div className='w-full flex flex-col items-center gap-5 mt-5'>
 				<Banner />
 				<Filter />
-				<CustomPagination />
 				<SewingKitsItems />
-				<CustomPagination />
 			</div>
 		</>
 	);

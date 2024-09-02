@@ -3,17 +3,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { motion, useAnimation, Variants } from 'framer-motion';
 
-import {
-	FavoritableAnimation_hover,
-	FavoritableAnimation_leaveHover,
-	favoritableCardBase,
-} from '@/models/paths/favoritableCard';
-import HeartIcon from '@/assets/icons/favoriteHeart/heartIcon';
 import { SvgMorphType } from '@/models/interfaces/svgMorphInfo';
 import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
-import FullHeartIcon from '@/assets/icons/favoriteHeart/fullHeartIcon';
+import { favoritableCardBase } from '@/models/paths/favoritableCard';
 
 import FavoritableItemCard from './favoritableItemCard';
+import HeartButton from './heartButton';
 
 interface Props {
 	item: SewingKitItem;
@@ -45,24 +40,23 @@ const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, 
 	};
 
 	return (
-		<>
+		<div
+			className='flex items-center justify-center transition-transform
+		'
+		>
+			{/* 
+laptop:scale-1
+		tablet:scale-[0.9]
+		1020:scale-[0.7]
+		phone:scale-[0.5] */}
+
 			<motion.div className={`rounded-4xl w-fit h-fit cursor-pointer overflow-hidden relative ${className}`}>
-				<div
-					className='absolute w-16 h-16 z-10 hover:scale-122 transition-transform ease-out'
-					onMouseEnter={() => setCurrentAnimationPath(FavoritableAnimation_hover)}
-					onMouseLeave={() => setCurrentAnimationPath(FavoritableAnimation_leaveHover)}
-					onClick={handleLikeClick}
-				>
-					<div className='absolute w-10 h-10 bg-zinc-300 top-3 left-2 rounded-full blur-sm z-0' />
-					<motion.div
-						className='rounded-full bg-white w-10 h-10 absolute flex items-center justify-center top-2 left-2 z-10'
-						variants={variants}
-						initial='initial'
-						animate={controls}
-					>
-						{isFavorite ? <FullHeartIcon /> : <HeartIcon />}
-					</motion.div>
-				</div>
+				<HeartButton
+					handleLikeToggle={handleLikeClick}
+					isFavorite={isFavorite}
+					setCurrentAnimationPath={setCurrentAnimationPath}
+					controls={controls}
+				/>
 				<Link href={item.src}>
 					<FavoritableItemCard
 						paths={currentAnimationPath}
@@ -71,7 +65,7 @@ const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, 
 					/>
 				</Link>
 			</motion.div>
-		</>
+		</div>
 	);
 };
 

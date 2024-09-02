@@ -5,9 +5,9 @@ import { useSession } from 'next-auth/react';
 
 import { User } from '@/models/interfaces/user';
 import useFetchData from '@/models/utils/getData';
-import FavorableItem from '@/commons/Items/favoritableItem';
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
 import useUpdateData from '@/models/utils/updateData';
+import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import FavoritableItem from '@/commons/Items/favoritableItem/favoritableItem';
 
 const SewingKitsItems: React.FC = () => {
 	const { data: session } = useSession();
@@ -26,7 +26,7 @@ const SewingKitsItems: React.FC = () => {
 
 			updateData(userName, { ...updatedItem, favorites: updatedFavorites });
 
-			return updatedFavorites
+			return updatedFavorites;
 		});
 	};
 
@@ -37,15 +37,22 @@ const SewingKitsItems: React.FC = () => {
 	}, [currentUser, userName]);
 
 	return (
-		<div className='flex gap-16 px-36 w-full flex-wrap items-center justify-center'>
-			{sewingKitItems?.map((kitItem) => (
-				<FavorableItem
-					item={kitItem}
-					isFavorite={!!userFavorites?.some((favor) => favor === kitItem.id)}
-					handleLikeToggle={handleLikeToggle}
-					key={kitItem.id}
-				/>
-			))}
+		<div className='flex px-[10vw] w-full items-center justify-center'>
+			<div
+				className='grid gap-y-20 w-full grid-cols-3'
+			>
+				{/* pc: grid-cols-3
+			laptop:grid-cols-2 
+			tablet:gap-y-0 */}
+				{sewingKitItems?.map((kitItem) => (
+					<FavoritableItem
+						item={kitItem}
+						isFavorite={!!userFavorites?.some((favor) => favor === kitItem.id)}
+						handleLikeToggle={handleLikeToggle}
+						key={kitItem.id}
+					/>
+				))}
+			</div>
 		</div>
 	);
 };

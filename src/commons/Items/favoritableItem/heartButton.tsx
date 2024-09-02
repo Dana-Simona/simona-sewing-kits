@@ -1,0 +1,59 @@
+'use client';
+import Link from 'next/link';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { AnimationControls, motion, useAnimation, Variants } from 'framer-motion';
+
+import {
+	FavoritableAnimation_hover,
+	FavoritableAnimation_leaveHover,
+	favoritableCardBase,
+} from '@/models/paths/favoritableCard';
+import HeartIcon from '@/assets/icons/favoriteHeart/heartIcon';
+import { SvgMorphType } from '@/models/interfaces/svgMorphInfo';
+import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import FullHeartIcon from '@/assets/icons/favoriteHeart/fullHeartIcon';
+
+import FavoritableItemCard from './favoritableItemCard';
+
+interface Props {
+	handleLikeToggle: () => void;
+	isFavorite: boolean;
+	setCurrentAnimationPath: Dispatch<SetStateAction<SvgMorphType>>;
+	controls: AnimationControls;
+}
+
+const variants: Variants = {
+	initial: {
+		scale: 1,
+	},
+	favorClick: {
+		scale: [1.2, 1],
+		rotate: [360, 0],
+		transition: {
+			type: 'spring',
+		},
+	},
+};
+
+const HeartButton: React.FC<Props> = ({ handleLikeToggle, isFavorite, setCurrentAnimationPath, controls }) => {
+	return (
+		<div
+			className='absolute w-16 h-16 z-10 hover:scale-122 transition-transform ease-out'
+			onMouseEnter={() => setCurrentAnimationPath(FavoritableAnimation_hover)}
+			onMouseLeave={() => setCurrentAnimationPath(FavoritableAnimation_leaveHover)}
+			onClick={handleLikeToggle}
+		>
+			<div className='absolute w-10 h-10 bg-zinc-300 top-3 left-2 rounded-full blur-sm z-0' />
+			<motion.div
+				className='rounded-full bg-white w-10 h-10 absolute flex items-center justify-center top-2 left-2 z-10'
+				variants={variants}
+				initial='initial'
+				animate={controls}
+			>
+				{isFavorite ? <FullHeartIcon /> : <HeartIcon />}
+			</motion.div>
+		</div>
+	);
+};
+
+export default HeartButton;
