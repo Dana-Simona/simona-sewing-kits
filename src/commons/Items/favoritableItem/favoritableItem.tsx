@@ -41,16 +41,17 @@ const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, 
 
 	return (
 		<div
-			className='flex items-center justify-center transition-transform
+			className='flex w-full items-center justify-center transition-transform
 		'
 		>
-			{/* 
-laptop:scale-1
-		tablet:scale-[0.9]
-		1020:scale-[0.7]
-		phone:scale-[0.5] */}
-
-			<motion.div className={`rounded-4xl w-fit h-fit cursor-pointer overflow-hidden relative ${className}`}>
+			{/* laptop:scale-1
+			1020:scale-[0.7]
+			phone:scale-[0.5] */}
+			{/* <div className='bg-black aspect-[10/13] w-[47vw] rounded-md flex justify-center items-center'>
+			</div> */}
+			<motion.div
+				className={`rounded-4xl aspect-[10/13] w-[47vw] cursor-pointer overflow-hidden relative ${className}`}
+			>
 				<HeartButton
 					handleLikeToggle={handleLikeClick}
 					isFavorite={isFavorite}

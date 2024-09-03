@@ -1,0 +1,13 @@
+interface Props {
+	fill?: string;
+}
+
+const HomeIcon: React.FC<Props> = ({ fill }) => {
+	return (
+		<svg width='30' height='27' viewBox='0 0 30 27' fill='none' xmlns='http://www.w3.org/2000/svg'>
+			<path d='M15 0L0 11.25H3.75V26.25H11.25V18.75H18.75V26.25H26.25V11.1375L30 11.25L15 0Z' fill={fill ?? 'black'} />
+		</svg>
+	);
+};
+
+export default HomeIcon;

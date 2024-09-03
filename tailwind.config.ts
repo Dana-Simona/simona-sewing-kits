@@ -6,11 +6,9 @@ const config = {
 	prefix: '',
 	theme: {
 		screens: {
-			phone: '0',
-			tablet: '700px',
-			laptop: '1200px',
-            pc: '1550px',
-			'1020': '1020px',
+			tablet: '768px',
+			laptop: '1024px',
+			pc: '1440px',
 		},
 		fontFamily: {
 			main: ['"Julius Sans One"', 'sans-serif'],

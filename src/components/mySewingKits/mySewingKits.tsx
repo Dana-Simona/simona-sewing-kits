@@ -15,7 +15,7 @@ const MySewingKits: React.FC = () => {
                 <PlainItem
                     key={item.id}
                     item={item}
-                    href='/'
+                    // href='/'
                 />
             ))}
             <EmptyNewCard href='' />

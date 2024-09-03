@@ -37,13 +37,14 @@ const SewingKitsItems: React.FC = () => {
 	}, [currentUser, userName]);
 
 	return (
-		<div className='flex px-[10vw] w-full items-center justify-center'>
+		<div
+			className='flex w-full items-center justify-center
+		'
+		>
 			<div
-				className='grid gap-y-20 w-full grid-cols-3'
+				className='grid gap-y-2 w-full grid-cols-2 transition-[margin]
+				laptop:grid-cols-3 laptop:gap-5 laptop:mx-[10vw]'
 			>
-				{/* pc: grid-cols-3
-			laptop:grid-cols-2 
-			tablet:gap-y-0 */}
 				{sewingKitItems?.map((kitItem) => (
 					<FavoritableItem
 						item={kitItem}
