@@ -18,7 +18,7 @@ const actions: HeaderActionType[] = [
 
 const HeaderActions: React.FC = () => {
     return (
-        <div className='flex gap-10'>
+        <div className='hidden gap-10 laptop:flex justify-center p-3'>
             {
                 actions.map(action => (
                     <HeaderAction

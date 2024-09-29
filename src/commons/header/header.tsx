@@ -5,6 +5,7 @@ import PhoneHeader from './phoneHeader/phoneHeader';
 const Header: React.FC = () => {
 	return (
 		<>
+			<HeaderActions />
 			<PhoneHeader />
 		</>
 	);

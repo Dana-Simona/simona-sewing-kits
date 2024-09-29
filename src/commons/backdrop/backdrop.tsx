@@ -6,7 +6,7 @@ import { PropsWithChildren } from 'react';
 interface Props {
     isOpen: boolean;
     text: string;
-    expandPoint: {
+    expandPoint?: {
         x: number;
         y: number;
     };
@@ -21,7 +21,7 @@ const maxView = screenHeight > screenWidth ? screenHeight : screenWidth;
 
 const Backdrop: React.FC<PropsWithChildren<Props>> = ({ expandPoint, isOpen, onClick, text, children }) => {
     const variants: Variants = {
-        init: { width: maxView * 2, height: maxView * 2, scale: 0, borderRadius: '50%', x: expandPoint.x, y: expandPoint.y },
+        init: { width: maxView * 2, height: maxView * 2, scale: 0, borderRadius: '50%', x: expandPoint?.x ?? 0, y: expandPoint?.y ?? 0 },
         full: { scale: 1, transition: { duration: 0.5, ease: 'easeIn' } },
         exit: { scale: 0, transition: { duration: 0.5, ease: 'easeOut' } },
     };

@@ -28,6 +28,7 @@ const config = {
 				titleGreen: '#C3E991',
 				selectBlue: '#7B31F5',
 				selectSecondary: '#BD98FA',
+				unselected: '#9A8781',
 				blurPink: '#d8a3a3b3',
 				blurGray: '#373737b3',
 				outfitSelected: '#251e16c4',

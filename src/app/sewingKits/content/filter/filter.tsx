@@ -1,18 +1,15 @@
-import { ChevronRight } from 'lucide-react';
-import FilterBackdrop from './filterBackdrop';
-
-const ALL_SEWING_KITS = 'Filter by...';
+'use client';
+import { useState } from 'react';
+import FilterButton from './filterButton';
+import FilterScreen from './filterScreen/filterScreen';
 
 const Filter: React.FC = () => {
+	const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>();
 	return (
-		<div className='sticky top-3 z-20 flex items-center justify-center'>
-			<button className='w-fit px-5 py-3 bg-primaryPink rounded-full 
-			flex items-center justify-center z-50 absolute'>
-				<span className='text-lg'>{ALL_SEWING_KITS.toUpperCase()}</span>
-				<ChevronRight />
-			</button>
-			<FilterBackdrop />
-		</div>
+		<>
+			{/* <FilterButton setIsFiltersOpen={setIsFiltersOpen} />
+			{isFiltersOpen && <FilterScreen />} */}
+		</>
 	);
 };
 
