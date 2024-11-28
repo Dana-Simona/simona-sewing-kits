@@ -1,14 +1,18 @@
 import type { Config } from 'tailwindcss';
 
+export const TABLET_WIDTH = 768;
+export const LAPTOP_WIDTH = 1024;
+export const DESKTOP_WIDTH = 1920;
+
 const config = {
 	darkMode: ['class'],
 	content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
 	prefix: '',
 	theme: {
 		screens: {
-			tablet: '768px',
-			laptop: '1024px',
-			pc: '1440px',
+			tablet: `${TABLET_WIDTH}px`,
+			laptop: `${LAPTOP_WIDTH}px`,
+			pc: `${DESKTOP_WIDTH}px`,
 		},
 		fontFamily: {
 			main: ['"Julius Sans One"', 'sans-serif'],

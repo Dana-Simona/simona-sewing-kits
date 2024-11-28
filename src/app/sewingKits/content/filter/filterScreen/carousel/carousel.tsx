@@ -1,49 +1,86 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-import { StyleItem, styleItems } from './walkAnimationIntervals';
 import CarouselButton from './carouselButton';
-import StyleChips from './styleChips';
+import CarouselItem from './carouselItem/carouselItem';
+import { StyleItem, styleItems } from './walkAnimationIntervals';
+import { ScreenMoreThanLaptop } from '@/models/utils/mediaQuery';
+
+const PHONE_ITEM_COUNT = 3;
+const LAPTOP_ITEM_COUNT = 5;
 
 const Carousel: React.FC = () => {
-	const numOfVisibleItems = 3;
-	const startingItems = styleItems.slice(0, numOfVisibleItems);
+	const isLaptop = ScreenMoreThanLaptop();
 
-	const [currentItemsShowing, setCurrentItemsShowing] = useState<StyleItem[]>(startingItems);
-	const [selectedStyles, setSelectedStyles] = useState<string[]>([]);
+	const [itemCount, setItemCount] = useState<number>(isLaptop ? LAPTOP_ITEM_COUNT : PHONE_ITEM_COUNT);
 
-	const setSelection = (styleName: string) => {
-		setSelectedStyles((prev) =>
-			prev.some((selected) => selected === styleName)
-				? prev.filter((selected) => selected !== styleName)
-				: [...prev, styleName]
+	const startingItems = styleItems.slice(0, itemCount);
+
+	const [selectedStyles, setSelectedStyles] = useState<StyleItem[]>([]);
+	const [currentItems, setCurrentItems] = useState<StyleItem[]>(startingItems);
+	const [areImagesLoaded, setAreImagesLoaded] = useState(false);
+
+	const preloadImages = () => {
+		const promises = styleItems.map(
+			(item) =>
+				new Promise<void>((resolve) => {
+					const img = new Image();
+					img.src = item.src;
+					img.onload = () => resolve();
+					img.onerror = () => resolve();
+				})
 		);
+
+		Promise.allSettled(promises).then(() => {
+			setAreImagesLoaded(true);
+		});
 	};
 
+	useEffect(() => {
+		preloadImages();
+	}, []);
+
+	useEffect(() => {
+		const newItemCount = isLaptop ? LAPTOP_ITEM_COUNT : PHONE_ITEM_COUNT;
+		setItemCount(newItemCount);
+		setCurrentItems(styleItems.slice(0, newItemCount));
+	}, [isLaptop]);
+
 	const onClickRight = () => {
-		const nextItemsStartIndex: number =
-			styleItems.findIndex((item) => item?.src === currentItemsShowing[numOfVisibleItems - 1]?.src) + 1;
+		if (!areImagesLoaded) return;
 
-		const rotationOfItemsUntilTheEnd = styleItems.slice(nextItemsStartIndex, styleItems.length);
-		const rotationOfItemsFromTheStart = styleItems.slice(0, nextItemsStartIndex);
-		const rotationOfAllTheItems = [...rotationOfItemsUntilTheEnd, ...rotationOfItemsFromTheStart];
+		const lastVisibleItemIndex = currentItems[itemCount - 1]?.src;
+		const nextStartIndex = styleItems.findIndex((item) => item?.src === lastVisibleItemIndex) + 1;
 
-		setCurrentItemsShowing(rotationOfAllTheItems.slice(0, numOfVisibleItems));
+		const itemsAfterCurrent = styleItems.slice(nextStartIndex, styleItems.length - 1);
+		const itemsFromStart = styleItems.slice(0, nextStartIndex);
+		const itemsFromStartToCurrent = [...itemsAfterCurrent, ...itemsFromStart];
+		const nextBatch = itemsFromStartToCurrent.slice(0, itemCount - 1);
+		const allRotatedItems = [...currentItems,...itemsFromStartToCurrent, ...nextBatch];
+		
+		let rotationIndex = 0;
+
+		const rotateItems = setInterval(() => {
+			setCurrentItems(allRotatedItems.slice(rotationIndex, rotationIndex + itemCount));
+			rotationIndex++;
+			if (rotationIndex + itemCount > allRotatedItems.length) {
+				clearInterval(rotateItems);
+				rotationIndex = 0;
+			}
+		}, 100);
 	};
 
 	return (
-		<div className='flex justify-center items-center w-full '>
+		<div className='relative flex justify-center items-center w-[29rem]'>
 			<CarouselButton onClick={onClickRight} />
 			<div className='flex justify-between mt-5'>
-				{currentItemsShowing.map((style) => (
-					<div key={style.src} className='flex flex-col items-center'>
-						<img src={style.src} className='w-full' />
-						<StyleChips
-							styleName={style.name}
-							isSelected={selectedStyles.some((selected) => selected === style.name)}
-							setIsSelected={() => setSelection(style.name)}
-						/>
-					</div>
+				{currentItems.map((style) => (
+					<CarouselItem
+						selectedStyles={selectedStyles}
+						setSelectedStyles={setSelectedStyles}
+						style={style}
+						key={style.src}
+					/>
 				))}
 			</div>
 			<CarouselButton right onClick={onClickRight} />

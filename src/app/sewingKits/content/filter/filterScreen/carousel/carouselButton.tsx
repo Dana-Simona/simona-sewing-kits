@@ -11,8 +11,8 @@ const CarouselButton: React.FC<Props> = ({ right, onClick }) => {
 	return (
 		<button
 			className={cn(
-				'rounded-full bg-[#2C2C2C] flex aspect-square h-7 text-white justify-center items-center absolute hover:scale-110 transition-transform',
-				right ? ' -right-2 pl-[1px]' : '-left-2 pr-[2px]'
+				'absolute rounded-full bg-white flex aspect-square h-7 text-black justify-center items-center hover:scale-110 transition-transform ring-blurPink ring-4',
+				right ? '-right-14 pl-[1px]' : '-left-14 pr-[2px]'
 			)}
 			onClick={onClick}
 		>
