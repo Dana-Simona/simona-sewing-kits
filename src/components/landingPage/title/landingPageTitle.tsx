@@ -1,10 +1,13 @@
+const TITLE = 'SIMONA';
+const SUB_TITLE = 'Sewing kits';
+
 const LandingPageTitle: React.FC = () => {
-    return (
-        <div className='px-24 phone:px-10 phone:pt-10'>
-            <h1 className='font-main text-[12rem] phone:text-[5rem] tablet:text-[20vw]'> SIMONA</h1>
-            <h2 className='font-secondary text-5xl -mt-[5rem] phone:text-4xl phone:-mt-[2.5rem] tablet:-mt-[10vw]'> Sewing kits</h2>
-        </div>
-    );
+	return (
+		<div className='flex flex-col w-full'>
+			<h1 className='font-main text-6xl tablet:text-[9vw]'>{TITLE}</h1>
+			<h2 className='font-secondary -mt-4 ml-1 text-3xl tablet:text-[3vw]'>{SUB_TITLE}</h2>
+		</div>
+	);
 };
 
 export default LandingPageTitle;

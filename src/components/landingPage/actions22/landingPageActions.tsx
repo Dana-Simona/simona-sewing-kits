@@ -2,12 +2,12 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
-import { LAPTOP_WIDTH } from '@/models/utils/mediaQuery';
+// import { LAPTOP_WIDTH } from '@/models/utils/mediaQuery';
 
-import ActionOutfits from './actionOutfits';
-import ActionExploreMore from './actionExploreMore';
+import ActionOutfits from '../actions/pc/svgs/actionOutfits';
+import ActionExploreMore from '../actions/pc/svgs/actionExploreMore';
 import OutfitBuilderButton from './outfitBuilderButton';
-import ActionFreeSewingPattern from './actionFreeSewingPattern';
+import ActionFreeSewingPattern from '../actions/pc/svgs/actionFreeSewingPattern';
 
 const EXPLORE = 'Explore more';
 const FREE_PATTERNS = 'Free sewing patterns';
@@ -16,7 +16,7 @@ const BUILDER = 'builder';
 const FIND_OUTFITS = 'Find outfits';
 
 const LandingPageActions: React.FC = () => {
-    const MoreThanLaptop = typeof window && window.innerWidth >= LAPTOP_WIDTH;
+    const MoreThanLaptop = typeof window && window.innerWidth >= 99999; //generic number to fix and redact all eventually
 
     return (
         <div className='relative w-fit'
