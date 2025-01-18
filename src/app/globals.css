@@ -71,6 +71,42 @@
 	.buttonHover {
 		@apply bg-primaryPink hover:brightness-90 hover:shadow-inner hover:-hue-rotate-15 transition-all;
 	}
+	.colorSwatchHover {
+		@apply hover:scale-105 hover:shadow-lg transition-all hover:border-black;
+	}
+	.colorSwatchSelected {
+		@apply ring ring-selectSecondary shadow-inner border-[#747474] border
+	}
+	.colorSwatch-black {
+		@apply bg-[#353535];
+	}
+	.colorSwatch-white {
+		@apply bg-white;
+	}
+	.colorSwatch-red {
+		@apply bg-[#F60000];
+	}
+	.colorSwatch-orange {
+		@apply bg-[#FFBD6E];
+	}
+	.colorSwatch-yellow {
+		@apply bg-[#FFF7AE];
+	}
+	.colorSwatch-green {
+		@apply bg-[#A9E494];
+	}
+	.colorSwatch-blue {
+		@apply bg-[#7366BE];
+	}
+	.colorSwatch-purple {
+		@apply bg-[#B51FB8];
+	}
+	.colorSwatch-pink {
+		@apply bg-[#FF3B8E];
+	}
+	.colorSwatch-brown {
+		@apply bg-[#745E44];
+	}
 }
 
 @layer base {

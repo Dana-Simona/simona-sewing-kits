@@ -1,34 +1,34 @@
-DELETE FROM orderItems;
+delete from order_items;
 
-DELETE FROM outfitLayers;
+delete from outfit_layers;
 
-DELETE FROM orders;
+delete from orders;
 
-DELETE FROM outfits;
+delete from outfits;
 
-DELETE FROM outfitVariations;
+delete from outfit_variations;
 
-DELETE FROM SewingKitItems;
+delete from sewing_kit_items;
 
-DELETE FROM shopItemBundles;
+delete from shop_item_bundles;
 
-DELETE FROM tools;
+delete from tools;
 
-DELETE FROM users;
+delete from users;
 
-INSERT INTO
+insert into
     users (
         id,
         name,
         email,
         favorites,
-        ownedItems,
-        ownedTools
+        owned_items,
+        owned_tools
     )
-VALUES
+values
     (
         'user1',
-        'John Doe',
+        'john doe',
         'john@example.com',
         '{"kit1", "kit2", "kit3"}',
         '{"item1", "item2", "item3"}',
@@ -36,7 +36,7 @@ VALUES
     ),
     (
         'user2',
-        'Jane Smith',
+        'jane smith',
         'jane@example.com',
         '{"kit1", "kit5", "kit2"}',
         '{"item4", "item5", "item6"}',
@@ -44,7 +44,7 @@ VALUES
     ),
     (
         'user3',
-        'Alice Johnson',
+        'alice johnson',
         'alice@example.com',
         '{"favorite7", "favorite8", "favorite9"}',
         '{"item7", "item8", "item9"}',
@@ -52,7 +52,7 @@ VALUES
     ),
     (
         'user4',
-        'Bob Brown',
+        'bob brown',
         'bob@example.com',
         '{"favorite10", "favorite11", "favorite12"}',
         '{"item10", "item11", "item12"}',
@@ -60,7 +60,7 @@ VALUES
     ),
     (
         'user5',
-        'Emma Davis',
+        'emma davis',
         'emma@example.com',
         '{"favorite13", "favorite14", "favorite15"}',
         '{"item13", "item14", "item15"}',
@@ -68,7 +68,7 @@ VALUES
     ),
     (
         'user6',
-        'Michael Wilson',
+        'michael wilson',
         'michael@example.com',
         '{"favorite16", "favorite17", "favorite18"}',
         '{"item16", "item17", "item18"}',
@@ -76,7 +76,7 @@ VALUES
     ),
     (
         'user7',
-        'Sophia Martinez',
+        'sophia martinez',
         'sophia@example.com',
         '{"favorite19", "favorite20", "favorite21"}',
         '{"item19", "item20", "item21"}',
@@ -84,7 +84,7 @@ VALUES
     ),
     (
         'user8',
-        'Liam Taylor',
+        'liam taylor',
         'liam@example.com',
         '{"favorite22", "favorite23", "favorite24"}',
         '{"item22", "item23", "item24"}',
@@ -92,7 +92,7 @@ VALUES
     ),
     (
         'user9',
-        'Olivia Anderson',
+        'olivia anderson',
         'olivia@example.com',
         '{"favorite25", "favorite26", "favorite27"}',
         '{"item25", "item26", "item27"}',
@@ -100,188 +100,188 @@ VALUES
     ),
     (
         'user10',
-        'William Thomas',
+        'william thomas',
         'william@example.com',
         '{"favorite28", "favorite29", "favorite30"}',
         '{"item28", "item29", "item30"}',
         '{"tool28", "tool29", "tool30"}'
     );
 
-INSERT INTO
+insert into
     tools (
         title,
-        basePrice,
-        markupPrice,
+        base_price,
+        markup_price,
         src,
-        isNegotiable,
-        inStock,
-        orderLink
+        is_negotiable,
+        in_stock,
+        order_link
     )
-VALUES
+values
     (
-        'Scissors',
+        'scissors',
         10,
         5,
         'scissors.jpg',
-        TRUE,
+        true,
         100,
         'scissors_order'
     ),
     (
-        'Needle',
+        'needle',
         5,
         3,
         'needle.jpg',
-        TRUE,
+        true,
         200,
         'needle_order'
     ),
     (
-        'Thread',
+        'thread',
         3,
         2,
         'thread.jpg',
-        TRUE,
+        true,
         150,
         'thread_order'
     ),
     (
-        'Measuring Tape',
+        'measuring tape',
         8,
         4,
         'measuring_tape.jpg',
-        TRUE,
+        true,
         80,
         'measuring_tape_order'
     ),
     (
-        'Sewing Machine',
+        'sewing machine',
         200,
         100,
         'sewing_machine.jpg',
-        FALSE,
+        false,
         50,
         'sewing_machine_order'
     ),
     (
-        'Iron',
+        'iron',
         15,
         10,
         'iron.jpg',
-        TRUE,
+        true,
         120,
         'iron_order'
     ),
-    ('Pins', 2, 1, 'pins.jpg', TRUE, 300, 'pins_order'),
+    ('pins', 2, 1, 'pins.jpg', true, 300, 'pins_order'),
     (
-        'Fabric Scissors',
+        'fabric scissors',
         12,
         6,
         'fabric_scissors.jpg',
-        TRUE,
+        true,
         90,
         'fabric_scissors_order'
     ),
     (
-        'Cutting Mat',
+        'cutting mat',
         20,
         15,
         'cutting_mat.jpg',
-        TRUE,
+        true,
         70,
         'cutting_mat_order'
     ),
     (
-        'Seam Ripper',
+        'seam ripper',
         4,
         2,
         'seam_ripper.jpg',
-        TRUE,
+        true,
         180,
         'seam_ripper_order'
     );
 
-INSERT INTO
-    shopItemBundles (
+insert into
+    shop_item_bundles (
         id,
         title,
-        toolsNeeded,
-        fabricType,
-        fabricLength,
+        tools_needed,
+        fabric_type,
+        fabric_length,
         tags,
-        colors,
-        additionalImagesSrc
+        item_ids_per_color,
+        additional_images_src
     )
-VALUES
+values
     (
         'bundle1',
-        'Summer Dress Bundle',
-        '{"Scissors", "Needle", "Thread"}',
-        'Cotton',
+        'summer dress bundle',
+        '{"scissors", "needle", "thread"}',
+        'cotton',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
-        '{"type": "Dress", "isModest": true, "collection": "Summer"}',
-        '{"white", "blue", "pink"}',
+        '{"type": "dress", "is_modest": true, "collection": "summer"}',
+        '{"kit1", "kit2", "kit3"}',
         '{"image1.jpg", "image2.jpg", "image3.jpg"}'
     ),
     (
         'bundle2',
-        'Winter Coat Bundle',
-        '{"Scissors", "Thread", "Fabric Scissors"}',
-        'Wool',
+        'winter coat bundle',
+        '{"scissors", "thread", "fabric scissors"}',
+        'wool',
         '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
-        '{"type": "Jacket", "isModest": false, "collection": "Winter"}',
-        '{"black", "gray", "blue"}',
+        '{"type": "jacket", "is_modest": false, "collection": "winter"}',
+        '{"kit4", "kit5", "kit6"}',
         '{"image4.jpg", "image5.jpg", "image6.jpg"}'
     ),
     (
         'bundle3',
-        'Formal Suit Bundle',
-        '{"Scissors", "Needle", "Thread"}',
-        'Polyester',
+        'formal suit bundle',
+        '{"scissors", "needle", "thread"}',
+        'polyester',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
-        '{"type": "Suit", "isModest": true, "collection": "Formal"}',
-        '{"black", "navy", "gray"}',
+        '{"type": "suit", "is_modest": true, "collection": "formal"}',
+        '{"kit7", "kit8", "kit9"}',
         '{"image7.jpg", "image8.jpg", "image9.jpg"}'
     ),
     (
         'bundle4',
-        'Summer Shirt Bundle',
-        '{"Scissors", "Needle", "Thread"}',
-        'Cotton',
+        'summer shirt bundle',
+        '{"scissors", "needle", "thread"}',
+        'cotton',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
-        '{"type": "Shirt", "isModest": true, "collection": "Summer"}',
-        '{"white", "blue", "green"}',
+        '{"type": "shirt", "is_modest": true, "collection": "summer"}',
+        '{"kit10", "kit2", "kit3"}',
         '{"image10.jpg", "image11.jpg", "image12.jpg"}'
     ),
     (
         'bundle5',
-        'Casual Skirt Bundle',
-        '{"Scissors", "Needle", "Thread"}',
-        'Linen',
+        'casual skirt bundle',
+        '{"scissors", "needle", "thread"}',
+        'linen',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
-        '{"type": "Skirt", "isModest": false, "collection": "Casual"}',
-        '{"black", "brown", "gray"}',
+        '{"type": "skirt", "is_modest": false, "collection": "casual"}',
+        '{"kit3", "kit4", "kit5"}',
         '{"image13.jpg", "image14.jpg", "image15.jpg"}'
     );
 
-INSERT INTO
-    SewingKitItems (
+insert into
+    sewing_kit_items (
         id,
-        bundleId,
+        bundle_id,
         color,
-        customHex,
+        custom_hex,
         src,
-        styleTags,
-        outfitVariationsIds
+        style_tags,
+        outfit_variations_ids
     )
-VALUES
+values
     (
         'kit1',
         'bundle1',
         'white',
         '#ffffff',
         '/placeholders/outfitPic1.jpg',
-        '{"Casual", "Formal"}',
+        '{"casual", "formal"}',
         '{"variation1", "variation2"}'
     ),
     (
@@ -290,7 +290,7 @@ VALUES
         'black',
         '#000000',
         '/placeholders/outfitPic2.jpg',
-        '{"Formal", "Casual"}',
+        '{"formal", "casual"}',
         '{"variation3", "variation4"}'
     ),
     (
@@ -299,7 +299,7 @@ VALUES
         'blue',
         '#0000ff',
         '/placeholders/outfitPic3.jpg',
-        '{"Formal", "Casual"}',
+        '{"formal", "casual"}',
         '{"variation5", "variation6"}'
     ),
     (
@@ -308,7 +308,7 @@ VALUES
         'red',
         '#ff0000',
         '/placeholders/outfitPic4.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation7", "variation8"}'
     ),
     (
@@ -317,7 +317,7 @@ VALUES
         'green',
         '#008000',
         '/placeholders/outfitPic5.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation9", "variation10"}'
     ),
     (
@@ -326,7 +326,7 @@ VALUES
         'yellow',
         '#ffff00',
         '/placeholders/outfitPic1.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation11", "variation12"}'
     ),
     (
@@ -335,7 +335,7 @@ VALUES
         'orange',
         '#ffa500',
         '/placeholders/outfitPic2.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation13", "variation14"}'
     ),
     (
@@ -344,7 +344,7 @@ VALUES
         'pink',
         '#ffc0cb',
         '/placeholders/outfitPic3.jpg',
-        '{"Formal"}',
+        '{"formal"}',
         '{"variation15", "variation16"}'
     ),
     (
@@ -353,7 +353,7 @@ VALUES
         'purple',
         '#800080',
         '/placeholders/outfitPic4.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation17", "variation18"}'
     ),
     (
@@ -362,13 +362,13 @@ VALUES
         'brown',
         '#a52a2a',
         '/placeholders/outfitPic5.jpg',
-        '{"Casual"}',
+        '{"casual"}',
         '{"variation19", "variation20"}'
     );
 
-INSERT INTO
-    outfitVariations (id, itemId, color, pngSrc, x, y)
-VALUES
+insert into
+    outfit_variations (id, item_id, color, png_src, x, y)
+values
     (
         'variation1',
         'kit1',
@@ -530,9 +530,9 @@ VALUES
         205
     );
 
-INSERT INTO
-    outfits (id, creatorId, dateOfCreation)
-VALUES
+insert into
+    outfits (id, creator_id, date_of_creation)
+values
     ('outfit1', 'user1', '2024-05-01'),
     ('outfit2', 'user2', '2024-05-02'),
     ('outfit3', 'user3', '2024-05-03'),
@@ -544,9 +544,9 @@ VALUES
     ('outfit9', 'user9', '2024-05-09'),
     ('outfit10', 'user10', '2024-05-10');
 
-INSERT INTO
-    outfitLayers (outfitId, variationId)
-VALUES
+insert into
+    outfit_layers (outfit_id, variation_id)
+values
     ('outfit1', 'variation1'),
     ('outfit1', 'variation3'),
     ('outfit2', 'variation5'),
@@ -568,200 +568,200 @@ VALUES
     ('outfit10', 'variation18'),
     ('outfit10', 'variation20');
 
-INSERT INTO
-    orderItems (sewingKitId, color, size, tools, price)
-VALUES
+insert into
+    order_items (sewing_kit_id, color, size, tools, price)
+values
     (
         'kit1',
         'white',
-        'M',
-        '{"Scissors", "Needle", "Thread"}',
+        'm',
+        '{"scissors", "needle", "thread"}',
         50.00
     ),
     (
         'kit2',
         'black',
-        'L',
-        '{"Scissors", "Thread", "Fabric Scissors"}',
+        'l',
+        '{"scissors", "thread", "fabric scissors"}',
         80.00
     ),
     (
         'kit3',
         'blue',
-        'S',
-        '{"Scissors", "Needle", "Thread"}',
+        's',
+        '{"scissors", "needle", "thread"}',
         65.00
     ),
     (
         'kit4',
         'red',
-        'XL',
-        '{"Scissors", "Needle", "Thread"}',
+        'xl',
+        '{"scissors", "needle", "thread"}',
         70.00
     ),
     (
         'kit5',
         'green',
-        'M',
-        '{"Scissors", "Needle", "Thread"}',
+        'm',
+        '{"scissors", "needle", "thread"}',
         60.00
     ),
     (
         'kit6',
         'yellow',
-        'M',
-        '{"Scissors", "Needle", "Thread"}',
+        'm',
+        '{"scissors", "needle", "thread"}',
         55.00
     ),
     (
         'kit7',
         'orange',
-        'S',
-        '{"Scissors", "Needle", "Thread"}',
+        's',
+        '{"scissors", "needle", "thread"}',
         45.00
     ),
     (
         'kit8',
         'pink',
-        'XL',
-        '{"Scissors", "Thread", "Fabric Scissors"}',
+        'xl',
+        '{"scissors", "thread", "fabric scissors"}',
         85.00
     ),
     (
         'kit9',
         'purple',
-        'L',
-        '{"Scissors", "Needle", "Thread"}',
+        'l',
+        '{"scissors", "needle", "thread"}',
         75.00
     ),
     (
         'kit10',
         'brown',
-        'S',
-        '{"Scissors", "Needle", "Thread"}',
+        's',
+        '{"scissors", "needle", "thread"}',
         65.00
     );
 
-INSERT INTO
+insert into
     orders (
         id,
-        couponCode,
-        totalPrice,
+        coupon_code,
+        total_price,
         date,
         status,
-        trackingCode,
-        deliveryAddress,
-        isGift,
-        userId
+        tracking_code,
+        delivery_address,
+        is_gift,
+        user_id
     )
-VALUES
+values
     (
         'order1',
-        'SALE2024',
+        'sale2024',
         100.00,
         '2024-05-01',
-        'Shipped',
-        'TRK20240501',
-        '123 Main St, City, Country',
-        FALSE,
+        'shipped',
+        'trk20240501',
+        '123 main st, city, country',
+        false,
         'user1'
     ),
     (
         'order2',
-        NULL,
+        null,
         160.00,
         '2024-05-02',
-        'Processing',
-        NULL,
-        '456 Elm St, City, Country',
-        TRUE,
+        'processing',
+        null,
+        '456 elm st, city, country',
+        true,
         'user2'
     ),
     (
         'order3',
-        'SUMMER25',
+        'summer25',
         130.00,
         '2024-05-03',
-        'Delivered',
-        'TRK20240503',
-        '789 Oak St, City, Country',
-        FALSE,
+        'delivered',
+        'trk20240503',
+        '789 oak st, city, country',
+        false,
         'user3'
     ),
     (
         'order4',
-        'SPRINGSALE',
+        'springsale',
         140.00,
         '2024-05-04',
-        'Cancelled',
-        NULL,
-        '101 Pine St, City, Country',
-        FALSE,
+        'cancelled',
+        null,
+        '101 pine st, city, country',
+        false,
         'user4'
     ),
     (
         'order5',
-        'HOLIDAY50',
+        'holiday50',
         120.00,
         '2024-05-05',
-        'Shipped',
-        'TRK20240505',
-        '222 Maple St, City, Country',
-        TRUE,
+        'shipped',
+        'trk20240505',
+        '222 maple st, city, country',
+        true,
         'user5'
     ),
     (
         'order6',
-        NULL,
+        null,
         110.00,
         '2024-05-06',
-        'Processing',
-        NULL,
-        '333 Cedar St, City, Country',
-        FALSE,
+        'processing',
+        null,
+        '333 cedar st, city, country',
+        false,
         'user6'
     ),
     (
         'order7',
-        'FALLSALE',
+        'fallsale',
         90.00,
         '2024-05-07',
-        'Delivered',
-        'TRK20240507',
-        '444 Walnut St, City, Country',
-        FALSE,
+        'delivered',
+        'trk20240507',
+        '444 walnut st, city, country',
+        false,
         'user7'
     ),
     (
         'order8',
-        NULL,
+        null,
         170.00,
         '2024-05-08',
-        'Cancelled',
-        NULL,
-        '555 Birch St, City, Country',
-        TRUE,
+        'cancelled',
+        null,
+        '555 birch st, city, country',
+        true,
         'user8'
     ),
     (
         'order9',
-        'WINTER20',
+        'winter20',
         150.00,
         '2024-05-09',
-        'Shipped',
-        'TRK20240509',
-        '666 Pineapple St, City, Country',
-        FALSE,
+        'shipped',
+        'trk20240509',
+        '666 pineapple st, city, country',
+        false,
         'user9'
     ),
     (
         'order10',
-        NULL,
+        null,
         130.00,
         '2024-05-10',
-        'Processing',
-        NULL,
-        '777 Strawberry St, City, Country',
-        FALSE,
+        'processing',
+        null,
+        '777 strawberry st, city, country',
+        false,
         'user10'
     );

@@ -1,13 +1,31 @@
 import { useState, useEffect } from 'react';
+import { TableNames } from '../interfaces/tableNames';
 
-const useFetchData = <T,>(table: string, id?: string | number) => {
-	const [data, setData] = useState<T | null>(null);
+const useGetData = <T,>(table: TableNames, query?: Record<string, string | string[]>) => {
+	const [data, setData] = useState<T[] | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				const response = await fetch(`/api/db?table=${table}${id ? `&id=${id}` : ''}`);
+				const queryString =
+					`/api/db?table=${table}&` +
+					(query
+						? Object.entries(query)
+								.map(([key, value]) => {
+									if (Array.isArray(value)) {
+										return value.map((v) => `${key}=${encodeURIComponent(v)}`).join('&');
+									}
+									return `${key}=${encodeURIComponent(value)}`;
+								})
+								.join('&')
+						: '');
+
+				const response = await fetch(queryString);
+				if (!response.ok) {
+					throw new Error(`Error: ${response.statusText}`);
+				}
+
 				const result = await response.json();
 				setData(result);
 			} catch (error) {
@@ -17,9 +35,9 @@ const useFetchData = <T,>(table: string, id?: string | number) => {
 		};
 
 		fetchData();
-	}, [table, id]);
+	}, []);
 
 	return { data, error };
 };
 
-export default useFetchData;
+export default useGetData;

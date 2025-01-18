@@ -10,33 +10,54 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		database: process.env.NEXT_PUBLIC_DB_NAME,
 	});
 
-	const { table, id } = req.query;
+	const { table, ...filters } = req.query;
 
 	try {
 		await client.connect();
 
-		switch (req.method) {
-			case 'GET':
-				let query;
-				if (id) {
-					query = `SELECT * FROM ${table} WHERE id = $1`;
-				} else {
-					query = `SELECT * FROM ${table}`;
-				}
+		if (!table) {
+			return res.status(400).json({ error: 'Table name is required' });
+		}
 
-				const values = id ? [id] : [];
+		switch (req.method) {
+			case 'GET': {
+				const conditions = Object.entries(filters)
+					.map(([key, value], index) => {
+						if (Array.isArray(value)) {
+							return `${key} = ANY($${index + 1})`;
+						}
+						return `${key} = $${index + 1}`;
+					})
+					.join(' AND ');
+
+				const values = Object.values(filters);
+
+				const query = `SELECT * FROM ${table}${conditions ? ` WHERE ${conditions}` : ''}`;
 				const result = await client.query(query, values);
 				res.status(200).json(result.rows);
 				break;
+			}
 
-			case 'PUT':
-				const updateQuery = `UPDATE ${table} SET ${Object.keys(req.body)
+			case 'PUT': {
+				if (!filters.id) {
+					return res.status(400).json({ error: 'ID is required for updates' });
+				}
+
+				const setClause = Object.keys(req.body)
 					.map((key, index) => `${key} = $${index + 1}`)
-					.join(', ')} WHERE id = $${Object.keys(req.body).length + 1} RETURNING *`;
-				const updateValues = [...Object.values(req.body), id];
-				const updateResult = await client.query(updateQuery, updateValues);
+					.join(', ');
+
+				const conditions = Object.entries(filters)
+					.map(([key, value], index) => `${key} = $${Object.keys(req.body).length + index + 1}`)
+					.join(' AND ');
+
+				const values = [...Object.values(req.body), ...Object.values(filters)];
+
+				const updateQuery = `UPDATE ${table} SET ${setClause} WHERE ${conditions} RETURNING *`;
+				const updateResult = await client.query(updateQuery, values);
 				res.status(200).json(updateResult.rows[0]);
 				break;
+			}
 
 			default:
 				res.setHeader('Allow', ['GET', 'PUT']);

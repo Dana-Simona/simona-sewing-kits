@@ -1,49 +1,49 @@
-DROP TABLE IF EXISTS users CASCADE;
-CREATE TABLE users(
-    id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL,
-    favorites TEXT[],
-    ownedItems TEXT[],
-    ownedTools TEXT[],
-    PRIMARY KEY (id)
+drop table if exists users cascade;
+create table users(
+    id text not null,
+    name text not null,
+    email text not null,
+    favorites text[],
+    owned_items text[],
+    owned_tools text[],
+    primary key (id)
 );
 
-DROP TABLE IF EXISTS tools CASCADE;
-CREATE TABLE tools(
-    id SERIAL,
-    title TEXT NOT NULL,
-    basePrice INT NOT NULL,
-    markupPrice INT NOT NULL,
-    src TEXT,
-    isNegotiable BOOLEAN NOT NULL,
-    inStock INT,
-    orderLink TEXT,
-    PRIMARY KEY (id)
+drop table if exists tools cascade;
+create table tools(
+    id serial,
+    title text not null,
+    base_price int not null,
+    markup_price int not null,
+    src text,
+    is_negotiable boolean not null,
+    in_stock int,
+    order_link text,
+    primary key (id)
 );
 
-DROP TYPE IF EXISTS FabricTypes CASCADE;
-CREATE TYPE FabricTypes AS ENUM (
-    'Cotton',
-    'Polyester',
-    'Wool',
-    'Silk',
-    'Linen',
-    'Nylon'
+drop type if exists fabric_types cascade;
+create type fabric_types as enum (
+    'cotton',
+    'polyester',
+    'wool',
+    'silk',
+    'linen',
+    'nylon'
 );
 
-DROP TYPE IF EXISTS GarmentTypes CASCADE;
-CREATE TYPE GarmentTypes AS ENUM (
-    'Shirt',
-    'Pants',
-    'Dress',
-    'Skirt',
-    'Jacket',
-    'Shorts'
+drop type if exists garment_types cascade;
+create type garment_types as enum (
+    'shirt',
+    'pants',
+    'dress',
+    'skirt',
+    'jacket',
+    'shorts'
 );
 
-DROP TYPE IF EXISTS BasicColors CASCADE;
-CREATE TYPE BasicColors AS ENUM (
+drop type if exists basic_colors cascade;
+create type basic_colors as enum (
     'black',
     'white',
     'red',
@@ -56,97 +56,97 @@ CREATE TYPE BasicColors AS ENUM (
     'brown'
 );
 
-DROP TYPE IF EXISTS GarmentStyles CASCADE;
-CREATE TYPE GarmentStyles AS ENUM (
-    'Casual',
-    'Formal',
-    'Sport',
-    'Goth',
-    'Cute',
-    'Ethereal',
-    'Cyberwear',
-    'Cottage Core'
+drop type if exists garment_styles cascade;
+create type garment_styles as enum (
+    'casual',
+    'formal',
+    'sport',
+    'goth',
+    'cute',
+    'ethereal',
+    'cyberwear',
+    'cottage core'
 );
 
-DROP TABLE IF EXISTS shopItemBundles CASCADE;
-CREATE TABLE shopItemBundles (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    toolsNeeded TEXT[],
-    fabricType FabricTypes,
-    fabricLength JSONB,
-    tags JSONB,
-    colors TEXT[],
-    additionalImagesSrc TEXT[]
+drop table if exists shop_item_bundles cascade;
+create table shop_item_bundles (
+    id text primary key,
+    title text not null,
+    tools_needed text[],
+    fabric_type fabric_types,
+    fabric_length jsonb,
+    tags jsonb,
+    item_ids_per_color text[],
+    additional_images_src text[]
 );
 
-DROP TABLE IF EXISTS SewingKitItems CASCADE;
-CREATE TABLE SewingKitItems (
-    id TEXT PRIMARY KEY,
-    bundleId TEXT NOT NULL REFERENCES shopItemBundles(id) ON DELETE CASCADE,
-    color BasicColors NOT NULL,
-    customHex TEXT,
-    src TEXT NOT NULL,
-    styleTags GarmentStyles[],
-    outfitVariationsIds TEXT[]
+drop table if exists sewing_kit_items cascade;
+create table sewing_kit_items (
+    id text primary key,
+    bundle_id text not null references shop_item_bundles(id) on delete cascade,
+    color basic_colors not null,
+    custom_hex text,
+    src text not null,
+    style_tags garment_styles[],
+    outfit_variations_ids text[]
 );
 
-DROP TABLE IF EXISTS outfitVariations CASCADE;
-CREATE TABLE outfitVariations (
-    id TEXT PRIMARY KEY,
-    itemId TEXT NOT NULL REFERENCES sewingKitItems(id),
-    color basicColors NOT NULL,
-    pngSrc TEXT NOT NULL,
-    x INT NOT NULL,
-    y INT NOT NULL
+drop table if exists outfit_variations cascade;
+create table outfit_variations (
+    id text primary key,
+    item_id text not null references sewing_kit_items(id),
+    color basic_colors not null,
+    png_src text not null,
+    x int not null,
+    y int not null
 );
 
-DROP TABLE IF EXISTS outfits CASCADE;
-CREATE TABLE outfits (
-    id TEXT PRIMARY KEY,
-    creatorId TEXT NOT NULL REFERENCES users(id),
-    dateOfCreation DATE NOT NULL
+drop table if exists outfits cascade;
+create table outfits (
+    id text primary key,
+    creator_id text not null references users(id),
+    date_of_creation date not null
 );
 
-DROP TABLE IF EXISTS outfitLayers CASCADE;
-CREATE TABLE outfitLayers (
-    outfitId TEXT NOT NULL REFERENCES outfits(id),
-    variationId TEXT NOT NULL REFERENCES outfitVariations(id),
-    PRIMARY KEY (outfitId, variationId)
+drop table if exists outfit_layers cascade;
+create table outfit_layers (
+    outfit_id text not null references outfits(id),
+    variation_id text not null references outfit_variations(id),
+    primary key (outfit_id, variation_id)
 );
 
-DROP TABLE IF EXISTS orderItems CASCADE;
-CREATE TABLE orderItems (
-    sewingKitId TEXT NOT NULL REFERENCES sewingKitItems(id),
-    color basicColors NOT NULL,
-    size TEXT NOT NULL,
-    tools TEXT[],
-    price NUMERIC(10, 2) NOT NULL,
-    PRIMARY KEY (sewingKitId, color, size)
+drop table if exists order_items cascade;
+create table order_items (
+    sewing_kit_id text not null references sewing_kit_items(id),
+    color basic_colors not null,
+    size text not null,
+    tools text[],
+    price numeric(10, 2) not null,
+    primary key (sewing_kit_id, color, size)
 );
 
-DROP TYPE IF EXISTS ShippingStatus CASCADE;
-CREATE TYPE ShippingStatus AS ENUM (
-    'Pending',
-    'Processing',
-    'Shipped',
-    'Out for Delivery',
-    'Delivered',
-    'Cancelled',
-    'Complete',
-    'Returned'
+drop type if exists shipping_status cascade;
+create type shipping_status as enum (
+    'pending',
+    'processing',
+    'shipped',
+    'out for delivery',
+    'delivered',
+    'cancelled',
+    'complete',
+    'returned'
 );
 
-DROP TABLE IF EXISTS orders CASCADE;
-CREATE TABLE orders (
-    id TEXT PRIMARY KEY,
-    couponCode TEXT,
-    totalPrice NUMERIC(10, 2) NOT NULL,
-    date DATE NOT NULL,
-    status ShippingStatus NOT NULL,
-    trackingCode TEXT,
-    deliveryAddress TEXT,
-    isGift BOOLEAN NOT NULL,
-    userId TEXT NOT NULL REFERENCES users(id)
+drop table if exists orders cascade;
+create table orders (
+    id text primary key,
+    coupon_code text,
+    total_price numeric(10, 2) not null,
+    date date not null,
+    status shipping_status not null,
+    tracking_code text,
+    delivery_address text,
+    is_gift boolean not null,
+    user_id text not null references users(id)
 );
 

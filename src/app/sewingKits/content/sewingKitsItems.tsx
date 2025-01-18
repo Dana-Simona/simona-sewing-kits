@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 
 import { User } from '@/models/interfaces/user';
-import useFetchData from '@/models/utils/getData';
+import useGetData from '@/models/utils/getData';
 import useUpdateData from '@/models/utils/updateData';
 import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
 import FavoritableItem from '@/commons/Items/favoritableItem/favoritableItem';
@@ -13,10 +13,9 @@ const SewingKitsItems: React.FC = () => {
 	const { data: session } = useSession();
 	const userName = session?.user?.name ?? 'error'; //TODO: change to userId
 
-	const { data: currentUser } = useFetchData<User[]>('users', userName);
-	const { data: sewingKitItems } = useFetchData<SewingKitItem[]>('sewingKitItems');
-
+	const { data: currentUser } = useGetData<User[]>('users', userName);
 	const { data: updatedItem, updateData } = useUpdateData<User>('users');
+	const { data: sewingKitItems } = useGetData<SewingKitItem[]>('sewingKitItems');
 
 	const [userFavorites, setUserFavorites] = useState<string[]>([]);
 
@@ -37,10 +36,7 @@ const SewingKitsItems: React.FC = () => {
 	}, [currentUser, userName]);
 
 	return (
-		<div
-			className='flex w-full items-center justify-center
-		'
-		>
+		<div className='flex w-full items-center justify-center'>
 			<div
 				className='grid gap-y-2 w-full grid-cols-2 transition-[margin]
 				laptop:grid-cols-3 laptop:gap-5 laptop:mx-[10vw]'

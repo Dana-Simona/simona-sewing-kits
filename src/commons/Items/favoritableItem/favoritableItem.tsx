@@ -40,15 +40,7 @@ const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, 
 	};
 
 	return (
-		<div
-			className='flex w-full items-center justify-center transition-transform
-		'
-		>
-			{/* laptop:scale-1
-			1020:scale-[0.7]
-			phone:scale-[0.5] */}
-			{/* <div className='bg-black aspect-[10/13] w-[47vw] rounded-md flex justify-center items-center'>
-			</div> */}
+		<div className='flex w-full items-center justify-center transition-transform'>
 			<motion.div
 				className={`rounded-4xl aspect-[10/13] w-[47vw] cursor-pointer overflow-hidden relative ${className}`}
 			>
@@ -58,11 +50,11 @@ const FavoritableItem: React.FC<Props> = ({ item, isFavorite, handleLikeToggle, 
 					setCurrentAnimationPath={setCurrentAnimationPath}
 					controls={controls}
 				/>
-				<Link href={item.src}>
+				<Link href={item.src} className='w-full h-full'>
 					<FavoritableItemCard
 						paths={currentAnimationPath}
 						imgSrc={item.src}
-						className='hover:brightness-[0.35] transition-all'
+						item={item}
 					/>
 				</Link>
 			</motion.div>

@@ -7,18 +7,18 @@ const actions: HeaderActionType[] = [
         linkSrc: '/'
     },
     {
-        title: 'outfitBuilder',
+        title: 'Outfit Builder',
         linkSrc: '/outfitBuilder'
     },
     {
-        title: 'sewingKits',
+        title: 'Sewing Kits',
         linkSrc: '/sewingKits'
     },
 ]
 
 const HeaderActions: React.FC = () => {
     return (
-        <div className='hidden gap-10 laptop:flex justify-center p-3'>
+        <div className='hidden gap-10 laptop:flex justify-center font-main'>
             {
                 actions.map(action => (
                     <HeaderAction
