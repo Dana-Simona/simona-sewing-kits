@@ -1,76 +1,46 @@
-import { useState, useCallback } from 'react';
+import axios from 'axios';
+import { useState } from 'react';
+import { TableNames } from '../interfaces/tableNames';
 
-type Query<T> = Partial<Record<keyof T, string | number>>; // Query fields and their values
-type Updates<T> = Partial<T>; // Fields to update with their new values
+interface UpdateOptions {
+	where: Record<string, any>;
+	updateFields: Record<string, any | ((prev: any) => any)>;
+}
 
-const useUpdateData = <T,>(table: string) => {
-	const [data, setData] = useState<T[] | null>(null); // Holds the updated data
-	const [error, setError] = useState<string | null>(null); // Holds error messages
-	const [loading, setLoading] = useState<boolean>(false); // Tracks loading state
+interface UpdateResult {
+	isUpdating: boolean;
+	error: Error | null;
+	updateData: (where: Record<string, any>, updateFields: Record<string, any>) => Promise<void>;
+}
 
-	const updateData = useCallback(
-		async (query: Query<T>, updates: Updates<T>) => {
-			setLoading(true);
-			try {
-				// Construct query string for fetching rows
-				const queryString = new URLSearchParams(
-					Object.entries(query || {}).reduce<Record<string, string>>((acc, [key, value]) => {
-						acc[key] = String(value);
-						return acc;
-					}, {})
-				).toString();
+/**
+ * Custom hook to update data in a PostgreSQL database.
+ *
+ * @param inTable - Name of the table to update.
+ * @returns - An object with updateData function, isUpdating, and error states.
+ */
 
-				// Fetch existing rows that match the query
-				const fetchResponse = await fetch(`/api/db?table=${table}${queryString ? `&${queryString}` : ''}`, {
-					method: 'GET',
-				});
-				if (!fetchResponse.ok) {
-					throw new Error(`Error fetching data: ${fetchResponse.statusText}`);
-				}
-				console.log(1);
+const useUpdateData = (inTable: TableNames): UpdateResult => {
+	const [isUpdating, setIsUpdating] = useState<boolean>(false);
+	const [error, setError] = useState<Error | null>(null);
 
-				const existingData: T[] = await fetchResponse.json();
+	const updateData = async (where: Record<string, any>, updateFields: Record<string, any | ((prev: any) => any)>) => {
+		setIsUpdating(true);
+		try {
+			await axios.put('/api/db-update', {
+				table: inTable,
+				where,
+				updateFields,
+			});
+			setError(null);
+		} catch (err) {
+			setError(err as Error);
+		} finally {
+			setIsUpdating(false);
+		}
+	};
 
-				if (existingData.length === 0) {
-					throw new Error('No matching rows found to update');
-				}
-
-				// Apply updates to the fetched rows
-				const updatedData = existingData.map((row) => ({
-					...row,
-					...updates,
-				}));
-				console.log(2);
-
-				// Perform the update for each row
-				for (const updatedRow of updatedData) {
-					const updateResponse = await fetch(`/api/db?table=${table}`, {
-						method: 'PUT',
-						headers: {
-							'Content-Type': 'application/json',
-						},
-						body: JSON.stringify(updatedRow),
-					});
-					console.log(3, updatedRow);
-
-					if (!updateResponse.ok) {
-						throw new Error(`Error updating data: ${updateResponse.statusText}`);
-					}
-				}
-
-				// Update state with the new data
-				setData(updatedData);
-			} catch (err: any) {
-				console.error('Update failed:', err);
-				setError(err.message || 'Failed to update data');
-			} finally {
-				setLoading(false);
-			}
-		},
-		[table]
-	);
-
-	return { data, error, loading, updateData };
+	return { isUpdating, error, updateData };
 };
 
 export default useUpdateData;

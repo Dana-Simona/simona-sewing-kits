@@ -1,43 +1,52 @@
-import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useState, useEffect, useCallback } from 'react';
+
 import { TableNames } from '../interfaces/tableNames';
 
-const useGetData = <T,>(table: TableNames, query?: Record<string, string | string[]>) => {
+interface QueryOptions {
+	where?: Record<string, any>;
+}
+
+interface FetchResult<T> {
+	data: T | null;
+	error: Error | null;
+	isLoading: boolean;
+	refetch: () => Promise<void>;
+}
+
+/**
+ * Custom hook to fetch data from a PostgreSQL database
+ * @param fromTable - Name of the table to fetch data from
+ * @param options - Query options including where clause
+ * @returns - An object containing data, error, loading state, and a refetch function
+ */
+
+function useGetData<T>(fromTable: TableNames, options?: QueryOptions): FetchResult<T[]> {
 	const [data, setData] = useState<T[] | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [error, setError] = useState<Error | null>(null);
+	const [isLoading, setIsLoading] = useState<boolean>(true);
+
+	const fetchData = useCallback(async () => {
+		setIsLoading(true);
+		try {
+			const response = await axios.post('/api/db-get', {
+				table: fromTable,
+				where: options?.where || {},
+			});
+			setData(response.data);
+			setError(null);
+		} catch (err) {
+			setError(err as Error);
+		} finally {
+			setIsLoading(false);
+		}
+	}, [fromTable, JSON.stringify(options)]);
 
 	useEffect(() => {
-		const fetchData = async () => {
-			try {
-				const queryString =
-					`/api/db?table=${table}&` +
-					(query
-						? Object.entries(query)
-								.map(([key, value]) => {
-									if (Array.isArray(value)) {
-										return value.map((v) => `${key}=${encodeURIComponent(v)}`).join('&');
-									}
-									return `${key}=${encodeURIComponent(value)}`;
-								})
-								.join('&')
-						: '');
-
-				const response = await fetch(queryString);
-				if (!response.ok) {
-					throw new Error(`Error: ${response.statusText}`);
-				}
-
-				const result = await response.json();
-				setData(result);
-			} catch (error) {
-				console.error('Error fetching data:', error);
-				setError('Failed to fetch data');
-			}
-		};
-
 		fetchData();
-	}, []);
+	}, [fetchData]);
 
-	return { data, error };
-};
+	return { data, error, isLoading, refetch: fetchData };
+}
 
 export default useGetData;

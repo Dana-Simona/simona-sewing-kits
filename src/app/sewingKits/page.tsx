@@ -7,7 +7,7 @@ const sewingKits: React.FC = () => {
 	return (
 		<>
 			<Header />
-			<div className='w-full flex flex-col items-center gap-5 pt-5'>
+			<div className='flex flex-col items-center justify-center gap-5 pt-5'>
 				<Banner />
 				<SewingKitsShop />
 			</div>

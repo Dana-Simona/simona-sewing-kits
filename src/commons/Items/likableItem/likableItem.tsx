@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import useGetData from '@/models/utils/getData';
 import { mockItem1, SewingKitItem } from '@/models/interfaces/sewingKitItem';
@@ -16,11 +16,13 @@ import { isEqual } from 'lodash';
 
 interface Props {
 	bundle: ShopItemsBundle;
+	favoritesList: string[];
+	setFavoritesList: Dispatch<SetStateAction<string[]>>;
 }
 
-const LikableItem: React.FC<Props> = ({ bundle }) => {
+const LikableItem: React.FC<Props> = ({ bundle, favoritesList, setFavoritesList }) => {
 	const { data: items } = useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS, {
-		id: bundle[ShopItemsBundleParser.ITEM_IDS_PER_COLOR],
+		where: { id: bundle[ShopItemsBundleParser.ITEM_IDS_PER_COLOR] },
 	});
 
 	const [itemsPerColor, setItemsPerColor] = useState<SewingKitItem[]>(items ?? []);
@@ -36,8 +38,8 @@ const LikableItem: React.FC<Props> = ({ bundle }) => {
 	}, [items]);
 
 	return (
-		<div className='relative'>
-			<LikeButton itemId={bundle.id} />
+		<div className='relative scale-100 tablet:scale-90 laptop:scale-100'>
+			<LikeButton itemId={bundle.id} favoritesList={favoritesList} setFavoritesList={setFavoritesList} />
 
 			<CardTitle title={bundle.title} />
 

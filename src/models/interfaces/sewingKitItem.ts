@@ -3,12 +3,12 @@ import { GarmentStyles } from '../enums/garmentStyles';
 
 export enum SewingKitItemParser {
 	ID = 'id',
-	BUNDLE_ID = 'bundleId',
+	BUNDLE_ID = 'bundle_id',
 	COLOR = 'color',
-	CUSTOM_HEX = 'customHex',
+	CUSTOM_HEX = 'custom_hex',
 	SRC = 'src',
-	STYLE_TAGS = 'styleTags',
-	OUTFIT_VARIATIONS_IDS = 'outfitVariationsIds',
+	STYLE_TAGS = 'style_tags',
+	OUTFIT_VARIATIONS_IDS = 'outfit_variations_ids',
 }
 
 export interface SewingKitItem {
@@ -23,38 +23,38 @@ export interface SewingKitItem {
 
 export const mockItem1: SewingKitItem = {
 	id: '1',
-	bundleId: '111',
+	bundle_id: '111',
 	color: BasicColors.PINK,
-	outfitVariationsIds: [],
+	outfit_variations_ids: [],
 	src: '/placeholders/outfitPic1.jpg',
-	styleTags: [GarmentStyles.CUTE],
+	style_tags: [GarmentStyles.CUTE],
 };
 
 export const mockItem2: SewingKitItem = {
 	id: '2',
-	bundleId: '111',
+	bundle_id: '111',
 	color: BasicColors.BLACK,
-	outfitVariationsIds: [],
+	outfit_variations_ids: [],
 	src: '/placeholders/outfitPic2.jpg',
-	styleTags: [GarmentStyles.GOTH],
+	style_tags: [GarmentStyles.GOTH],
 };
 
 export const mockItem3: SewingKitItem = {
 	id: '3',
-	bundleId: '111',
+	bundle_id: '111',
 	color: BasicColors.GREEN,
-	outfitVariationsIds: [],
+	outfit_variations_ids: [],
 	src: '/placeholders/outfitPic3.jpg',
-	styleTags: [GarmentStyles.CUTE],
+	style_tags: [GarmentStyles.CUTE],
 };
 
 export const mockItem4: SewingKitItem = {
 	id: '4',
-	bundleId: '111',
+	bundle_id: '111',
 	color: BasicColors.PINK,
-	outfitVariationsIds: [],
+	outfit_variations_ids: [],
 	src: '/placeholders/outfitPic4.jpg',
-	styleTags: [GarmentStyles.GOTH],
+	style_tags: [GarmentStyles.GOTH],
 };
 
 export const allMockItems = [mockItem1, mockItem2, mockItem3, mockItem4];
