@@ -14,7 +14,7 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 
-	const { table, where } = req.body;
+	const { table, where, range } = req.body;
 
 	if (!table) {
 		return res.status(400).json({ error: 'Table name is required' });
@@ -23,24 +23,36 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 	try {
 		let query = `SELECT * FROM ${table}`;
 		const params: any[] = [];
+		let paramIndex = 1;
 
+		// WHERE clause handling
 		if (where && Object.keys(where).length > 0) {
 			const conditions = Object.keys(where)
-				.map((key, index) => {
+				.map((key) => {
 					const value = where[key];
 					if (Array.isArray(value)) {
-						// Handle array values with PostgreSQL's ANY
 						params.push(value);
-						return `${key} = ANY($${index + 1})`;
+						const condition = `${key} = ANY($${paramIndex})`;
+						paramIndex++;
+						return condition;
 					} else {
-						// Handle scalar values
 						params.push(value);
-						return `${key} = $${index + 1}`;
+						const condition = `${key} = $${paramIndex}`;
+						paramIndex++;
+						return condition;
 					}
 				})
 				.join(' AND ');
 
 			query += ` WHERE ${conditions}`;
+		}
+
+		// RANGE clause handling
+		if (range) {
+			const [offset, limit] = range.split('-').map(Number);
+			if (!isNaN(offset) && !isNaN(limit)) {
+				query += ` ORDER BY id ASC LIMIT ${limit - offset + 1} OFFSET ${offset}`;
+			}
 		}
 
 		const result = await pool.query(query, params);

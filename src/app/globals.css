@@ -75,7 +75,7 @@
 		@apply hover:scale-105 hover:shadow-lg transition-all hover:border-black;
 	}
 	.colorSwatchSelected {
-		@apply ring ring-selectSecondary shadow-inner border-[#747474] border
+		@apply ring ring-selectSecondary shadow-inner border-[#747474] border;
 	}
 	.colorSwatch-black {
 		@apply bg-[#353535];

@@ -1,30 +1,33 @@
 import NextAuth from 'next-auth';
-import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
+import { v4 as uuid } from 'uuid';
 
-export const authOptions = {
+export default NextAuth({
 	providers: [
 		CredentialsProvider({
 			name: 'Credentials',
 			credentials: {
-				username: { label: 'Username', type: 'text' },
+				name: {label: 'Your name', type: 'string'},
+				email: { label: 'Email', type: 'email' },
 				password: { label: 'Password', type: 'password' },
 			},
 			async authorize(credentials) {
-				const user = { id: '1', name: credentials?.username };
-
-				if (user) {
-					return user;
-				} else {
-					return null;
-				}
+				const user = {
+					id: uuid().toString(),
+					email: credentials?.email,
+					name: credentials?.name,
+				};
+				return user || null;
 			},
 		}),
-		GoogleProvider({
-			clientId: process.env.GOOGLE_CLIENT_ID as string, //need set up with google
-			clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-		}),
 	],
-};
-
-export default NextAuth(authOptions);
+	callbacks: {
+		async jwt({ token, user }) {
+			if (user) {
+				token.id = user.id;
+				token.email = user.email;
+			}
+			return token;
+		},
+	},
+});
