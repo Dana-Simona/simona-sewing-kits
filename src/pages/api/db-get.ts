@@ -25,7 +25,6 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 		const params: any[] = [];
 		let paramIndex = 1;
 
-		// WHERE clause handling
 		if (where && Object.keys(where).length > 0) {
 			const conditions = Object.keys(where)
 				.map((key) => {
@@ -47,11 +46,12 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 			query += ` WHERE ${conditions}`;
 		}
 
-		// RANGE clause handling
 		if (range) {
 			const [offset, limit] = range.split('-').map(Number);
 			if (!isNaN(offset) && !isNaN(limit)) {
-				query += ` ORDER BY id ASC LIMIT ${limit - offset + 1} OFFSET ${offset}`;
+				query += ` ORDER BY id ASC LIMIT ${
+					limit - offset + 1
+				} OFFSET ${offset}`;
 			}
 		}
 

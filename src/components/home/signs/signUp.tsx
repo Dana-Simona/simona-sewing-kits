@@ -55,7 +55,7 @@ const SignUp: React.FC = () => {
 		<div>
 			<Button onClick={() => setShowPopup(true)}>{SIGN_UP}</Button>
 			{showPopup && <SignInPopup onClose={() => setShowPopup(false)} onSubmit={onSignUp} />}
-			{session.data?.user?.name}
+			{session.data?.user?.name ?? 'Guest'}
 		</div>
 	);
 };
