@@ -2,10 +2,17 @@ import { useEffect, useState } from 'react';
 
 import useGetData from '@/models/utils/db/getData';
 import { TableNames } from '@/models/interfaces/tableNames';
-import { SewingKitItem, SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
-import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
+import {
+	SewingKitItem,
+	SewingKitItemParser,
+} from '@/models/interfaces/sewingKitItem';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/shopItemBundle';
 
 import LikeButton from './likeButton';
+import CardColors from './cardColors/cardColors';
 
 interface Props {
 	product: ShopItemsBundle;
@@ -18,11 +25,14 @@ const LikableCard: React.FC<Props> = ({ product }) => {
 	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>();
 
 	useEffect(() => {
-		const initializeItem = () => {
-			product[ShopItemsBundleParser.ITEM_IDS_PER_COLOR].forEach(async (kitId) => {
-				const kit = await getData({ where: { [SewingKitItemParser.ID]: kitId } });
-				await setAllKitsInBundle((prev) => [...prev, ...kit]);
+		const initializeItem = async () => {
+			const kitsInBundle = await getData({
+				where: {
+					[SewingKitItemParser.BUNDLE_ID]:
+						product[ShopItemsBundleParser.ID],
+				},
 			});
+			setAllKitsInBundle(kitsInBundle);
 		};
 		initializeItem();
 	}, []);
@@ -32,11 +42,20 @@ const LikableCard: React.FC<Props> = ({ product }) => {
 	}, [allKitsInBundle]);
 
 	return (
-		<div className='flex flex-col w-full justify-center items-center relative'>
-			<LikeButton product={product} />
-			<img
-				src={displayedKit?.[SewingKitItemParser.SRC]}
-				className='w-full h-full object-cover rounded-2xl aspect-[3/4]'
+		<div>
+			{displayedKit && (
+				<div className='flex flex-col w-full justify-center items-center relative'>
+					<LikeButton product={displayedKit} />
+					<img
+						src={displayedKit?.[SewingKitItemParser.SRC]}
+						className='w-full h-full object-cover rounded-2xl aspect-[3/4]'
+					/>
+				</div>
+			)}
+			<CardColors
+				allKitsInBundle={allKitsInBundle}
+				displayedKit={displayedKit}
+				setDisplayedKit={setDisplayedKit}
 			/>
 		</div>
 	);

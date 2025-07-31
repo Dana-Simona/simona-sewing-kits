@@ -21,18 +21,22 @@ const placeholderInitInfo = { name: 'error', email: 'error' };
 const SignUp: React.FC = () => {
 	const session = useSession();
 	const [showPopup, setShowPopup] = useState<boolean>(false);
-	const [currentUserAttempt, setCurrentUserAttempt] = useState<SignUpInformation>(placeholderInitInfo);
+	const [currentUserAttempt, setCurrentUserAttempt] =
+		useState<SignUpInformation>(placeholderInitInfo);
 
 	const { createData } = useCreateData(TableNames.USERS);
 
 	useEffect(() => {
+		const guestFavorites: string[] | undefined = JSON.parse(
+			localStorage.getItem('User') || '{}'
+		)?.[UsersParser.FAVORITES];
 		if (currentUserAttempt.email !== placeholderInitInfo.email) {
 			const newUserId = uuidv4();
 			const newUserData: User = {
 				[UsersParser.ID]: newUserId,
 				[UsersParser.NAME]: currentUserAttempt.name ?? '',
 				[UsersParser.EMAIL]: currentUserAttempt.email ?? '',
-				[UsersParser.FAVORITES]: [],
+				[UsersParser.FAVORITES]: guestFavorites || [],
 				[UsersParser.OWNED_ITEMS]: [],
 				[UsersParser.OWNED_TOOLS]: [],
 			};
@@ -54,7 +58,12 @@ const SignUp: React.FC = () => {
 	return (
 		<div>
 			<Button onClick={() => setShowPopup(true)}>{SIGN_UP}</Button>
-			{showPopup && <SignInPopup onClose={() => setShowPopup(false)} onSubmit={onSignUp} />}
+			{showPopup && (
+				<SignInPopup
+					onClose={() => setShowPopup(false)}
+					onSubmit={onSignUp}
+				/>
+			)}
 			{session.data?.user?.name ?? 'Guest'}
 		</div>
 	);

@@ -28,9 +28,9 @@ const ValidationWrapper = ({ children }: { children: ReactNode }) => {
 			);
 			if (status === 'authenticated') {
 				const userComparisonName =
-					localStorageUser[UsersParser.NAME] === data.user?.name;
+					localStorageUser?.[UsersParser.NAME] === data.user?.name;
 				const userComparisonEmail =
-					localStorageUser[UsersParser.EMAIL] === data.user?.email;
+					localStorageUser?.[UsersParser.EMAIL] === data.user?.email;
 				const allUsersWithThisId = await getData({
 					where: { id: localStorageUser[UsersParser.ID] },
 				});
