@@ -1,4 +1,5 @@
-export const URL_sewingKits = '/sewingKits';
-export const URL_freePatterns = '/freePatterns';
-export const URL_outfitBuilder = '/outfitBuilder';
-export const URL_outfitFinder = '/outfitFinder';
+export const URL_home = '/browse';
+export const URL_outfitBuilder = '/outfit-builder';
+export const URL_exploreOutfits = '/explore-outfits';
+export const URL_favorites = '/favorites';
+export const URL_cart = '/cart';

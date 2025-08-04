@@ -1,4 +1,4 @@
-import PhoneFooter from '@/commons/phoneFooter';
+import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
 import Banner from '@/components/browse/banner';
 import Filters from '@/components/browse/filters';
 import BrowseItems from '@/components/browse/browseItems';
