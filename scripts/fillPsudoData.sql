@@ -32,7 +32,7 @@ values
         'john@example.com',
         '{"kit1", "kit2", "kit3"}',
         '{"item1", "item2", "item3"}',
-        '{"tool1", "tool2", "tool3"}'
+        '{"tool-1", "foot-2", "foot-3"}'
     ),
     (
         'user2',
@@ -107,8 +107,9 @@ values
         '{"tool28", "tool29", "tool30"}'
     );
 
-insert into
+INSERT INTO
     tools (
+        id,
         title,
         base_price,
         markup_price,
@@ -117,35 +118,129 @@ insert into
         in_stock,
         order_link
     )
-values
+VALUES
     (
-        'scissors',
+        'fab-cotton-green',
+        'green cotton fabric',
         10,
         5,
-        'scissors.jpg',
-        true,
+        'cotton_green.jpg',
+        false,
         100,
-        'scissors_order'
+        'fab-cotton-green_order'
     ),
     (
-        'needle',
-        5,
-        3,
-        'needle.jpg',
-        true,
-        200,
-        'needle_order'
+        'fab-cotton-blue',
+        'blue cotton fabric',
+        12,
+        6,
+        'cotton_blue.jpg',
+        false,
+        80,
+        'fab-cotton-blue_order'
     ),
     (
-        'thread',
+        'fab-linen-brown',
+        'brown linen fabric',
+        15,
+        7,
+        'linen_brown.jpg',
+        false,
+        120,
+        'fab-linen-brown_order'
+    ),
+    (
+        'fab-linen-white',
+        'white linen fabric',
+        14,
+        6,
+        'linen_white.jpg',
+        false,
+        90,
+        'fab-linen-white_order'
+    ),
+    (
+        'fab-silk-black',
+        'black silk fabric',
+        25,
+        10,
+        'silk_black.jpg',
+        false,
+        60,
+        'fab-silk-black_order'
+    ),
+    (
+        'fab-silk-purple',
+        'purple silk fabric',
+        28,
+        12,
+        'silk_purple.jpg',
+        false,
+        50,
+        'fab-silk-purple_order'
+    ),
+    (
+        'thread-green',
+        'green thread 200m',
         3,
         2,
-        'thread.jpg',
-        true,
+        'thread_green.jpg',
+        false,
         150,
-        'thread_order'
+        'thread-green_order'
     ),
     (
+        'thread-blue',
+        'blue thread 200m',
+        3,
+        2,
+        'thread_blue.jpg',
+        false,
+        140,
+        'thread-blue_order'
+    ),
+    (
+        'thread-brown',
+        'brown thread 200m',
+        3,
+        2,
+        'thread_brown.jpg',
+        false,
+        130,
+        'thread-brown_order'
+    ),
+    (
+        'thread-white',
+        'white thread 200m',
+        3,
+        2,
+        'thread_white.jpg',
+        false,
+        160,
+        'thread-white_order'
+    ),
+    (
+        'thread-black',
+        'black thread 200m',
+        3,
+        2,
+        'thread_black.jpg',
+        false,
+        170,
+        'thread-black_order'
+    ),
+    (
+        'thread-purple',
+        'purple thread 200m',
+        3,
+        2,
+        'thread_purple.jpg',
+        false,
+        120,
+        'thread-purple_order'
+    ),
+    (
+        'tool-101',
         'measuring tape',
         8,
         4,
@@ -155,15 +250,17 @@ values
         'measuring_tape_order'
     ),
     (
+        'tool-102',
         'sewing machine',
         200,
         100,
         'sewing_machine.jpg',
-        false,
+        true,
         50,
         'sewing_machine_order'
     ),
     (
+        'tool-103',
         'iron',
         15,
         10,
@@ -172,8 +269,18 @@ values
         120,
         'iron_order'
     ),
-    ('pins', 2, 1, 'pins.jpg', true, 300, 'pins_order'),
     (
+        'tool-104',
+        'pins set',
+        2,
+        1,
+        'pins.jpg',
+        true,
+        300,
+        'pins_order'
+    ),
+    (
+        'tool-105',
         'fabric scissors',
         12,
         6,
@@ -183,88 +290,199 @@ values
         'fabric_scissors_order'
     ),
     (
-        'cutting mat',
-        20,
-        15,
-        'cutting_mat.jpg',
+        'foot-201',
+        'zipper foot',
+        10,
+        5,
+        'zipper_foot.jpg',
         true,
-        70,
-        'cutting_mat_order'
+        40,
+        'zipper_foot_order'
     ),
     (
-        'seam ripper',
-        4,
-        2,
-        'seam_ripper.jpg',
+        'foot-202',
+        'buttonhole foot',
+        12,
+        6,
+        'buttonhole_foot.jpg',
         true,
-        180,
-        'seam_ripper_order'
+        35,
+        'buttonhole_foot_order'
+    ),
+    (
+        'foot-203',
+        'walking foot',
+        18,
+        9,
+        'walking_foot.jpg',
+        true,
+        25,
+        'walking_foot_order'
     );
 
-insert into
+INSERT INTO
     shop_item_bundles (
         id,
         title,
-        tools_needed,
+        tools_id_needed,
         fabric_type,
         fabric_length,
         tags,
         item_ids_per_color,
         additional_images_src
     )
-values
+VALUES
     (
         'bundle1',
         'summer dress bundle',
-        '{"scissors", "needle", "thread"}',
+        '{tool-101, tool-102, tool-103}',
         'cotton',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "dress", "is_modest": true, "collection": "summer"}',
-        '{"kit1", "kit2", "kit3"}',
-        '{"image1.jpg", "image2.jpg", "image3.jpg"}'
+        '{"kit1", "kit2", "kit3", "kit4"}',
+        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg"}'
     ),
     (
         'bundle2',
         'winter coat bundle',
-        '{"scissors", "thread", "fabric scissors"}',
+        '{tool-102, tool-104, tool-105, foot-201}',
         'wool',
         '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
         '{"type": "jacket", "is_modest": false, "collection": "winter"}',
-        '{"kit4", "kit5", "kit6"}',
-        '{"image4.jpg", "image5.jpg", "image6.jpg"}'
+        '{"kit5", "kit6", "kit7"}',
+        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg"}'
     ),
     (
         'bundle3',
         'formal suit bundle',
-        '{"scissors", "needle", "thread"}',
+        '{tool-103, tool-104, foot-202}',
         'polyester',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
-        '{"type": "suit", "is_modest": true, "collection": "formal"}',
-        '{"kit7", "kit8", "kit9"}',
-        '{"image7.jpg", "image8.jpg", "image9.jpg"}'
+        '{"type": "pants", "is_modest": true, "collection": "formal"}',
+        '{"kit8", "kit9", "kit10", "kit11"}',
+        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle4',
         'summer shirt bundle',
-        '{"scissors", "needle", "thread"}',
+        '{tool-104, tool-103, tool-102, foot-203}',
         'cotton',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "shirt", "is_modest": true, "collection": "summer"}',
-        '{"kit10", "kit2", "kit3"}',
-        '{"image10.jpg", "image11.jpg", "image12.jpg"}'
+        '{"kit12", "kit13"}',
+        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle5',
         'casual skirt bundle',
-        '{"scissors", "needle", "thread"}',
+        '{tool-104, tool-105, foot-201}',
         'linen',
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "skirt", "is_modest": false, "collection": "casual"}',
-        '{"kit3", "kit4", "kit5"}',
-        '{"image13.jpg", "image14.jpg", "image15.jpg"}'
+        '{"kit14", "kit15", "kit1", "kit2", "kit3"}',
+        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic1.jpg"}'
+    ),
+    (
+        'bundle6',
+        'sport shorts bundle',
+        '{tool-101, tool-103, foot-202}',
+        'nylon',
+        '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
+        '{"type": "shorts", "is_modest": false, "collection": "sport"}',
+        '{"kit4", "kit5", "kit6"}',
+        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic5.jpg"}'
+    ),
+    (
+        'bundle7',
+        'goth dress bundle',
+        '{tool-102, foot-203, tool-105}',
+        'silk',
+        '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
+        '{"type": "dress", "is_modest": true, "collection": "goth"}',
+        '{"kit7", "kit8", "kit9", "kit10"}',
+        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic2.jpg"}'
+    ),
+    (
+        'bundle8',
+        'cottage core shirt bundle',
+        '{tool-101, tool-104, foot-201}',
+        'cotton',
+        '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
+        '{"type": "shirt", "is_modest": true, "collection": "cottage core"}',
+        '{"kit11", "kit12", "kit13"}',
+        '{"placeholders/additionalPic4.jpg", "placeholders/additionalPic5.jpg", "placeholders/additionalPic1.jpg"}'
+    ),
+    (
+        'bundle9',
+        'ethereal pants bundle',
+        '{tool-103, tool-105, foot-202}',
+        'silk',
+        '{"xs": 1.5, "s": 2, "m": 2.5, "l": 3, "xl": 3.5, "xxl": 4, "xxxl": 4.5}',
+        '{"type": "pants", "is_modest": true, "collection": "ethereal"}',
+        '{"kit14", "kit15", "kit1"}',
+        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
+    ),
+    (
+        'bundle10',
+        'cyberwear jacket bundle',
+        '{tool-102, tool-104, foot-203}',
+        'polyester',
+        '{"xs": 2, "s": 2.5, "m": 3, "l": 3.5, "xl": 4, "xxl": 4.5, "xxxl": 5}',
+        '{"type": "jacket", "is_modest": false, "collection": "cyberwear"}',
+        '{"kit2", "kit3", "kit4", "kit5"}',
+        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic3.jpg"}'
+    ),
+    (
+        'bundle11',
+        'formal dress bundle',
+        '{tool-101, tool-105, foot-201}',
+        'silk',
+        '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
+        '{"type": "dress", "is_modest": true, "collection": "formal"}',
+        '{"kit6", "kit7", "kit8", "kit9", "kit10"}',
+        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg", "placeholders/additionalPic2.jpg"}'
+    ),
+    (
+        'bundle12',
+        'cute skirt bundle',
+        '{tool-103, tool-104, foot-202}',
+        'cotton',
+        '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
+        '{"type": "skirt", "is_modest": true, "collection": "cute"}',
+        '{"kit11", "kit12"}',
+        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic1.jpg"}'
+    ),
+    (
+        'bundle13',
+        'casual pants bundle',
+        '{tool-101, tool-102, tool-105}',
+        'linen',
+        '{"xs": 1.5, "s": 2, "m": 2.5, "l": 3, "xl": 3.5, "xxl": 4, "xxxl": 4.5}',
+        '{"type": "pants", "is_modest": false, "collection": "casual"}',
+        '{"kit13", "kit14", "kit15", "kit1"}',
+        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
+    ),
+    (
+        'bundle14',
+        'sport shirt bundle',
+        '{tool-104, foot-202, tool-103}',
+        'nylon',
+        '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
+        '{"type": "shirt", "is_modest": false, "collection": "sport"}',
+        '{"kit2", "kit3", "kit4"}',
+        '{"placeholders/additionalPic4.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg"}'
+    ),
+    (
+        'bundle15',
+        'goth jacket bundle',
+        '{tool-102, tool-105, foot-203}',
+        'wool',
+        '{"xs": 2, "s": 2.5, "m": 3, "l": 3.5, "xl": 4, "xxl": 4.5, "xxxl": 5}',
+        '{"type": "jacket", "is_modest": true, "collection": "goth"}',
+        '{"kit5", "kit6", "kit7", "kit8"}',
+        '{"placeholders/additionalPic5.jpg", "placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg"}'
     );
-
-insert into
+INSERT INTO
     sewing_kit_items (
         id,
         bundle_id,
@@ -274,97 +492,86 @@ insert into
         style_tags,
         outfit_variations_ids
     )
-values
-    (
-        'kit1',
-        'bundle1',
-        'white',
-        '#ffffff',
-        '/placeholders/outfitPic1.jpg',
-        '{"casual", "formal"}',
-        '{"variation1", "variation2"}'
-    ),
-    (
-        'kit2',
-        'bundle2',
-        'black',
-        '#000000',
-        '/placeholders/outfitPic2.jpg',
-        '{"formal", "casual"}',
-        '{"variation3", "variation4"}'
-    ),
-    (
-        'kit3',
-        'bundle3',
-        'blue',
-        '#0000ff',
-        '/placeholders/outfitPic3.jpg',
-        '{"formal", "casual"}',
-        '{"variation5", "variation6"}'
-    ),
-    (
-        'kit4',
-        'bundle4',
-        'red',
-        '#ff0000',
-        '/placeholders/outfitPic4.jpg',
-        '{"casual"}',
-        '{"variation7", "variation8"}'
-    ),
-    (
-        'kit5',
-        'bundle5',
-        'green',
-        '#008000',
-        '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
-        '{"variation9", "variation10"}'
-    ),
-    (
-        'kit6',
-        'bundle1',
-        'yellow',
-        '#ffff00',
-        '/placeholders/outfitPic1.jpg',
-        '{"casual"}',
-        '{"variation11", "variation12"}'
-    ),
-    (
-        'kit7',
-        'bundle2',
-        'orange',
-        '#ffa500',
-        '/placeholders/outfitPic2.jpg',
-        '{"casual"}',
-        '{"variation13", "variation14"}'
-    ),
-    (
-        'kit8',
-        'bundle3',
-        'pink',
-        '#ffc0cb',
-        '/placeholders/outfitPic3.jpg',
-        '{"formal"}',
-        '{"variation15", "variation16"}'
-    ),
-    (
-        'kit9',
-        'bundle4',
-        'purple',
-        '#800080',
-        '/placeholders/outfitPic4.jpg',
-        '{"casual"}',
-        '{"variation17", "variation18"}'
-    ),
-    (
-        'kit10',
-        'bundle5',
-        'brown',
-        '#a52a2a',
-        '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
-        '{"variation19", "variation20"}'
-    );
+VALUES
+    -- Bundle 1 (4 kits)
+    ('kit1', 'bundle1', 'white', NULL, '/placeholders/outfitPic2.jpg', '{"casual", "formal"}', '{"variation1", "variation2"}'),
+    ('kit2', 'bundle1', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation3", "variation4"}'),
+    ('kit3', 'bundle1', 'blue', NULL, '/placeholders/outfitPic4.jpg', '{"casual"}', '{"variation5", "variation6"}'),
+    ('kit4', 'bundle1', 'red', '#ff0000', '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation7", "variation8"}'),
+
+    -- Bundle 2 (3 kits)
+    ('kit5', 'bundle2', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation9", "variation10"}'),
+    ('kit6', 'bundle2', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation11", "variation12"}'),
+    ('kit7', 'bundle2', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation13", "variation14"}'),
+
+    -- Bundle 3 (4 kits)
+    ('kit8', 'bundle3', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation15", "variation16"}'),
+    ('kit9', 'bundle3', 'purple', '#800080', '/placeholders/outfitPic1.jpg', '{"casual"}', '{"variation17", "variation18"}'),
+    ('kit10', 'bundle3', 'brown', NULL, '/placeholders/outfitPic3.jpg', '{"casual"}', '{"variation19", "variation20"}'),
+    ('kit11', 'bundle3', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation21", "variation22"}'),
+
+    -- Bundle 4 (3 kits)
+    ('kit12', 'bundle4', 'white', '#ffffff', '/placeholders/outfitPic2.jpg', '{"casual", "formal"}', '{"variation23", "variation24"}'),
+    ('kit13', 'bundle4', 'blue', NULL, '/placeholders/outfitPic4.jpg', '{"casual"}', '{"variation25", "variation26"}'),
+    ('kit14', 'bundle4', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation27", "variation28"}'),
+
+    -- Bundle 5 (4 kits)
+    ('kit15', 'bundle5', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation29", "variation30"}'),
+    ('kit16', 'bundle5', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation31", "variation32"}'),
+    ('kit17', 'bundle5', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation33", "variation34"}'),
+    ('kit18', 'bundle5', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation35", "variation36"}'),
+
+    -- Bundle 6 (3 kits)
+    ('kit19', 'bundle6', 'purple', NULL, '/placeholders/outfitPic1.jpg', '{"casual"}', '{"variation37", "variation38"}'),
+    ('kit20', 'bundle6', 'brown', NULL, '/placeholders/outfitPic3.jpg', '{"casual"}', '{"variation39", "variation40"}'),
+    ('kit21', 'bundle6', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation41", "variation42"}'),
+
+    -- Bundle 7 (4 kits)
+    ('kit22', 'bundle7', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation43", "variation44"}'),
+    ('kit23', 'bundle7', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation45", "variation46"}'),
+    ('kit24', 'bundle7', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation47", "variation48"}'),
+    ('kit25', 'bundle7', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation49", "variation50"}'),
+
+    -- Bundle 8 (3 kits)
+    ('kit26', 'bundle8', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation51", "variation52"}'),
+    ('kit27', 'bundle8', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation53", "variation54"}'),
+    ('kit28', 'bundle8', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation55", "variation56"}'),
+
+    -- Bundle 9 (4 kits)
+    ('kit29', 'bundle9', 'purple', NULL, '/placeholders/outfitPic14.jpg', '{"casual"}', '{"variation57", "variation58"}'),
+    ('kit30', 'bundle9', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation59", "variation60"}'),
+    ('kit31', 'bundle9', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation61", "variation62"}'),
+    ('kit32', 'bundle9', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation63", "variation64"}'),
+
+    -- Bundle 10 (3 kits)
+    ('kit33', 'bundle10', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation65", "variation66"}'),
+    ('kit34', 'bundle10', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation67", "variation68"}'),
+    ('kit35', 'bundle10', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation69", "variation70"}'),
+
+    -- Bundle 11 (4 kits)
+    ('kit36', 'bundle11', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation71", "variation72"}'),
+    ('kit37', 'bundle11', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation73", "variation74"}'),
+    ('kit38', 'bundle11', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation75", "variation76"}'),
+    ('kit39', 'bundle11', 'purple', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation77", "variation78"}'),
+
+    -- Bundle 12 (3 kits)
+    ('kit40', 'bundle12', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation79", "variation80"}'),
+    ('kit41', 'bundle12', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation81", "variation82"}'),
+    ('kit42', 'bundle12', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation83", "variation84"}'),
+
+    -- Bundle 13 (4 kits)
+    ('kit43', 'bundle13', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation85", "variation86"}'),
+    ('kit44', 'bundle13', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation87", "variation88"}'),
+    ('kit45', 'bundle13', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation89", "variation90"}'),
+    ('kit46', 'bundle13', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation91", "variation92"}'),
+
+    -- Bundle 14 (3 kits)
+    ('kit47', 'bundle14', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation93", "variation94"}'),
+    ('kit48', 'bundle14', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation95", "variation96"}'),
+    ('kit49', 'bundle14', 'purple', NULL, '/placeholders/outfitPic14.jpg', '{"casual"}', '{"variation97", "variation98"}'),
+
+    -- Bundle 15 (3 kits)
+    ('kit50', 'bundle15', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation99", "variation100"}');
 
 insert into
     outfit_variations (id, item_id, color, png_src, x, y)

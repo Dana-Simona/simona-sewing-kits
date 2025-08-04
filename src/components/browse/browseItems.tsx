@@ -5,7 +5,6 @@ import useGetData from '@/models/utils/db/getData';
 import useCountRows from '@/models/utils/db/countRows';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { CustomInfiniteScroll } from '@/commons/infiniteScroll';
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
 import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
 
 const BrowseItems: React.FC = () => {

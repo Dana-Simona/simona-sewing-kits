@@ -4,6 +4,8 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
+import { cn } from '@/lib/utils';
+import { ParseColorSwatchToClass } from '@/models/enums/colors';
 
 interface Props {
 	kit: SewingKitItem;
@@ -14,9 +16,11 @@ interface Props {
 const CardColor: React.FC<Props> = ({ kit, setDisplayedKit, isSelected }) => {
 	return (
 		<button
-			className={`size-10 rounded-full ${
-				isSelected && 'ring-stone-700 ring-2'
-			}`}
+			className={cn(
+				`${ParseColorSwatchToClass[kit.color]}`,
+				'size-10 rounded-full colorSwatchHover',
+				isSelected && 'colorSwatchSelected'
+			)}
 			style={{
 				backgroundColor: kit[SewingKitItemParser.CUSTOM_HEX],
 			}}

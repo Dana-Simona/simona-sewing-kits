@@ -1,5 +1,5 @@
 export enum ToolsParser {
-	ID = 'number',
+	ID = 'id',
 	TITLE = 'title',
 	BASE_PRICE = 'base_price',
 	MARKUP_PRICE = 'markup_price',

@@ -5,7 +5,7 @@ import { GarmentTypes } from '../enums/garmentTypes';
 export enum ShopItemsBundleParser {
 	ID = 'id',
 	TITLE = 'title',
-	TOOLS_NEEDED = 'tools_needed',
+	TOOLS_ID_NEEDED = 'tools_id_needed',
 	FABRIC_TYPE = 'fabric_type',
 	FABRIC_LENGTH = 'fabric_length',
 	TAGS = 'tags',
@@ -20,7 +20,7 @@ export enum ShopItemsBundleParser {
 export interface ShopItemsBundle {
 	[ShopItemsBundleParser.ID]: string;
 	[ShopItemsBundleParser.TITLE]: string;
-	[ShopItemsBundleParser.TOOLS_NEEDED]: Tools[];
+	[ShopItemsBundleParser.TOOLS_ID_NEEDED]: Tools[];
 	[ShopItemsBundleParser.FABRIC_TYPE]: FabricTypes;
 	[ShopItemsBundleParser.FABRIC_LENGTH]: {
 		xs: number;
@@ -44,7 +44,7 @@ export interface ShopItemsBundle {
 export const mockBundle: ShopItemsBundle = {
 	id: '111',
 	title: 'new sewing kit 1',
-	tools_needed: [],
+	tools_id_needed: [],
 	fabric_type: FabricTypes.COTTON,
 	fabric_length: {
 		xs: 1,

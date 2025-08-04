@@ -11,7 +11,7 @@ create table users(
 
 drop table if exists tools cascade;
 create table tools(
-    id serial,
+    id text,
     title text not null,
     base_price int not null,
     markup_price int not null,
@@ -72,7 +72,7 @@ drop table if exists shop_item_bundles cascade;
 create table shop_item_bundles (
     id text primary key,
     title text not null,
-    tools_needed text[],
+    tools_id_needed text[],
     fabric_type fabric_types,
     fabric_length jsonb,
     tags jsonb,

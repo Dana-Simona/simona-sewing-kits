@@ -13,6 +13,9 @@ import {
 
 import LikeButton from './likeButton';
 import CardColors from './cardColors/cardColors';
+import CardPrice from './cardPrice';
+import CardTitle from './cardTitle';
+import Link from 'next/link';
 
 interface Props {
 	product: ShopItemsBundle;
@@ -44,19 +47,30 @@ const LikableCard: React.FC<Props> = ({ product }) => {
 	return (
 		<div>
 			{displayedKit && (
-				<div className='flex flex-col w-full justify-center items-center relative'>
-					<LikeButton product={displayedKit} />
-					<img
-						src={displayedKit?.[SewingKitItemParser.SRC]}
-						className='w-full h-full object-cover rounded-2xl aspect-[3/4]'
+				<div className='flex flex-col justify-center items-center'>
+					<CardTitle product={product} />
+					<div className='flex flex-col w-full justify-center items-center relative'>
+						<Link
+							href={`/browse/${
+								product[ShopItemsBundleParser.ID]
+							}`}
+							className='w-full'
+						>
+							<img
+								src={displayedKit?.[SewingKitItemParser.SRC]}
+								className='w-full h-full object-cover rounded-2xl aspect-[3/4]'
+							/>
+						</Link>
+						<LikeButton product={displayedKit} />
+					</div>
+					<CardColors
+						allKitsInBundle={allKitsInBundle}
+						displayedKit={displayedKit}
+						setDisplayedKit={setDisplayedKit}
 					/>
+					<CardPrice product={product} />
 				</div>
 			)}
-			<CardColors
-				allKitsInBundle={allKitsInBundle}
-				displayedKit={displayedKit}
-				setDisplayedKit={setDisplayedKit}
-			/>
 		</div>
 	);
 };
