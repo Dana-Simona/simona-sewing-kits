@@ -1,20 +1,36 @@
-import { SewingKitItem, SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
-import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
-import { TableNames } from '@/models/interfaces/tableNames';
-import useGetData from '@/models/utils/db/getData';
+import Link from 'next/link';
+
+import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
+import {
+	SewingKitItem,
+	SewingKitItemParser,
+} from '@/models/interfaces/sewingKitItem';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/shopItemBundle';
 
 interface Props {
-	product: ShopItemsBundle;
+	bundle: ShopItemsBundle;
+	displayedKit: SewingKitItem | string;
 }
 
-const Card: React.FC<Props> = ({ product }) => {
-	// const firstItem = product[ShopItemsBundleParser.ITEM_IDS_PER_COLOR];
-	// const { getData } = useGetData(TableNames.SEWING_KIT_ITEMS);
+const Card: React.FC<Props> = ({ bundle, displayedKit }) => {
+	const shownSrc =
+		typeof displayedKit === 'string'
+			? displayedKit
+			: displayedKit?.[SewingKitItemParser.SRC];
 
 	return (
-		<div className='flex flex-col bg-gray-400 w-full justify-center items-center aspect-[3/4] rounded-2xl'>
-			{/* <img src={product[ShopItemsBundleParser.SRC]} className='w-full h-full object-cover rounded-2xl' /> */}
-		</div>
+		<Link
+			href={URL_bundlePagePrefix + bundle[ShopItemsBundleParser.ID]}
+			className='w-full'
+		>
+			<img
+				src={shownSrc}
+				className='card'
+			/>
+		</Link>
 	);
 };
 

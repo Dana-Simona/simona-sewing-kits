@@ -15,7 +15,7 @@ const CardPrice: React.FC<Props> = ({ product }) => {
 	const avgPrice = avgLength * pricePerMeter;
 	const avgPriceWithTwoDecimals = Math.round(avgPrice * 100) / 100;
 
-	return <div>{avgPriceWithTwoDecimals}$</div>;
+	return <div className='text-lg pc:text-4xl'>{avgPriceWithTwoDecimals}$</div>;
 };
 
 export default CardPrice;

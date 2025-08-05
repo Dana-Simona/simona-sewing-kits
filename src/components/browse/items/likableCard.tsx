@@ -16,13 +16,18 @@ import CardColors from './cardColors/cardColors';
 import CardPrice from './cardPrice';
 import CardTitle from './cardTitle';
 import Link from 'next/link';
+import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
+import Card from './card';
 
 interface Props {
 	product: ShopItemsBundle;
+	colors?: boolean;
 }
 
-const LikableCard: React.FC<Props> = ({ product }) => {
-	const { getData } = useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS);
+const LikableCard: React.FC<Props> = ({ product, colors }) => {
+	const { getData, isLoading } = useGetData<SewingKitItem>(
+		TableNames.SEWING_KIT_ITEMS
+	);
 
 	const [allKitsInBundle, setAllKitsInBundle] = useState<SewingKitItem[]>([]);
 	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>();
@@ -46,29 +51,30 @@ const LikableCard: React.FC<Props> = ({ product }) => {
 
 	return (
 		<div>
-			{displayedKit && (
-				<div className='flex flex-col justify-center items-center'>
+			{displayedKit && !isLoading && (
+				<div
+					className='flex flex-col justify-center items-center
+				laptop:mb-5
+				pc:mb-20'
+				>
 					<CardTitle product={product} />
 					<div className='flex flex-col w-full justify-center items-center relative'>
-						<Link
-							href={`/browse/${
-								product[ShopItemsBundleParser.ID]
-							}`}
-							className='w-full'
-						>
-							<img
-								src={displayedKit?.[SewingKitItemParser.SRC]}
-								className='w-full h-full object-cover rounded-2xl aspect-[3/4]'
-							/>
-						</Link>
+						<Card
+							bundle={product}
+							displayedKit={displayedKit}
+						/>
 						<LikeButton product={displayedKit} />
 					</div>
-					<CardColors
-						allKitsInBundle={allKitsInBundle}
-						displayedKit={displayedKit}
-						setDisplayedKit={setDisplayedKit}
-					/>
-					<CardPrice product={product} />
+					{colors && (
+						<>
+							<CardColors
+								allKitsInBundle={allKitsInBundle}
+								displayedKit={displayedKit}
+								setDisplayedKit={setDisplayedKit}
+							/>
+							<CardPrice product={product} />
+						</>
+					)}
 				</div>
 			)}
 		</div>

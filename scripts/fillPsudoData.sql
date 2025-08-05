@@ -340,7 +340,7 @@ VALUES
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "dress", "is_modest": true, "collection": "summer"}',
         '{"kit1", "kit2", "kit3", "kit4"}',
-        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg"}'
+        '{"/placeholders/additionalPic1.jpg", "/placeholders/additionalPic2.jpg", "/placeholders/additionalPic3.jpg"}'
     ),
     (
         'bundle2',
@@ -350,7 +350,7 @@ VALUES
         '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
         '{"type": "jacket", "is_modest": false, "collection": "winter"}',
         '{"kit5", "kit6", "kit7"}',
-        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg"}'
+        '{"/placeholders/additionalPic2.jpg", "/placeholders/additionalPic3.jpg", "/placeholders/additionalPic4.jpg"}'
     ),
     (
         'bundle3',
@@ -360,7 +360,7 @@ VALUES
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "pants", "is_modest": true, "collection": "formal"}',
         '{"kit8", "kit9", "kit10", "kit11"}',
-        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic5.jpg"}'
+        '{"/placeholders/additionalPic3.jpg", "/placeholders/additionalPic4.jpg", "/placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle4',
@@ -370,7 +370,7 @@ VALUES
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "shirt", "is_modest": true, "collection": "summer"}',
         '{"kit12", "kit13"}',
-        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
+        '{"/placeholders/additionalPic1.jpg", "/placeholders/additionalPic3.jpg", "/placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle5',
@@ -380,7 +380,7 @@ VALUES
         '{"xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "xxxl": 7}',
         '{"type": "skirt", "is_modest": false, "collection": "casual"}',
         '{"kit14", "kit15", "kit1", "kit2", "kit3"}',
-        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic1.jpg"}'
+        '{"/placeholders/additionalPic2.jpg", "/placeholders/additionalPic4.jpg", "/placeholders/additionalPic1.jpg"}'
     ),
     (
         'bundle6',
@@ -390,7 +390,7 @@ VALUES
         '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
         '{"type": "shorts", "is_modest": false, "collection": "sport"}',
         '{"kit4", "kit5", "kit6"}',
-        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic5.jpg"}'
+        '{"/placeholders/additionalPic1.jpg", "/placeholders/additionalPic2.jpg", "/placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle7',
@@ -400,7 +400,7 @@ VALUES
         '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
         '{"type": "dress", "is_modest": true, "collection": "goth"}',
         '{"kit7", "kit8", "kit9", "kit10"}',
-        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic2.jpg"}'
+        '{"/placeholders/additionalPic3.jpg", "/placeholders/additionalPic4.jpg", "/placeholders/additionalPic2.jpg"}'
     ),
     (
         'bundle8',
@@ -410,7 +410,7 @@ VALUES
         '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
         '{"type": "shirt", "is_modest": true, "collection": "cottage core"}',
         '{"kit11", "kit12", "kit13"}',
-        '{"placeholders/additionalPic4.jpg", "placeholders/additionalPic5.jpg", "placeholders/additionalPic1.jpg"}'
+        '{"/placeholders/additionalPic4.jpg", "/placeholders/additionalPic5.jpg", "/placeholders/additionalPic1.jpg"}'
     ),
     (
         'bundle9',
@@ -420,7 +420,7 @@ VALUES
         '{"xs": 1.5, "s": 2, "m": 2.5, "l": 3, "xl": 3.5, "xxl": 4, "xxxl": 4.5}',
         '{"type": "pants", "is_modest": true, "collection": "ethereal"}',
         '{"kit14", "kit15", "kit1"}',
-        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
+        '{"/placeholders/additionalPic2.jpg", "/placeholders/additionalPic3.jpg", "/placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle10',
@@ -430,7 +430,7 @@ VALUES
         '{"xs": 2, "s": 2.5, "m": 3, "l": 3.5, "xl": 4, "xxl": 4.5, "xxxl": 5}',
         '{"type": "jacket", "is_modest": false, "collection": "cyberwear"}',
         '{"kit2", "kit3", "kit4", "kit5"}',
-        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic3.jpg"}'
+        '{"/placeholders/additionalPic1.jpg", "/placeholders/additionalPic4.jpg", "/placeholders/additionalPic3.jpg"}'
     ),
     (
         'bundle11',
@@ -440,7 +440,7 @@ VALUES
         '{"xs": 2, "s": 3, "m": 4, "l": 5, "xl": 6, "xxl": 7, "xxxl": 8}',
         '{"type": "dress", "is_modest": true, "collection": "formal"}',
         '{"kit6", "kit7", "kit8", "kit9", "kit10"}',
-        '{"placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg", "placeholders/additionalPic2.jpg"}'
+        '{"/placeholders/additionalPic3.jpg", "/placeholders/additionalPic5.jpg", "/placeholders/additionalPic2.jpg"}'
     ),
     (
         'bundle12',
@@ -450,7 +450,7 @@ VALUES
         '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
         '{"type": "skirt", "is_modest": true, "collection": "cute"}',
         '{"kit11", "kit12"}',
-        '{"placeholders/additionalPic2.jpg", "placeholders/additionalPic4.jpg", "placeholders/additionalPic1.jpg"}'
+        '{"/placeholders/additionalPic2.jpg", "/placeholders/additionalPic4.jpg", "/placeholders/additionalPic1.jpg"}'
     ),
     (
         'bundle13',
@@ -460,7 +460,7 @@ VALUES
         '{"xs": 1.5, "s": 2, "m": 2.5, "l": 3, "xl": 3.5, "xxl": 4, "xxxl": 4.5}',
         '{"type": "pants", "is_modest": false, "collection": "casual"}',
         '{"kit13", "kit14", "kit15", "kit1"}',
-        '{"placeholders/additionalPic1.jpg", "placeholders/additionalPic3.jpg", "placeholders/additionalPic5.jpg"}'
+        '{"/placeholders/additionalPic1.jpg", "/placeholders/additionalPic3.jpg", "/placeholders/additionalPic5.jpg"}'
     ),
     (
         'bundle14',
@@ -470,7 +470,7 @@ VALUES
         '{"xs": 1, "s": 1.5, "m": 2, "l": 2.5, "xl": 3, "xxl": 3.5, "xxxl": 4}',
         '{"type": "shirt", "is_modest": false, "collection": "sport"}',
         '{"kit2", "kit3", "kit4"}',
-        '{"placeholders/additionalPic4.jpg", "placeholders/additionalPic2.jpg", "placeholders/additionalPic3.jpg"}'
+        '{"/placeholders/additionalPic4.jpg", "/placeholders/additionalPic2.jpg", "/placeholders/additionalPic3.jpg"}'
     ),
     (
         'bundle15',
@@ -480,8 +480,9 @@ VALUES
         '{"xs": 2, "s": 2.5, "m": 3, "l": 3.5, "xl": 4, "xxl": 4.5, "xxxl": 5}',
         '{"type": "jacket", "is_modest": true, "collection": "goth"}',
         '{"kit5", "kit6", "kit7", "kit8"}',
-        '{"placeholders/additionalPic5.jpg", "placeholders/additionalPic1.jpg", "placeholders/additionalPic2.jpg"}'
+        '{"/placeholders/additionalPic5.jpg", "/placeholders/additionalPic1.jpg", "/placeholders/additionalPic2.jpg"}'
     );
+
 INSERT INTO
     sewing_kit_items (
         id,
@@ -494,84 +495,470 @@ INSERT INTO
     )
 VALUES
     -- Bundle 1 (4 kits)
-    ('kit1', 'bundle1', 'white', NULL, '/placeholders/outfitPic2.jpg', '{"casual", "formal"}', '{"variation1", "variation2"}'),
-    ('kit2', 'bundle1', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation3", "variation4"}'),
-    ('kit3', 'bundle1', 'blue', NULL, '/placeholders/outfitPic4.jpg', '{"casual"}', '{"variation5", "variation6"}'),
-    ('kit4', 'bundle1', 'red', '#ff0000', '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation7", "variation8"}'),
-
+    (
+        'kit1',
+        'bundle1',
+        'white',
+        NULL,
+        '/placeholders/outfitPic2.jpg',
+        '{"casual", "formal"}',
+        '{"variation1", "variation2"}'
+    ),
+    (
+        'kit2',
+        'bundle1',
+        'black',
+        NULL,
+        '/placeholders/outfitPic13.jpg',
+        '{"formal"}',
+        '{"variation3", "variation4"}'
+    ),
+    (
+        'kit3',
+        'bundle1',
+        'blue',
+        NULL,
+        '/placeholders/outfitPic4.jpg',
+        '{"casual"}',
+        '{"variation5", "variation6"}'
+    ),
+    (
+        'kit4',
+        'bundle1',
+        'red',
+        '#ff0000',
+        '/placeholders/outfitPic5.jpg',
+        '{"casual"}',
+        '{"variation7", "variation8"}'
+    ),
     -- Bundle 2 (3 kits)
-    ('kit5', 'bundle2', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation9", "variation10"}'),
-    ('kit6', 'bundle2', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation11", "variation12"}'),
-    ('kit7', 'bundle2', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation13", "variation14"}'),
-
+    (
+        'kit5',
+        'bundle2',
+        'green',
+        NULL,
+        '/placeholders/outfitPic12.jpg',
+        '{"casual"}',
+        '{"variation9", "variation10"}'
+    ),
+    (
+        'kit6',
+        'bundle2',
+        'yellow',
+        NULL,
+        '/placeholders/outfitPic15.jpg',
+        '{"casual"}',
+        '{"variation11", "variation12"}'
+    ),
+    (
+        'kit7',
+        'bundle2',
+        'orange',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation13", "variation14"}'
+    ),
     -- Bundle 3 (4 kits)
-    ('kit8', 'bundle3', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation15", "variation16"}'),
-    ('kit9', 'bundle3', 'purple', '#800080', '/placeholders/outfitPic1.jpg', '{"casual"}', '{"variation17", "variation18"}'),
-    ('kit10', 'bundle3', 'brown', NULL, '/placeholders/outfitPic3.jpg', '{"casual"}', '{"variation19", "variation20"}'),
-    ('kit11', 'bundle3', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation21", "variation22"}'),
-
+    (
+        'kit8',
+        'bundle3',
+        'pink',
+        NULL,
+        '/placeholders/outfitPic8.jpg',
+        '{"formal"}',
+        '{"variation15", "variation16"}'
+    ),
+    (
+        'kit9',
+        'bundle3',
+        'purple',
+        '#800080',
+        '/placeholders/outfitPic1.jpg',
+        '{"casual"}',
+        '{"variation17", "variation18"}'
+    ),
+    (
+        'kit10',
+        'bundle3',
+        'brown',
+        NULL,
+        '/placeholders/outfitPic3.jpg',
+        '{"casual"}',
+        '{"variation19", "variation20"}'
+    ),
+    (
+        'kit11',
+        'bundle3',
+        'black',
+        NULL,
+        '/placeholders/outfitPic13.jpg',
+        '{"formal"}',
+        '{"variation21", "variation22"}'
+    ),
     -- Bundle 4 (3 kits)
-    ('kit12', 'bundle4', 'white', '#ffffff', '/placeholders/outfitPic2.jpg', '{"casual", "formal"}', '{"variation23", "variation24"}'),
-    ('kit13', 'bundle4', 'blue', NULL, '/placeholders/outfitPic4.jpg', '{"casual"}', '{"variation25", "variation26"}'),
-    ('kit14', 'bundle4', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation27", "variation28"}'),
-
+    (
+        'kit12',
+        'bundle4',
+        'white',
+        '#ffffff',
+        '/placeholders/outfitPic2.jpg',
+        '{"casual", "formal"}',
+        '{"variation23", "variation24"}'
+    ),
+    (
+        'kit13',
+        'bundle4',
+        'blue',
+        NULL,
+        '/placeholders/outfitPic4.jpg',
+        '{"casual"}',
+        '{"variation25", "variation26"}'
+    ),
+    (
+        'kit14',
+        'bundle4',
+        'red',
+        NULL,
+        '/placeholders/outfitPic5.jpg',
+        '{"casual"}',
+        '{"variation27", "variation28"}'
+    ),
     -- Bundle 5 (4 kits)
-    ('kit15', 'bundle5', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation29", "variation30"}'),
-    ('kit16', 'bundle5', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation31", "variation32"}'),
-    ('kit17', 'bundle5', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation33", "variation34"}'),
-    ('kit18', 'bundle5', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation35", "variation36"}'),
-
+    (
+        'kit15',
+        'bundle5',
+        'green',
+        NULL,
+        '/placeholders/outfitPic12.jpg',
+        '{"casual"}',
+        '{"variation29", "variation30"}'
+    ),
+    (
+        'kit16',
+        'bundle5',
+        'yellow',
+        NULL,
+        '/placeholders/outfitPic15.jpg',
+        '{"casual"}',
+        '{"variation31", "variation32"}'
+    ),
+    (
+        'kit17',
+        'bundle5',
+        'orange',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation33", "variation34"}'
+    ),
+    (
+        'kit18',
+        'bundle5',
+        'pink',
+        NULL,
+        '/placeholders/outfitPic8.jpg',
+        '{"formal"}',
+        '{"variation35", "variation36"}'
+    ),
     -- Bundle 6 (3 kits)
-    ('kit19', 'bundle6', 'purple', NULL, '/placeholders/outfitPic1.jpg', '{"casual"}', '{"variation37", "variation38"}'),
-    ('kit20', 'bundle6', 'brown', NULL, '/placeholders/outfitPic3.jpg', '{"casual"}', '{"variation39", "variation40"}'),
-    ('kit21', 'bundle6', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation41", "variation42"}'),
-
+    (
+        'kit19',
+        'bundle6',
+        'purple',
+        NULL,
+        '/placeholders/outfitPic1.jpg',
+        '{"casual"}',
+        '{"variation37", "variation38"}'
+    ),
+    (
+        'kit20',
+        'bundle6',
+        'brown',
+        NULL,
+        '/placeholders/outfitPic3.jpg',
+        '{"casual"}',
+        '{"variation39", "variation40"}'
+    ),
+    (
+        'kit21',
+        'bundle6',
+        'black',
+        NULL,
+        '/placeholders/outfitPic13.jpg',
+        '{"formal"}',
+        '{"variation41", "variation42"}'
+    ),
     -- Bundle 7 (4 kits)
-    ('kit22', 'bundle7', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation43", "variation44"}'),
-    ('kit23', 'bundle7', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation45", "variation46"}'),
-    ('kit24', 'bundle7', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation47", "variation48"}'),
-    ('kit25', 'bundle7', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation49", "variation50"}'),
-
+    (
+        'kit22',
+        'bundle7',
+        'white',
+        NULL,
+        '/placeholders/outfitPic7.jpg',
+        '{"casual", "formal"}',
+        '{"variation43", "variation44"}'
+    ),
+    (
+        'kit23',
+        'bundle7',
+        'blue',
+        NULL,
+        '/placeholders/outfitPic11.jpg',
+        '{"casual"}',
+        '{"variation45", "variation46"}'
+    ),
+    (
+        'kit24',
+        'bundle7',
+        'red',
+        NULL,
+        '/placeholders/outfitPic5.jpg',
+        '{"casual"}',
+        '{"variation47", "variation48"}'
+    ),
+    (
+        'kit25',
+        'bundle7',
+        'green',
+        NULL,
+        '/placeholders/outfitPic12.jpg',
+        '{"casual"}',
+        '{"variation49", "variation50"}'
+    ),
     -- Bundle 8 (3 kits)
-    ('kit26', 'bundle8', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation51", "variation52"}'),
-    ('kit27', 'bundle8', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation53", "variation54"}'),
-    ('kit28', 'bundle8', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation55", "variation56"}'),
-
+    (
+        'kit26',
+        'bundle8',
+        'yellow',
+        NULL,
+        '/placeholders/outfitPic15.jpg',
+        '{"casual"}',
+        '{"variation51", "variation52"}'
+    ),
+    (
+        'kit27',
+        'bundle8',
+        'orange',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation53", "variation54"}'
+    ),
+    (
+        'kit28',
+        'bundle8',
+        'pink',
+        NULL,
+        '/placeholders/outfitPic8.jpg',
+        '{"formal"}',
+        '{"variation55", "variation56"}'
+    ),
     -- Bundle 9 (4 kits)
-    ('kit29', 'bundle9', 'purple', NULL, '/placeholders/outfitPic14.jpg', '{"casual"}', '{"variation57", "variation58"}'),
-    ('kit30', 'bundle9', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation59", "variation60"}'),
-    ('kit31', 'bundle9', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation61", "variation62"}'),
-    ('kit32', 'bundle9', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation63", "variation64"}'),
-
+    (
+        'kit29',
+        'bundle9',
+        'purple',
+        NULL,
+        '/placeholders/outfitPic14.jpg',
+        '{"casual"}',
+        '{"variation57", "variation58"}'
+    ),
+    (
+        'kit30',
+        'bundle9',
+        'brown',
+        NULL,
+        '/placeholders/outfitPic6.jpg',
+        '{"casual"}',
+        '{"variation59", "variation60"}'
+    ),
+    (
+        'kit31',
+        'bundle9',
+        'black',
+        NULL,
+        '/placeholders/outfitPic13.jpg',
+        '{"formal"}',
+        '{"variation61", "variation62"}'
+    ),
+    (
+        'kit32',
+        'bundle9',
+        'white',
+        NULL,
+        '/placeholders/outfitPic7.jpg',
+        '{"casual", "formal"}',
+        '{"variation63", "variation64"}'
+    ),
     -- Bundle 10 (3 kits)
-    ('kit33', 'bundle10', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation65", "variation66"}'),
-    ('kit34', 'bundle10', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation67", "variation68"}'),
-    ('kit35', 'bundle10', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation69", "variation70"}'),
-
+    (
+        'kit33',
+        'bundle10',
+        'blue',
+        NULL,
+        '/placeholders/outfitPic11.jpg',
+        '{"casual"}',
+        '{"variation65", "variation66"}'
+    ),
+    (
+        'kit34',
+        'bundle10',
+        'red',
+        NULL,
+        '/placeholders/outfitPic5.jpg',
+        '{"casual"}',
+        '{"variation67", "variation68"}'
+    ),
+    (
+        'kit35',
+        'bundle10',
+        'green',
+        NULL,
+        '/placeholders/outfitPic12.jpg',
+        '{"casual"}',
+        '{"variation69", "variation70"}'
+    ),
     -- Bundle 11 (4 kits)
-    ('kit36', 'bundle11', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation71", "variation72"}'),
-    ('kit37', 'bundle11', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation73", "variation74"}'),
-    ('kit38', 'bundle11', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation75", "variation76"}'),
-    ('kit39', 'bundle11', 'purple', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation77", "variation78"}'),
-
+    (
+        'kit36',
+        'bundle11',
+        'yellow',
+        NULL,
+        '/placeholders/outfitPic15.jpg',
+        '{"casual"}',
+        '{"variation71", "variation72"}'
+    ),
+    (
+        'kit37',
+        'bundle11',
+        'orange',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation73", "variation74"}'
+    ),
+    (
+        'kit38',
+        'bundle11',
+        'pink',
+        NULL,
+        '/placeholders/outfitPic8.jpg',
+        '{"formal"}',
+        '{"variation75", "variation76"}'
+    ),
+    (
+        'kit39',
+        'bundle11',
+        'purple',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation77", "variation78"}'
+    ),
     -- Bundle 12 (3 kits)
-    ('kit40', 'bundle12', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation79", "variation80"}'),
-    ('kit41', 'bundle12', 'black', NULL, '/placeholders/outfitPic13.jpg', '{"formal"}', '{"variation81", "variation82"}'),
-    ('kit42', 'bundle12', 'white', NULL, '/placeholders/outfitPic7.jpg', '{"casual", "formal"}', '{"variation83", "variation84"}'),
-
+    (
+        'kit40',
+        'bundle12',
+        'brown',
+        NULL,
+        '/placeholders/outfitPic6.jpg',
+        '{"casual"}',
+        '{"variation79", "variation80"}'
+    ),
+    (
+        'kit41',
+        'bundle12',
+        'black',
+        NULL,
+        '/placeholders/outfitPic13.jpg',
+        '{"formal"}',
+        '{"variation81", "variation82"}'
+    ),
+    (
+        'kit42',
+        'bundle12',
+        'white',
+        NULL,
+        '/placeholders/outfitPic7.jpg',
+        '{"casual", "formal"}',
+        '{"variation83", "variation84"}'
+    ),
     -- Bundle 13 (4 kits)
-    ('kit43', 'bundle13', 'blue', NULL, '/placeholders/outfitPic11.jpg', '{"casual"}', '{"variation85", "variation86"}'),
-    ('kit44', 'bundle13', 'red', NULL, '/placeholders/outfitPic5.jpg', '{"casual"}', '{"variation87", "variation88"}'),
-    ('kit45', 'bundle13', 'green', NULL, '/placeholders/outfitPic12.jpg', '{"casual"}', '{"variation89", "variation90"}'),
-    ('kit46', 'bundle13', 'yellow', NULL, '/placeholders/outfitPic15.jpg', '{"casual"}', '{"variation91", "variation92"}'),
-
+    (
+        'kit43',
+        'bundle13',
+        'blue',
+        NULL,
+        '/placeholders/outfitPic11.jpg',
+        '{"casual"}',
+        '{"variation85", "variation86"}'
+    ),
+    (
+        'kit44',
+        'bundle13',
+        'red',
+        NULL,
+        '/placeholders/outfitPic5.jpg',
+        '{"casual"}',
+        '{"variation87", "variation88"}'
+    ),
+    (
+        'kit45',
+        'bundle13',
+        'green',
+        NULL,
+        '/placeholders/outfitPic12.jpg',
+        '{"casual"}',
+        '{"variation89", "variation90"}'
+    ),
+    (
+        'kit46',
+        'bundle13',
+        'yellow',
+        NULL,
+        '/placeholders/outfitPic15.jpg',
+        '{"casual"}',
+        '{"variation91", "variation92"}'
+    ),
     -- Bundle 14 (3 kits)
-    ('kit47', 'bundle14', 'orange', NULL, '/placeholders/outfitPic10.jpg', '{"casual"}', '{"variation93", "variation94"}'),
-    ('kit48', 'bundle14', 'pink', NULL, '/placeholders/outfitPic8.jpg', '{"formal"}', '{"variation95", "variation96"}'),
-    ('kit49', 'bundle14', 'purple', NULL, '/placeholders/outfitPic14.jpg', '{"casual"}', '{"variation97", "variation98"}'),
-
+    (
+        'kit47',
+        'bundle14',
+        'orange',
+        NULL,
+        '/placeholders/outfitPic10.jpg',
+        '{"casual"}',
+        '{"variation93", "variation94"}'
+    ),
+    (
+        'kit48',
+        'bundle14',
+        'pink',
+        NULL,
+        '/placeholders/outfitPic8.jpg',
+        '{"formal"}',
+        '{"variation95", "variation96"}'
+    ),
+    (
+        'kit49',
+        'bundle14',
+        'purple',
+        NULL,
+        '/placeholders/outfitPic14.jpg',
+        '{"casual"}',
+        '{"variation97", "variation98"}'
+    ),
     -- Bundle 15 (3 kits)
-    ('kit50', 'bundle15', 'brown', NULL, '/placeholders/outfitPic6.jpg', '{"casual"}', '{"variation99", "variation100"}');
+    (
+        'kit50',
+        'bundle15',
+        'brown',
+        NULL,
+        '/placeholders/outfitPic6.jpg',
+        '{"casual"}',
+        '{"variation99", "variation100"}'
+    );
 
 insert into
     outfit_variations (id, item_id, color, png_src, x, y)

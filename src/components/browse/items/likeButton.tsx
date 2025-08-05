@@ -14,7 +14,8 @@ const LikeButton: React.FC<Props> = ({ product }) => {
 		<button
 			className={`size-12 rounded-full absolute top-0 left-0 shadow-2xl ${
 				isLiked ? 'bg-red-800' : 'bg-white'
-			}`}
+			}
+			pc:size-20`}
 			onClick={handleLike}
 		/>
 	);

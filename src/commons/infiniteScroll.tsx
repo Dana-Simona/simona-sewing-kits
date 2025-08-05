@@ -36,19 +36,28 @@ export const CustomInfiniteScroll = ({
 			hasMore={totalProductsAmount > products.length}
 			loader={<p>Loading...</p>}
 		>
-			<div className="flex flex-col gap-5">
+			<div
+				className='flex flex-col gap-5 
+			tablet:grid tablet:grid-cols-2 tablet:gap-12 tablet:mx-10
+			laptop:grid laptop:grid-cols-3 laptop:gap-5 laptop:mx-24
+			pc:grid pc:grid-cols-3 pc:mx-52 pc:gap-10
+			'
+			>
 				{isLikable
 					? products.map((item) => (
 							<LikableCard
 								product={item}
+								colors
 								key={item.id}
 							/>
 					  ))
 					: products.map((item) => (
-							<Card
-								product={item}
-								key={item.id}
-							/>
+							<></>
+							// <Card
+							// 	product={item}
+							// 	displayedKit={}
+							// 	key={item.id}
+							// />
 					  ))}
 			</div>
 		</InfiniteScroll>
