@@ -51,7 +51,7 @@ const BundleView: React.FC = () => {
 		<>
 			{bundle && (
 				<div>
-					<div className='flex gap-5'>
+					<div className='grid grid-cols-4 gap-5 m-5 h-[95vh]'>
 						<ViewPicture
 							bundle={bundle}
 							shownImageSrc={shownImageSrc}

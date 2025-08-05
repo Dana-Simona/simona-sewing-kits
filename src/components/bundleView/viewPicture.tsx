@@ -8,7 +8,7 @@ interface Props {
 }
 const ViewPicture: React.FC<Props> = ({ bundle, shownImageSrc }) => {
 	return (
-		<div className='w-full h-full m-5 mr-0'>
+		<div className='col-span-3 p-5 pr-0'>
 			<Card
 				bundle={bundle}
 				displayedKit={shownImageSrc}

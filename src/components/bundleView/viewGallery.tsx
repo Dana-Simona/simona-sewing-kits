@@ -37,8 +37,8 @@ const ViewGallery: React.FC<Props> = ({
 
 	return (
 		<div
-			className='rounded-xl w-36 mt-10 ring-slate-600 ring-1 flex flex-col 
-                justify-start items-center gap-3 aspect-[1/5] overflow-y-scroll p-3 mr-5'
+			className='col-span-1 p-4 ring-slate-600 ring-1
+            rounded-xl my-5 overflow-y-auto h-[89.5%] flex flex-col gap-3'
 		>
 			{srcs.map((src) => (
 				<button
