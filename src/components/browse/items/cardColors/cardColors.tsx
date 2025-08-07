@@ -9,7 +9,7 @@ import { Dispatch, SetStateAction, } from 'react';
 interface Props {
 	allKitsInBundle: SewingKitItem[];
 	displayedKit: SewingKitItem | undefined;
-	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem | undefined>>;
+	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem>>;
 }
 
 const CardColors: React.FC<Props> = ({

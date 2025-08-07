@@ -18,6 +18,7 @@ import CardTitle from './cardTitle';
 import Link from 'next/link';
 import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 import Card from './card';
+import { useAllKitsInBundle } from '@/models/utils/useAllKitsInBundle';
 
 interface Props {
 	product: ShopItemsBundle;
@@ -25,25 +26,13 @@ interface Props {
 }
 
 const LikableCard: React.FC<Props> = ({ product, colors }) => {
-	const { getData, isLoading } = useGetData<SewingKitItem>(
-		TableNames.SEWING_KIT_ITEMS
+	const { allKitsInBundle, isLoading } = useAllKitsInBundle(
+		product[ShopItemsBundleParser.ID]
 	);
 
-	const [allKitsInBundle, setAllKitsInBundle] = useState<SewingKitItem[]>([]);
-	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>();
-
-	useEffect(() => {
-		const initializeItem = async () => {
-			const kitsInBundle = await getData({
-				where: {
-					[SewingKitItemParser.BUNDLE_ID]:
-						product[ShopItemsBundleParser.ID],
-				},
-			});
-			setAllKitsInBundle(kitsInBundle);
-		};
-		initializeItem();
-	}, []);
+	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>(
+		allKitsInBundle[0]
+	);
 
 	useEffect(() => {
 		setDisplayedKit(() => allKitsInBundle[0]);

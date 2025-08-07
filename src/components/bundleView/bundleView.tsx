@@ -20,15 +20,17 @@ import ViewOutfitInspo from './viewOutfitInspo';
 
 const BundleView: React.FC = () => {
 	const bundleId = useParams()?.bundleId;
-	const { getData: getBundle } = useGetData<ShopItemsBundle>(
-		TableNames.SHOP_ITEM_BUNDLES
-	);
-	const { getData: getKits } = useGetData<SewingKitItem>(
-		TableNames.SEWING_KIT_ITEMS
-	);
+	const { getData: getBundle, isLoading: isBundleLoading } =
+		useGetData<ShopItemsBundle>(TableNames.SHOP_ITEM_BUNDLES);
+	const { getData: getKits, isLoading: isKitsLoading } =
+		useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS);
+
 	const [bundle, setBundle] = useState<ShopItemsBundle>();
 	const [kits, setKits] = useState<SewingKitItem[]>([]);
 	const [shownImageSrc, setShownImageSrc] = useState<string>('');
+
+	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(kits[0]);
+	const [selectedSize, setSelectedSize] = useState<string>('M');
 
 	useEffect(() => {
 		const getBundleFromURL = async () => {
@@ -41,6 +43,7 @@ const BundleView: React.FC = () => {
 				where: { [SewingKitItemParser.BUNDLE_ID]: bundleId },
 			});
 			setKits(allKitsInBundle);
+			setSelectedKit(allKitsInBundle[0]);
 		};
 
 		getBundleFromURL();
@@ -49,26 +52,41 @@ const BundleView: React.FC = () => {
 
 	return (
 		<>
-			{bundle && (
-				<div>
-					<div className='grid grid-cols-4 gap-5 m-5 h-[95vh]'>
-						<ViewPicture
-							bundle={bundle}
-							shownImageSrc={shownImageSrc}
-						/>
-						<ViewGallery
-							bundle={bundle}
-							kits={kits}
-							setShownImageSrc={setShownImageSrc}
-							shownImageSrc={shownImageSrc}
-						/>
+			{isKitsLoading || isBundleLoading ? (
+				<p>loading...</p>
+			) : (
+				bundle && (
+					<div className='mb-20'>
+						<div className='grid grid-cols-4 gap-5 m-5 h-[95vh]'>
+							<ViewPicture
+								bundle={bundle}
+								shownImageSrc={shownImageSrc}
+							/>
+							<ViewGallery
+								bundle={bundle}
+								kits={kits}
+								setShownImageSrc={setShownImageSrc}
+								shownImageSrc={shownImageSrc}
+							/>
+						</div>
+						<div className='flex flex-col mx-10 gap-5 -mt-10'>
+							<ViewColors
+								kits={kits}
+								selectedKit={selectedKit}
+								setSelectedKit={setSelectedKit}
+								setShownImageSrc={setShownImageSrc}
+							/>
+							{/* <ViewDescription bundle={bundle} /> */}
+							<ViewSize
+								bundle={bundle}
+								selectedSize={selectedSize}
+								setSelectedSize={setSelectedSize}
+							/>
+							<ViewTools bundle={bundle} />
+							<ViewOutfitInspo bundle={bundle} />
+						</div>
 					</div>
-					<ViewColors bundle={bundle} />
-					<ViewDescription bundle={bundle} />
-					<ViewSize bundle={bundle} />
-					<ViewTools bundle={bundle} />
-					<ViewOutfitInspo bundle={bundle} />
-				</div>
+				)
 			)}
 		</>
 	);

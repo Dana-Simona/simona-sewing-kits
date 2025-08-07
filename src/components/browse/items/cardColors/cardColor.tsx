@@ -9,11 +9,22 @@ import { ParseColorSwatchToClass } from '@/models/enums/colors';
 
 interface Props {
 	kit: SewingKitItem;
-	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem | undefined>>;
+	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem>>;
 	isSelected: boolean;
+	onClick?: () => void;
 }
 
-const CardColor: React.FC<Props> = ({ kit, setDisplayedKit, isSelected }) => {
+const CardColor: React.FC<Props> = ({
+	kit,
+	setDisplayedKit,
+	isSelected,
+	onClick,
+}) => {
+	const handleClick = () => {
+		setDisplayedKit(kit);
+		onClick && onClick();
+	};
+
 	return (
 		<button
 			className={cn(
@@ -24,7 +35,7 @@ const CardColor: React.FC<Props> = ({ kit, setDisplayedKit, isSelected }) => {
 			style={{
 				backgroundColor: kit[SewingKitItemParser.CUSTOM_HEX],
 			}}
-			onClick={() => setDisplayedKit(kit)}
+			onClick={handleClick}
 		/>
 	);
 };
