@@ -8,15 +8,19 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/shopItemBundle';
 
-import ViewSize from './viewSize';
+import ViewSize from './viewSize/viewSize';
 import ViewTools from './viewTools';
 import ViewColors from './viewColors';
 import ViewPicture from './viewPicture';
 import ViewGallery from './viewGallery';
 import ViewDescription from './viewDescription';
 import ViewOutfitInspo from './viewOutfitInspo';
+import { fabricToPrice } from '@/models/enums/fabricTypes';
 
 const BundleView: React.FC = () => {
 	const bundleId = useParams()?.bundleId;
@@ -30,7 +34,8 @@ const BundleView: React.FC = () => {
 	const [shownImageSrc, setShownImageSrc] = useState<string>('');
 
 	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(kits[0]);
-	const [selectedSize, setSelectedSize] = useState<string>('M');
+	const [selectedSize, setSelectedSize] = useState<string>('m');
+	const [calcPrice, setCalcPrice] = useState<number>(0);
 
 	useEffect(() => {
 		const getBundleFromURL = async () => {
@@ -49,6 +54,21 @@ const BundleView: React.FC = () => {
 		getBundleFromURL();
 		getAllKitsInBundle();
 	}, []);
+
+	useEffect(() => {
+		if (bundle) {
+			const fabricLengths = bundle[ShopItemsBundleParser.FABRIC_LENGTH];
+			const chosenSizeLength =
+				Object.entries(fabricLengths).find(
+					([size, _]) => size === selectedSize
+				)?.[1] ?? fabricLengths.m;
+			const fabricType = bundle[ShopItemsBundleParser.FABRIC_TYPE];
+			const fabricPrice = fabricToPrice[fabricType] * chosenSizeLength;
+
+			setCalcPrice(fabricPrice);
+			// TODO: create emitters to send price to the footer
+		}
+	}, [selectedSize, bundle]);
 
 	return (
 		<>
@@ -79,11 +99,11 @@ const BundleView: React.FC = () => {
 							{/* <ViewDescription bundle={bundle} /> */}
 							<ViewSize
 								bundle={bundle}
-								selectedSize={selectedSize}
 								setSelectedSize={setSelectedSize}
 							/>
 							<ViewTools bundle={bundle} />
 							<ViewOutfitInspo bundle={bundle} />
+							{calcPrice}
 						</div>
 					</div>
 				)

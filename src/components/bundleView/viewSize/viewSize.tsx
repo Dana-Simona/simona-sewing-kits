@@ -11,27 +11,24 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from '../ui/select';
+} from '../../ui/select';
 import { upperCase } from 'lodash';
+import ViewSizeChart from './viewSizeChart';
 
 interface Props {
 	bundle: ShopItemsBundle;
-	selectedSize: string;
 	setSelectedSize: Dispatch<SetStateAction<string>>;
 }
 
-const ViewSize: React.FC<Props> = ({
-	bundle,
-	selectedSize,
-	setSelectedSize,
-}) => {
+const ViewSize: React.FC<Props> = ({ bundle, setSelectedSize }) => {
 	const bundleSizes = bundle[ShopItemsBundleParser.FABRIC_LENGTH];
 
 	return (
 		<div>
+			<ViewSizeChart />
 			<Select onValueChange={setSelectedSize}>
 				<SelectTrigger>
-					<SelectValue placeholder={selectedSize} />
+					<SelectValue placeholder='M' />
 				</SelectTrigger>
 				<SelectContent>
 					{Object.keys(bundleSizes).map((size) => (
