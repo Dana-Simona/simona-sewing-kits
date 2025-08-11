@@ -20,7 +20,7 @@ export enum ShopItemsBundleParser {
 export interface ShopItemsBundle {
 	[ShopItemsBundleParser.ID]: string;
 	[ShopItemsBundleParser.TITLE]: string;
-	[ShopItemsBundleParser.TOOLS_ID_NEEDED]: Tools[];
+	[ShopItemsBundleParser.TOOLS_ID_NEEDED]: string[];
 	[ShopItemsBundleParser.FABRIC_TYPE]: FabricTypes;
 	[ShopItemsBundleParser.FABRIC_LENGTH]: {
 		xs: number;

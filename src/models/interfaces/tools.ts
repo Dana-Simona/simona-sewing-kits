@@ -10,12 +10,12 @@ export enum ToolsParser {
 }
 
 export interface Tools {
-	id: number; //increment
-	title: string;
-	basePrice: number;
-	markupPrice: number;
-	src?: string;
-	isNegotiable: boolean;
-	inStock: number;
-	orderLink: string;
+	[ToolsParser.ID]: string;
+	[ToolsParser.TITLE]: string;
+	[ToolsParser.BASE_PRICE]: number;
+	[ToolsParser.MARKUP_PRICE]: number;
+	[ToolsParser.SRC]?: string;
+	[ToolsParser.IS_NEGOTIABLE]: boolean;
+	[ToolsParser.IN_STOCK]: number;
+	[ToolsParser.ORDER_LINK]: string;
 }

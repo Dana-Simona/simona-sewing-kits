@@ -6,6 +6,7 @@ import useGetData from '@/models/utils/db/getData';
 import useUpdateData from '@/models/utils/db/updateData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
+import { updateList } from '@/models/utils/addOrRemoveFromList';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
@@ -51,14 +52,6 @@ const useLikeButton = ({ product }: UseLikeButtonProps) => {
 		findIfKitIsFavorite();
 	}, [product]);
 
-	const removeKit = (fullList: string[], removeItem: string): string[] => {
-		return fullList.filter((fav) => fav !== removeItem);
-	};
-
-	const addKit = (fullList: string[], addItem: string): string[] => {
-		return [...fullList, addItem];
-	};
-
 	const updateLocalStorage = (
 		localStorageUser: User,
 		updatedFavoriteList: string[]
@@ -90,13 +83,10 @@ const useLikeButton = ({ product }: UseLikeButtonProps) => {
 		const userCurrentFavorites: string[] =
 			localStorageUser?.[UsersParser.FAVORITES];
 
-		const isKitAlreadyFaved: boolean = userCurrentFavorites.some(
-			(fav) => fav === likedKitId
+		const updatedFavoriteList = updateList(
+			userCurrentFavorites,
+			likedKitId
 		);
-
-		const updatedFavoriteList: string[] = isKitAlreadyFaved
-			? removeKit(userCurrentFavorites, likedKitId)
-			: addKit(userCurrentFavorites, likedKitId);
 
 		updateLocalStorage(localStorageUser, updatedFavoriteList);
 		updateDB(localStorageUser[UsersParser.ID], updatedFavoriteList);

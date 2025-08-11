@@ -3,6 +3,7 @@ import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
 import useGetData from '@/models/utils/db/getData';
+import { fabricToPrice } from '@/models/enums/fabricTypes';
 import { TableNames } from '@/models/interfaces/tableNames';
 import {
 	SewingKitItem,
@@ -14,13 +15,12 @@ import {
 } from '@/models/interfaces/shopItemBundle';
 
 import ViewSize from './viewSize/viewSize';
-import ViewTools from './viewTools';
+import ViewTools from './viewTools/viewTools';
 import ViewColors from './viewColors';
 import ViewPicture from './viewPicture';
 import ViewGallery from './viewGallery';
-import ViewDescription from './viewDescription';
 import ViewOutfitInspo from './viewOutfitInspo';
-import { fabricToPrice } from '@/models/enums/fabricTypes';
+import { emitter } from '@/models/utils/eventEmitter/emitter';
 
 const BundleView: React.FC = () => {
 	const bundleId = useParams()?.bundleId;
@@ -35,6 +35,8 @@ const BundleView: React.FC = () => {
 
 	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(kits[0]);
 	const [selectedSize, setSelectedSize] = useState<string>('m');
+	const [selectedToolsIds, setSelectedToolsIds] = useState<string[]>([]);
+	const [addedToolPrice, setAddedToolPrice] = useState<number>(0);
 	const [calcPrice, setCalcPrice] = useState<number>(0);
 
 	useEffect(() => {
@@ -61,14 +63,19 @@ const BundleView: React.FC = () => {
 			const chosenSizeLength =
 				Object.entries(fabricLengths).find(
 					([size, _]) => size === selectedSize
-				)?.[1] ?? fabricLengths.m;
+					// @ts-ignore
+				)?.[1] ?? fabricLengths[selectedSize];
 			const fabricType = bundle[ShopItemsBundleParser.FABRIC_TYPE];
 			const fabricPrice = fabricToPrice[fabricType] * chosenSizeLength;
 
-			setCalcPrice(fabricPrice);
+			const priceWithTools = fabricPrice + addedToolPrice;
+
+			setCalcPrice(priceWithTools);
 			// TODO: create emitters to send price to the footer
+
+			emitter.emit('price', { price: priceWithTools });
 		}
-	}, [selectedSize, bundle]);
+	}, [selectedSize, bundle, selectedToolsIds]);
 
 	return (
 		<>
@@ -101,7 +108,12 @@ const BundleView: React.FC = () => {
 								bundle={bundle}
 								setSelectedSize={setSelectedSize}
 							/>
-							<ViewTools bundle={bundle} />
+							<ViewTools
+								bundle={bundle}
+								selectedToolsIds={selectedToolsIds}
+								setSelectedToolsIds={setSelectedToolsIds}
+								setAddedToolPrice={setAddedToolPrice}
+							/>
 							<ViewOutfitInspo bundle={bundle} />
 							{calcPrice}
 						</div>

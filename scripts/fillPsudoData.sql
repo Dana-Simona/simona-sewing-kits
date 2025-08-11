@@ -16,7 +16,7 @@ delete from tools;
 
 delete from users;
 
-insert into
+INSERT INTO
     users (
         id,
         name,
@@ -25,14 +25,14 @@ insert into
         owned_items,
         owned_tools
     )
-values
+VALUES
     (
         'user1',
         'john doe',
         'john@example.com',
         '{"kit1", "kit2", "kit3"}',
         '{"item1", "item2", "item3"}',
-        '{"tool-1", "foot-2", "foot-3"}'
+        '{"tool-101", "foot-201", "tool-103"}'
     ),
     (
         'user2',
@@ -40,71 +40,71 @@ values
         'jane@example.com',
         '{"kit1", "kit5", "kit2"}',
         '{"item4", "item5", "item6"}',
-        '{"tool4", "tool5", "tool6"}'
+        '{"tool-104", "tool-105", "foot-202"}'
     ),
     (
         'user3',
         'alice johnson',
         'alice@example.com',
-        '{"favorite7", "favorite8", "favorite9"}',
+        '{"kit7", "kit8", "kit9"}',
         '{"item7", "item8", "item9"}',
-        '{"tool7", "tool8", "tool9"}'
+        '{"tool-102", "foot-203", "tool-101"}'
     ),
     (
         'user4',
         'bob brown',
         'bob@example.com',
-        '{"favorite10", "favorite11", "favorite12"}',
+        '{"kit10", "kit11", "kit12"}',
         '{"item10", "item11", "item12"}',
-        '{"tool10", "tool11", "tool12"}'
+        '{"tool-103", "tool-104", "foot-201"}'
     ),
     (
         'user5',
         'emma davis',
         'emma@example.com',
-        '{"favorite13", "favorite14", "favorite15"}',
+        '{"kit13", "kit14", "kit15"}',
         '{"item13", "item14", "item15"}',
-        '{"tool13", "tool14", "tool15"}'
+        '{"tool-105", "foot-202", "tool-102"}'
     ),
     (
         'user6',
         'michael wilson',
         'michael@example.com',
-        '{"favorite16", "favorite17", "favorite18"}',
+        '{"kit16", "kit17", "kit18"}',
         '{"item16", "item17", "item18"}',
-        '{"tool16", "tool17", "tool18"}'
+        '{"tool-101", "foot-203", "tool-104"}'
     ),
     (
         'user7',
         'sophia martinez',
         'sophia@example.com',
-        '{"favorite19", "favorite20", "favorite21"}',
+        '{"kit19", "kit20", "kit21"}',
         '{"item19", "item20", "item21"}',
-        '{"tool19", "tool20", "tool21"}'
+        '{"tool-102", "tool-103", "foot-201"}'
     ),
     (
         'user8',
         'liam taylor',
         'liam@example.com',
-        '{"favorite22", "favorite23", "favorite24"}',
+        '{"kit22", "kit23", "kit24"}',
         '{"item22", "item23", "item24"}',
-        '{"tool22", "tool23", "tool24"}'
+        '{"tool-104", "foot-202", "tool-105"}'
     ),
     (
         'user9',
         'olivia anderson',
         'olivia@example.com',
-        '{"favorite25", "favorite26", "favorite27"}',
+        '{"kit25", "kit26", "kit27"}',
         '{"item25", "item26", "item27"}',
-        '{"tool25", "tool26", "tool27"}'
+        '{"tool-101", "tool-102", "foot-203"}'
     ),
     (
         'user10',
         'william thomas',
         'william@example.com',
-        '{"favorite28", "favorite29", "favorite30"}',
+        '{"kit28", "kit29", "kit30"}',
         '{"item28", "item29", "item30"}',
-        '{"tool28", "tool29", "tool30"}'
+        '{"tool-103", "tool-104", "foot-201"}'
     );
 
 INSERT INTO
@@ -124,7 +124,7 @@ VALUES
         'green cotton fabric',
         10,
         5,
-        'cotton_green.jpg',
+        '/tools/cotton_green.jpg',
         false,
         100,
         'fab-cotton-green_order'
@@ -134,7 +134,7 @@ VALUES
         'blue cotton fabric',
         12,
         6,
-        'cotton_blue.jpg',
+        '/tools/cotton_blue.jpg',
         false,
         80,
         'fab-cotton-blue_order'
@@ -144,7 +144,7 @@ VALUES
         'brown linen fabric',
         15,
         7,
-        'linen_brown.jpg',
+        '/tools/linen_brown.jpg',
         false,
         120,
         'fab-linen-brown_order'
@@ -154,7 +154,7 @@ VALUES
         'white linen fabric',
         14,
         6,
-        'linen_white.jpg',
+        '/tools/linen_white.jpg',
         false,
         90,
         'fab-linen-white_order'
@@ -164,7 +164,7 @@ VALUES
         'black silk fabric',
         25,
         10,
-        'silk_black.jpg',
+        '/tools/silk_black.jpg',
         false,
         60,
         'fab-silk-black_order'
@@ -174,7 +174,7 @@ VALUES
         'purple silk fabric',
         28,
         12,
-        'silk_purple.jpg',
+        '/tools/silk_purple.jpg',
         false,
         50,
         'fab-silk-purple_order'
@@ -184,7 +184,7 @@ VALUES
         'green thread 200m',
         3,
         2,
-        'thread_green.jpg',
+        '/tools/thread_green.jpg',
         false,
         150,
         'thread-green_order'
@@ -194,7 +194,7 @@ VALUES
         'blue thread 200m',
         3,
         2,
-        'thread_blue.jpg',
+        '/tools/thread_blue.jpg',
         false,
         140,
         'thread-blue_order'
@@ -204,7 +204,7 @@ VALUES
         'brown thread 200m',
         3,
         2,
-        'thread_brown.jpg',
+        '/tools/thread_brown.jpg',
         false,
         130,
         'thread-brown_order'
@@ -214,7 +214,7 @@ VALUES
         'white thread 200m',
         3,
         2,
-        'thread_white.jpg',
+        '/tools/thread_white.jpg',
         false,
         160,
         'thread-white_order'
@@ -224,7 +224,7 @@ VALUES
         'black thread 200m',
         3,
         2,
-        'thread_black.jpg',
+        '/tools/thread_black.jpg',
         false,
         170,
         'thread-black_order'
@@ -234,7 +234,7 @@ VALUES
         'purple thread 200m',
         3,
         2,
-        'thread_purple.jpg',
+        '/tools/thread_purple.jpg',
         false,
         120,
         'thread-purple_order'
@@ -244,7 +244,7 @@ VALUES
         'measuring tape',
         8,
         4,
-        'measuring_tape.jpg',
+        '/tools/measuring_tape.jpg',
         true,
         80,
         'measuring_tape_order'
@@ -254,7 +254,7 @@ VALUES
         'sewing machine',
         200,
         100,
-        'sewing_machine.jpg',
+        '/tools/sewing_machine.jpg',
         true,
         50,
         'sewing_machine_order'
@@ -264,7 +264,7 @@ VALUES
         'iron',
         15,
         10,
-        'iron.jpg',
+        '/tools/iron.jpg',
         true,
         120,
         'iron_order'
@@ -274,7 +274,7 @@ VALUES
         'pins set',
         2,
         1,
-        'pins.jpg',
+        '/tools/pins.jpg',
         true,
         300,
         'pins_order'
@@ -284,7 +284,7 @@ VALUES
         'fabric scissors',
         12,
         6,
-        'fabric_scissors.jpg',
+        '/tools/fabric_scissors.jpg',
         true,
         90,
         'fabric_scissors_order'
@@ -294,7 +294,7 @@ VALUES
         'zipper foot',
         10,
         5,
-        'zipper_foot.jpg',
+        '/tools/zipper_foot.jpg',
         true,
         40,
         'zipper_foot_order'
@@ -304,7 +304,7 @@ VALUES
         'buttonhole foot',
         12,
         6,
-        'buttonhole_foot.jpg',
+        '/tools/buttonhole_foot.jpg',
         true,
         35,
         'buttonhole_foot_order'
@@ -314,7 +314,7 @@ VALUES
         'walking foot',
         18,
         9,
-        'walking_foot.jpg',
+        '/tools/walking_foot.jpg',
         true,
         25,
         'walking_foot_order'

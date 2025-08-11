@@ -5,12 +5,13 @@ import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 
 import MainFooterActions from './mainFooterActions';
 import BundleViewFooterActions from './bundleViewFooterActions';
+import { useEffect } from 'react';
+import { emitter } from '@/models/utils/eventEmitter/emitter';
 
 const PhoneFooter: React.FC = () => {
 	const pathName = usePathname();
 
 	const isPageBundleView = pathName?.includes(URL_bundlePagePrefix);
-
 	return (
 		<div
 			className='flex fixed bottom-0 bg-backgroundMain w-full h-16 

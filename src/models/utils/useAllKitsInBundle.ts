@@ -13,8 +13,6 @@ export const useAllKitsInBundle = (bundleId: string) => {
 		TableNames.SEWING_KIT_ITEMS
 	);
 
-    console.log(allKitsInBundle)
-
 	useEffect(() => {
 		const fetchKitsInBundle = async () => {
 			const kitsInBundle = await getData({
