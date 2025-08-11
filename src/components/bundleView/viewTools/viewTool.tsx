@@ -65,12 +65,12 @@ const ViewTool: React.FC<Props> = ({
 					isSelected
 						? 'shadow-xl ring-4 ring-selectBlue shadow-selectBlue/30'
 						: 'brightness-50 opacity-60',
-					'rounded-5xl aspect-square transition-all'
+					'rounded-5xl aspect-square transition-all w-full'
 				)}
 				onClick={handleToolClick}
 				src={tool[ToolsParser.SRC]}
 			/>
-			<div className='flex flex-col justify-center items-center'>
+			<div className='flex flex-col items-center'>
 				<span>{tool[ToolsParser.TITLE]}</span>
 				<span>+{toolPrice}$</span>
 			</div>

@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import useGetData from '@/models/utils/db/getData';
 import { fabricToPrice } from '@/models/enums/fabricTypes';
 import { TableNames } from '@/models/interfaces/tableNames';
+import { emitter } from '@/models/utils/eventEmitter/emitter';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
@@ -14,13 +15,12 @@ import {
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
 
+import ViewColors from './viewColors';
+import ViewGallery from './viewGallery';
+import ViewPicture from './viewPicture';
 import ViewSize from './viewSize/viewSize';
 import ViewTools from './viewTools/viewTools';
-import ViewColors from './viewColors';
-import ViewPicture from './viewPicture';
-import ViewGallery from './viewGallery';
 import ViewOutfitInspo from './viewOutfitInspo';
-import { emitter } from '@/models/utils/eventEmitter/emitter';
 
 const BundleView: React.FC = () => {
 	const bundleId = useParams()?.bundleId;
@@ -71,8 +71,6 @@ const BundleView: React.FC = () => {
 			const priceWithTools = fabricPrice + addedToolPrice;
 
 			setCalcPrice(priceWithTools);
-			// TODO: create emitters to send price to the footer
-
 			emitter.emit('price', { price: priceWithTools });
 		}
 	}, [selectedSize, bundle, selectedToolsIds]);
@@ -115,7 +113,6 @@ const BundleView: React.FC = () => {
 								setAddedToolPrice={setAddedToolPrice}
 							/>
 							<ViewOutfitInspo bundle={bundle} />
-							{calcPrice}
 						</div>
 					</div>
 				)
