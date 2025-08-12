@@ -10,6 +10,7 @@ import {
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
 import { uniq } from 'lodash';
+import { cn } from '@/lib/utils';
 
 interface Props {
 	bundle: ShopItemsBundle;
@@ -36,9 +37,11 @@ const ViewGallery: React.FC<Props> = ({
 	}, [kits]);
 
 	return (
+		// <div className='bg-gray-400 flex items-center'>
 		<div
 			className='col-span-1 p-4 ring-slate-600 ring-1
-            rounded-xl my-5 overflow-y-auto h-[89.5%] flex flex-col gap-3'
+            		rounded-xl overflow-y-auto min-h-0 flex flex-col gap-3 
+					flex-1 h-full'
 		>
 			{srcs.map((src) => (
 				<button
@@ -46,18 +49,19 @@ const ViewGallery: React.FC<Props> = ({
 					key={src}
 				>
 					<img
-						className={`aspect-square object-cover rounded-lg 
-                        ${
+						className={cn(
+							'aspect-square object-cover rounded-lg',
 							src === shownImageSrc
 								? 'ring-4 ring-selectBlue shadow-lg shadow-selectBlue/20'
 								: 'brightness-50'
-						}`}
+						)}
 						src={src}
 						key={src}
 					/>
 				</button>
 			))}
 		</div>
+		// </div>
 	);
 };
 

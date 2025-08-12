@@ -108,7 +108,7 @@
 		@apply bg-[#745E44];
 	}
 	.card {
-		@apply w-full h-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
+		@apply w-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
 	}
 }
 

@@ -21,6 +21,7 @@ import ViewPicture from './viewPicture';
 import ViewSize from './viewSize/viewSize';
 import ViewTools from './viewTools/viewTools';
 import ViewOutfitInspo from './viewOutfitInspo';
+import PcBundleActions from './pcBundleActions/pcBundleActions';
 
 const BundleView: React.FC = () => {
 	const bundleId = useParams()?.bundleId;
@@ -81,8 +82,25 @@ const BundleView: React.FC = () => {
 				<p>loading...</p>
 			) : (
 				bundle && (
-					<div className='mb-20'>
-						<div className='grid grid-cols-4 gap-5 m-5 h-[95vh]'>
+					<div
+						className='mb-20
+							laptop:grid laptop:grid-cols-12 laptop:grid-rows-8 
+							laptop:ml-10'
+					>
+						<h2
+							className='w-full flex justify-center text-3xl mt-10
+								bg-titleGreen rounded-full
+								laptop:col-start-1 laptop:col-end-7 laptop:row-span-1
+								laptop:h-full laptop:mt-0 laptop:items-center'
+						>
+							{bundle[ShopItemsBundleParser.TITLE]}
+						</h2>
+						<div //pic + gallery
+							className='grid grid-cols-4 gap-5 m-5
+								justify-center items-center aspect-[4/3]
+								laptop:col-span-5 laptop:order-4 laptop:ml-0
+								laptop:row-start-1 laptop:row-span-full'
+						>
 							<ViewPicture
 								bundle={bundle}
 								shownImageSrc={shownImageSrc}
@@ -94,18 +112,28 @@ const BundleView: React.FC = () => {
 								shownImageSrc={shownImageSrc}
 							/>
 						</div>
-						<div className='flex flex-col mx-10 gap-5 -mt-10'>
+						<div //colors + size + tools
+							className='flex flex-col mx-10 gap-5 -mt-5
+								laptop:contents'
+						>
 							<ViewColors
 								kits={kits}
 								selectedKit={selectedKit}
 								setSelectedKit={setSelectedKit}
 								setShownImageSrc={setShownImageSrc}
 							/>
-							{/* <ViewDescription bundle={bundle} /> */}
-							<ViewSize
-								bundle={bundle}
-								setSelectedSize={setSelectedSize}
-							/>
+							<div
+								className='contents laptop:flex laptop:flex-col laptop:col-span-3 laptop:order-2
+									laptop:row-start-2 laptop:row-end-7 laptop:ml-5 laptop:mt-8
+									laptop:justify-between'
+							>
+								{/* <ViewDescription bundle={bundle} /> */}
+								<ViewSize
+									bundle={bundle}
+									setSelectedSize={setSelectedSize}
+								/>
+								<PcBundleActions calculatedPrice={calcPrice} />
+							</div>
 							<ViewTools
 								bundle={bundle}
 								selectedToolsIds={selectedToolsIds}

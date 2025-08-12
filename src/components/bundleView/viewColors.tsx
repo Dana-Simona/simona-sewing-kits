@@ -24,7 +24,12 @@ const ViewColors: React.FC<Props> = ({
 	setSelectedKit,
 }) => {
 	return (
-		<div className='flex gap-5'>
+		<div
+			className='flex gap-5 items-center
+				laptop:flex-col laptop:col-span-1 laptop:order-3 
+				laptop:row-start-1 laptop:row-span-full laptop:py-10 laptop:pl-5 laptop:mt-14
+				laptop:bg-gray-400 laptop:h-fit laptop:rounded-l-5xl laptop:justify-center'
+		>
 			{kits.map((kit) => (
 				<CardColor
 					isSelected={isEqual(selectedKit, kit)}

@@ -24,7 +24,7 @@ const ViewSize: React.FC<Props> = ({ bundle, setSelectedSize }) => {
 	const bundleSizes = bundle[ShopItemsBundleParser.FABRIC_LENGTH];
 
 	return (
-		<div>
+		<div className='w-full'>
 			<ViewSizeChart />
 			<Select onValueChange={setSelectedSize}>
 				<SelectTrigger>

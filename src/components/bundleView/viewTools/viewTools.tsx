@@ -47,15 +47,24 @@ const ViewTools: React.FC<Props> = ({
 	}, [toolsIds]);
 
 	return (
-		<div>
-			<div className='flex flex-col justify-center items-center my-10'>
-				<h3 className='w-full text-3xl justify-center flex'>
+		<div
+			className='laptop:row-span-full laptop:order-1 laptop:col-span-3
+				laptop:row-start-2'
+		>
+			<div className='flex flex-col justify-center items-center my-10 text-center'>
+				<h3
+					className='w-full text-3xl justify-center flex
+						laptop:px-3'
+				>
 					{toolsTitle}
 				</h3>
 				<h5>{toolsSubtitle}</h5>
 			</div>
 			<div className='flex w-full justify-center items-center'>
-				<div className='w-8/12 grid grid-cols-2 gap-5'>
+				<div
+					className='w-8/12 grid grid-cols-2 gap-5
+				laptop:w-9/12 laptop:gap-2'
+				>
 					{toolsNeeded.map((tool) => (
 						<ViewTool
 							tool={tool}

@@ -12,7 +12,9 @@ const ViewSizeChart: React.FC = () => {
 	return (
 		<div>
 			<Dialog>
-				<DialogTrigger className='text-selectBlue underline p-2'>{sizeChart}</DialogTrigger>
+				<DialogTrigger className='text-selectBlue underline p-2'>
+					{sizeChart}
+				</DialogTrigger>
 				<DialogContent>
 					<DialogTitle>{sizeChart}</DialogTitle>
 					<SizeChart />
