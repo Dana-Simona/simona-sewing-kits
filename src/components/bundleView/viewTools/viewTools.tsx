@@ -49,12 +49,13 @@ const ViewTools: React.FC<Props> = ({
 	return (
 		<div
 			className='laptop:row-span-full laptop:order-1 laptop:col-span-3
-				laptop:row-start-2'
+				laptop:row-start-1 laptop:bg-backgroundMain laptop:shadow-[-20px_-15px_33px_-22px_#0000002e] laptop:h-[85vh]
+				laptop:ml-10 laptop:overflow-auto'
 		>
 			<div className='flex flex-col justify-center items-center my-10 text-center'>
 				<h3
 					className='w-full text-3xl justify-center flex
-						laptop:px-3'
+						laptop:px-3 laptop:text-2xl'
 				>
 					{toolsTitle}
 				</h3>
@@ -63,7 +64,7 @@ const ViewTools: React.FC<Props> = ({
 			<div className='flex w-full justify-center items-center'>
 				<div
 					className='w-8/12 grid grid-cols-2 gap-5
-				laptop:w-9/12 laptop:gap-2'
+						 laptop:gap-2 laptop:grid-cols-1'
 				>
 					{toolsNeeded.map((tool) => (
 						<ViewTool

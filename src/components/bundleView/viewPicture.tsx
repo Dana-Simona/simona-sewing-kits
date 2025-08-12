@@ -8,7 +8,7 @@ interface Props {
 }
 const ViewPicture: React.FC<Props> = ({ bundle, shownImageSrc }) => {
 	return (
-		<div className='col-span-3 p-5 pr-0 flex-1 h-full laptop:p-0'>
+		<div className='col-span-3 p-5 pr-0 flex-1 h-full laptop:p-0 laptop:order-2'>
 			{/* flex justify-center items-center */}
 			<Card
 				bundle={bundle}

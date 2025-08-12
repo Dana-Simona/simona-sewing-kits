@@ -89,8 +89,9 @@ const BundleView: React.FC = () => {
 					>
 						<h2
 							className='w-full flex justify-center text-3xl mt-10
-								bg-titleGreen rounded-full
-								laptop:col-start-1 laptop:col-end-7 laptop:row-span-1
+								bg-titleGreen rounded-full font-main pt-2
+								laptop:col-start-1 laptop:col-end-10 
+								laptop:row-start-1 laptop:row-span-1
 								laptop:h-full laptop:mt-0 laptop:items-center'
 						>
 							{bundle[ShopItemsBundleParser.TITLE]}
@@ -98,8 +99,8 @@ const BundleView: React.FC = () => {
 						<div //pic + gallery
 							className='grid grid-cols-4 gap-5 m-5
 								justify-center items-center aspect-[4/3]
-								laptop:col-span-5 laptop:order-4 laptop:ml-0
-								laptop:row-start-1 laptop:row-span-full'
+								laptop:col-span-5 laptop:mx-0
+								laptop:row-start-2 laptop:row-span-full'
 						>
 							<ViewPicture
 								bundle={bundle}
@@ -123,8 +124,8 @@ const BundleView: React.FC = () => {
 								setShownImageSrc={setShownImageSrc}
 							/>
 							<div
-								className='contents laptop:flex laptop:flex-col laptop:col-span-3 laptop:order-2
-									laptop:row-start-2 laptop:row-end-7 laptop:ml-5 laptop:mt-8
+								className='contents laptop:flex laptop:flex-col laptop:col-span-3
+									laptop:row-start-2 laptop:row-span-4 laptop:mx-5 laptop:mt-8
 									laptop:justify-between'
 							>
 								{/* <ViewDescription bundle={bundle} /> */}
