@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { UsersParser } from '@/models/interfaces/user';
 import { Tools, ToolsParser } from '@/models/interfaces/tools';
-import { updateList } from '@/models/utils/addOrRemoveFromList';
+import { updateList } from '@/models/utils/commonFunctions/addOrRemoveFromList';
 
 interface Props {
 	tool: Tools;
@@ -65,7 +65,7 @@ const ViewTool: React.FC<Props> = ({
 					isSelected
 						? 'shadow-xl ring-4 ring-selectBlue shadow-selectBlue/30'
 						: 'brightness-50 opacity-60',
-					'rounded-5xl aspect-square transition-all w-full',
+					'rounded-3xl aspect-square transition-all w-full tablet:rounded-5xl',
 					'laptop:rounded-3xl'
 				)}
 				onClick={handleToolClick}

@@ -71,6 +71,7 @@
 	.buttonHover {
 		@apply bg-primaryPink hover:brightness-90 hover:shadow-inner hover:-hue-rotate-15 transition-all;
 	}
+	
 	.colorSwatchHover {
 		@apply hover:scale-105 hover:shadow-lg transition-all hover:border-black;
 	}
@@ -107,8 +108,44 @@
 	.colorSwatch-brown {
 		@apply bg-[#745E44];
 	}
+
+
+	.gradient-black {
+		@apply bg-gradient-to-b from-[#6C6E4E] to-[#776753];
+	}
+	.gradient-white {
+		@apply bg-gradient-to-b from-[#ECEECE] to-[#F7E7D3] text-[#7F7979];
+	}
+	.gradient-red {
+		@apply bg-gradient-to-b from-[#D85C3B] to-[#EE4E46];
+	}
+	.gradient-orange {
+		@apply bg-gradient-to-b from-[#D8B15E] to-[#EEA369];
+	}
+	.gradient-yellow {
+		@apply bg-gradient-to-b from-[#D5DC7A] to-[#EBCE85];
+	}
+	.gradient-green {
+		@apply bg-gradient-to-b from-[#9ADC5D] to-[#B0CE68];
+	}
+	.gradient-blue {
+		@apply bg-gradient-to-b from-[#72749C] to-[#8866A7];
+	}
+	.gradient-purple {
+		@apply bg-gradient-to-b from-[#B26B78] to-[#C85D83];
+	}
+	.gradient-pink {
+		@apply bg-gradient-to-b from-[#D89784] to-[#EE898F];
+	}
+	.gradient-brown {
+		@apply bg-gradient-to-b from-[#8E6837] to-[#A45A42];
+	}
+
 	.card {
 		@apply w-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
+	}
+	.card-gradient{
+		@apply bg-gradient-to-b from-[#e8e7c5] to-[#f3e0ca]
 	}
 }
 

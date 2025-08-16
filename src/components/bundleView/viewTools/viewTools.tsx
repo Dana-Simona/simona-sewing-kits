@@ -54,7 +54,7 @@ const ViewTools: React.FC<Props> = ({
 		>
 			<div className='flex flex-col justify-center items-center my-10 text-center'>
 				<h3
-					className='w-full text-3xl justify-center flex
+					className='w-full text-2xl tablet:text-3xl justify-center flex
 						laptop:px-3 laptop:text-2xl'
 				>
 					{toolsTitle}

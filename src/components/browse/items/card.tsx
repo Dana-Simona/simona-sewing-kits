@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { cn } from '@/lib/utils';
 import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 import {
 	SewingKitItem,
@@ -13,9 +14,10 @@ import {
 interface Props {
 	bundle: ShopItemsBundle;
 	displayedKit: SewingKitItem | string;
+	className?: string;
 }
 
-const Card: React.FC<Props> = ({ bundle, displayedKit }) => {
+const Card: React.FC<Props> = ({ bundle, displayedKit, className }) => {
 	const shownSrc =
 		typeof displayedKit === 'string'
 			? displayedKit
@@ -28,7 +30,7 @@ const Card: React.FC<Props> = ({ bundle, displayedKit }) => {
 		>
 			<img
 				src={shownSrc}
-				className='card'
+				className={cn('card', className)}
 			/>
 		</Link>
 	);

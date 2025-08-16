@@ -6,7 +6,7 @@ import useGetData from '@/models/utils/db/getData';
 import useUpdateData from '@/models/utils/db/updateData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
-import { updateList } from '@/models/utils/addOrRemoveFromList';
+import { updateList } from '@/models/utils/commonFunctions/addOrRemoveFromList';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
