@@ -24,7 +24,7 @@ const VideoStepHelpButton: React.FC = () => {
                 </div>
             </Backdrop>
             <motion.div
-                className='absolute top-[3svh] left-[22svw] w-24 h-24 bg-titleGreen flex justify-center items-center 
+                className='absolute top-[3svh] left-[22svw] w-24 h-24 bg-secondaryColor flex justify-center items-center 
             text-5xl rounded-4xl cursor-pointer'
                 whileHover={{
                     boxShadow: '-7px 4px 11px 2px #c3e9912e',

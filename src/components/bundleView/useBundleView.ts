@@ -75,7 +75,7 @@ const useBundleView = () => {
 			};
 			emitter.emit('footerBundleData', dataForFooter);
 		}
-	}, [selectedSize, bundle, selectedToolsIds]);
+	}, [selectedSize, bundle, selectedToolsIds, selectedKit]);
 
 	return {
 		bundle,

@@ -69,7 +69,7 @@
 	}
 
 	.buttonHover {
-		@apply bg-primaryPink hover:brightness-90 hover:shadow-inner hover:-hue-rotate-15 transition-all;
+		@apply bg-primaryColor hover:brightness-90 hover:shadow-inner hover:-hue-rotate-15 transition-all;
 	}
 	
 	.colorSwatchHover {
@@ -145,7 +145,7 @@
 		@apply w-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
 	}
 	.card-gradient{
-		@apply bg-gradient-to-b from-[#e8e7c5] to-[#f3e0ca]
+		@apply bg-gradient-to-b from-[#e8e7c5] to-[#f3e0ca] rounded-2xl
 	}
 }
 

@@ -1,5 +1,6 @@
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
 import {
+	DialogClose,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
@@ -10,7 +11,7 @@ import {
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
 
-const addedToCart = ' was added to your cart';
+// const addedToCart = ' was added to your cart';
 
 interface Props {
 	calculatedPrice: number;
@@ -28,13 +29,11 @@ const CartConfirmation: React.FC<Props> = ({
 	selectedToolsIds,
 }) => {
 	return (
-		<DialogContent aria-description='added to cart'>
-			<DialogHeader>
-				<DialogTitle>
-					{bundle[ShopItemsBundleParser.TITLE]}
-					{addedToCart}
-				</DialogTitle>
-			</DialogHeader>
+		<DialogContent
+			aria-description='added to cart'
+			className='bg-transparent border-0'
+		>
+			{/* <DialogClose className='bg-white'/> */}
 			<CheckoutItem
 				calculatedPrice={calculatedPrice}
 				bundle={bundle}

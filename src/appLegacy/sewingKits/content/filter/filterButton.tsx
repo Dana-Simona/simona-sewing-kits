@@ -12,7 +12,7 @@ const FilterButton: React.FC<Props> = ({ setIsFiltersOpen }) => {
 	return (
 		<div className='sticky -top-10 z-20 flex items-center justify-center w-full'>
 			<button
-				className='w-fit px-5 py-3 bg-primaryPink rounded-full 
+				className='w-fit px-5 py-3 bg-primaryColor rounded-full 
 			flex items-center justify-center z-50 absolute'
 				onClick={() => setIsFiltersOpen(true)}
 			>

@@ -5,9 +5,12 @@ import { emitter } from '@/models/utils/eventEmitter/emitter';
 import PcBundleActions, {
 	AddToCartProps,
 } from '@/components/bundleView/pcBundleActions/pcBundleActions';
+import { SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
 
 const BundleViewFooterActions: React.FC = () => {
 	const [bundleData, setBundleData] = useState<AddToCartProps>();
+
+	console.log(bundleData?.selectedKit[SewingKitItemParser.COLOR]);
 
 	useEffect(() => {
 		const getFooterBundleData = (footerData: AddToCartProps) => {

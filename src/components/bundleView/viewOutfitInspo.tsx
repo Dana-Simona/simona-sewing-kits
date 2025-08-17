@@ -15,7 +15,7 @@ const ViewOutfitInspo: React.FC<Props> = ({ bundle }) => {
 				className='flex justify-center items-center flex-col gap-5 w-full
 					laptop:flex-row'
 			>
-				<h3 className='bg-titleGreen w-full flex justify-center p-5 rounded-full'>
+				<h3 className='bg-secondaryColor w-full flex justify-center p-5 rounded-full'>
 					{outfitInspoTitle}
 				</h3>
 				<Button>+ {createYourOwnOutfit}</Button>

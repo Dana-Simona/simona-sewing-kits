@@ -10,6 +10,7 @@ import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
+import { PropsWithChildren } from 'react';
 
 interface Props {
 	bundle: ShopItemsBundle;
@@ -17,7 +18,12 @@ interface Props {
 	className?: string;
 }
 
-const Card: React.FC<Props> = ({ bundle, displayedKit, className }) => {
+const Card: React.FC<PropsWithChildren & Props> = ({
+	bundle,
+	displayedKit,
+	className,
+	children,
+}) => {
 	const shownSrc =
 		typeof displayedKit === 'string'
 			? displayedKit
@@ -32,6 +38,7 @@ const Card: React.FC<Props> = ({ bundle, displayedKit, className }) => {
 				src={shownSrc}
 				className={cn('card', className)}
 			/>
+			{children}
 		</Link>
 	);
 };

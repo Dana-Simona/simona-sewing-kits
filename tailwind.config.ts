@@ -28,8 +28,8 @@ const config = {
 		extend: {
 			colors: {
 				backgroundMain: '#F9F3EE',
-				primaryPink: '#FFC3B0',
-				titleGreen: '#C3E991',
+				primaryColor: '#9f0e35',
+				secondaryColor: '#f8d794',
 				selectBlue: '#7B31F5',
 				selectSecondary: '#BD98FA',
 				unselected: '#9A8781',

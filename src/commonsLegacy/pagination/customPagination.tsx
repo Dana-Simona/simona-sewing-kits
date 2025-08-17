@@ -22,11 +22,11 @@ const CustomPagination: React.FC = () => {
 				<PaginationItem>
 					<PaginationPrevious
 						href='#' //TODO: get to prev page/ last page if first already
-						className='bg-titleGreen rounded-full flex'
+						className='bg-secondaryColor rounded-full flex'
 					/>
 				</PaginationItem>
 				<div
-					className={`flex bg-titleGreen rounded-full p-1 ${
+					className={`flex bg-secondaryColor rounded-full p-1 ${
 						isCurrentPageCloseToLastPage && 'flex flex-row-reverse'
 					}`}
 				>
@@ -52,7 +52,7 @@ const CustomPagination: React.FC = () => {
 					</PaginationItem>
 				</div>
 				<PaginationItem>
-					<PaginationNext href='#' className='bg-titleGreen rounded-full flex' />
+					<PaginationNext href='#' className='bg-secondaryColor rounded-full flex' />
 				</PaginationItem>
 			</PaginationContent>
 		</Pagination>

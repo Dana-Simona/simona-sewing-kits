@@ -20,7 +20,7 @@ const HeaderAction: React.FC<Props> = ({ actionButton }) => {
             <span>{actionButton.title}</span>
             {pathName === actionButton.linkSrc ? (
                 <motion.div
-                    className='bg-primaryPink h-8 top-0 rounded-3xl absolute w-full -z-1'
+                    className='bg-primaryColor h-8 top-0 rounded-3xl absolute w-full -z-1'
                     layoutId='chosenActionBackground'
                 />
             ) : null}

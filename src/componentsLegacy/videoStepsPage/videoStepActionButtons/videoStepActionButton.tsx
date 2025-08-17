@@ -9,7 +9,7 @@ const VideoStepActionButton: React.FC<Props> = ({ title, onClick, icon }) => {
         <div
             {...onClick}
             className={`${
-                title === 'back' ? 'bg-titleGreen' : 'bg-primaryPink'
+                title === 'back' ? 'bg-secondaryColor' : 'bg-primaryColor'
             } w-14 h-14 rounded-full flex justify-center items-center cursor-pointer`}
         >
             {icon}

@@ -43,7 +43,7 @@ const BundleView: React.FC = () => {
 						>
 							<h2
 								className='w-full flex justify-center text-3xl mt-10
-                            bg-titleGreen rounded-full font-main pt-2
+                            bg-secondaryColor rounded-full font-main pt-2
                             laptop:col-start-1 laptop:col-end-10 
                             laptop:row-start-1 laptop:row-span-1
                             laptop:h-full laptop:mt-0 laptop:items-center'
