@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
+import useGetData from '../db/getData';
+import { SewingKitItem, SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
+import { TableNames } from '@/models/interfaces/tableNames';
 
-import useGetData from './db/getData';
-import { TableNames } from '../interfaces/tableNames';
-import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '../interfaces/sewingKitItem';
 
 export const useAllKitsInBundle = (bundleId: string) => {
 	const [allKitsInBundle, setAllKitsInBundle] = useState<SewingKitItem[]>([]);

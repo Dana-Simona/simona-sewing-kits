@@ -14,6 +14,7 @@ import {
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
 import { AddToCartProps } from './pcBundleActions/pcBundleActions';
+import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 
 const useBundleView = () => {
 	const bundleId = useParams()?.bundleId;
@@ -53,16 +54,7 @@ const useBundleView = () => {
 
 	useEffect(() => {
 		if (bundle) {
-			const fabricLengths = bundle[ShopItemsBundleParser.FABRIC_LENGTH];
-			const chosenSizeLength =
-				Object.entries(fabricLengths).find(
-					([size, _]) => size === selectedSize
-					// @ts-ignore
-				)?.[1] ?? fabricLengths[selectedSize];
-			const fabricType = bundle[ShopItemsBundleParser.FABRIC_TYPE];
-			const fabricPrice = fabricToPrice[fabricType] * chosenSizeLength;
-
-			const priceWithTools = fabricPrice + addedToolPrice;
+			const priceWithTools = calculateKitPrice(selectedSize, bundle) + addedToolPrice;
 
 			setCalcPrice(priceWithTools);
 

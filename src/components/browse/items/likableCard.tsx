@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import useGetData from '@/models/utils/db/getData';
-import { TableNames } from '@/models/interfaces/tableNames';
-import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { useAllKitsInBundle } from '@/models/utils/hooks/useAllKitsInBundle';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
@@ -15,10 +11,7 @@ import LikeButton from './likeButton';
 import CardColors from './cardColors/cardColors';
 import CardPrice from './cardPrice';
 import CardTitle from './cardTitle';
-import Link from 'next/link';
-import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 import Card from './card';
-import { useAllKitsInBundle } from '@/models/utils/useAllKitsInBundle';
 
 interface Props {
 	product: ShopItemsBundle;

@@ -5,8 +5,6 @@ import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 
 import MainFooterActions from './mainFooterActions';
 import BundleViewFooterActions from './bundleViewFooterActions';
-import { useEffect } from 'react';
-import { emitter } from '@/models/utils/eventEmitter/emitter';
 
 const PhoneFooter: React.FC = () => {
 	const pathName = usePathname();

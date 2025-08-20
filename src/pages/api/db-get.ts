@@ -14,14 +14,19 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 
-	const { table, where, range } = req.body;
+	const { table, where, range, returnFields } = req.body;
 
 	if (!table) {
 		return res.status(400).json({ error: 'Table name is required' });
 	}
 
 	try {
-		let query = `SELECT * FROM ${table}`;
+		const selectColumns =
+			returnFields && returnFields.length > 0
+				? returnFields.join(', ')
+				: '*';
+
+		let query = `SELECT ${selectColumns} FROM ${table}`;
 		const params: any[] = [];
 		let paramIndex = 1;
 

@@ -1,3 +1,4 @@
+import { Button } from '@/commons/button/button';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
 import {
 	DialogClose,
@@ -10,8 +11,10 @@ import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
+import { URL_cart } from '@/models/utils/urlPaths';
+import Link from 'next/link';
 
-// const addedToCart = ' was added to your cart';
+const addedToCart = 'Added to your cart';
 
 interface Props {
 	calculatedPrice: number;
@@ -33,14 +36,18 @@ const CartConfirmation: React.FC<Props> = ({
 			aria-description='added to cart'
 			className='bg-transparent border-0'
 		>
-			{/* <DialogClose className='bg-white'/> */}
+			{addedToCart}
 			<CheckoutItem
-				calculatedPrice={calculatedPrice}
-				bundle={bundle}
-				selectedKit={selectedKit}
-				selectedSize={selectedSize}
-				selectedToolsIds={selectedToolsIds}
+				kit={{
+					bundle: bundle,
+					selectedKit: selectedKit,
+					selectedSize: selectedSize,
+				}}
 			/>
+			<span>{calculatedPrice}$</span>
+			<Link href={URL_cart}>
+				<Button>View Cart</Button>
+			</Link>
 		</DialogContent>
 	);
 };

@@ -1,5 +1,4 @@
-import { uniq } from 'lodash';
-
+'use client'
 import { cn } from '@/lib/utils';
 import { Button } from '@/commons/button/button';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
@@ -10,6 +9,7 @@ import {
 } from '@/models/interfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
+import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 
 const addToCart = 'Add to cart';
 
@@ -33,18 +33,27 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 	selectedToolsIds,
 	className,
 }) => {
-	const idsToAddToCart: string[] = [
-		selectedKit[SewingKitItemParser.ID],
-		...selectedToolsIds,
+	const itemsToAddToCart: LocalStorageCart[] = [
+		{
+			itemId: selectedKit?.[SewingKitItemParser.ID],
+			color: selectedKit?.[SewingKitItemParser.COLOR],
+			size: selectedSize,
+		},
 	];
 
-	const handleAddToCart = (addIdsToCart: string[]) => {
+	const toolsToAddToCart: LocalStorageCart[] = selectedToolsIds.map((toolId) => ({
+		itemId: toolId,
+	}));
+
+	const fullAddedToCart = [...itemsToAddToCart, ...toolsToAddToCart];
+
+	const handleAddToCart = (addIdsToCart: LocalStorageCart[]) => {
 		const localStorageCart = localStorage.getItem('Cart');
-		const cartOfIds: string[] = localStorageCart
+		const cartOfItems: LocalStorageCart[] = localStorageCart
 			? JSON.parse(localStorageCart)
 			: [];
 
-		const updatedCart = uniq([...cartOfIds, ...addIdsToCart]);
+		const updatedCart = [...cartOfItems, ...addIdsToCart];
 		localStorage.setItem('Cart', JSON.stringify(updatedCart));
 	};
 
@@ -54,7 +63,7 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 				<DialogTrigger>
 					<Button
 						className='laptop:hover:scale-105'
-						onClick={() => handleAddToCart(idsToAddToCart)}
+						onClick={() => handleAddToCart(fullAddedToCart)}
 					>
 						{addToCart}
 					</Button>

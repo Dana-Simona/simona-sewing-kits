@@ -53,8 +53,7 @@ const ViewTool: React.FC<Props> = ({
 		setIsSelected(checkIfSelected);
 	}, []);
 
-	const toolPrice =
-		tool[ToolsParser.BASE_PRICE] + tool[ToolsParser.MARKUP_PRICE];
+	const toolPrice = tool[ToolsParser.MARKUP_PRICE];
 
 	return (
 		<div className='flex flex-col items-center gap-2 text-center'>
