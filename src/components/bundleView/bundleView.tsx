@@ -18,14 +18,15 @@ const BundleView: React.FC = () => {
 		shownImageSrc,
 		selectedKit,
 		selectedSize,
-		selectedToolsIds,
+		selectedTools,
 		calcPrice,
 		isKitsLoading,
 		isBundleLoading,
+		tools,
 		setShownImageSrc,
 		setSelectedKit,
 		setSelectedSize,
-		setSelectedToolsIds,
+		setSelectedTools,
 		setAddedToolPrice,
 	} = useBundleView();
 
@@ -91,15 +92,15 @@ const BundleView: React.FC = () => {
 										bundle={bundle}
 										selectedKit={selectedKit}
 										selectedSize={selectedSize}
-										selectedToolsIds={selectedToolsIds}
+										selectedTools={selectedTools}
 										className='laptop:flex hidden'
 									/>
 								</div>
 								<ViewTools
-									bundle={bundle}
-									selectedToolsIds={selectedToolsIds}
-									setSelectedToolsIds={setSelectedToolsIds}
+									selectedTools={selectedTools}
+									setSelectedTools={setSelectedTools}
 									setAddedToolPrice={setAddedToolPrice}
+									tools={tools}
 								/>
 							</div>
 						</div>

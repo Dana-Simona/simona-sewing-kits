@@ -29,7 +29,7 @@ const BundleViewFooterActions: React.FC = () => {
 					bundle={bundleData.bundle}
 					selectedKit={bundleData.selectedKit}
 					selectedSize={bundleData.selectedSize}
-					selectedToolsIds={bundleData.selectedToolsIds}
+					selectedTools={bundleData.selectedTools}
 					className='flex w-full flex-row-reverse justify-evenly'
 				/>
 			)}

@@ -8,8 +8,8 @@ import { updateList } from '@/models/utils/commonFunctions/addOrRemoveFromList';
 
 interface Props {
 	tool: Tools;
-	selectedToolsIds: string[];
-	setSelectedToolsIds: Dispatch<SetStateAction<string[]>>;
+	selectedTools: Tools[];
+	setSelectedTools: Dispatch<SetStateAction<Tools[]>>;
 	setAddedToolPrice: Dispatch<SetStateAction<number>>;
 }
 
@@ -18,8 +18,8 @@ const outOfStock = 'Out of stock';
 
 const ViewTool: React.FC<Props> = ({
 	tool,
-	selectedToolsIds,
-	setSelectedToolsIds,
+	selectedTools,
+	setSelectedTools,
 	setAddedToolPrice,
 }) => {
 	const [toolsOwned, setToolsOwned] = useState<Tools[]>([]);
@@ -31,15 +31,16 @@ const ViewTool: React.FC<Props> = ({
 	);
 
 	const handleToolClick = () => {
-		const updatedTools = updateList(selectedToolsIds, tool[ToolsParser.ID]);
-		setSelectedToolsIds(updatedTools);
+		const updatedTools = updateList(selectedTools, tool);
+		setSelectedTools(updatedTools);
 		setIsSelected((prev) => !prev);
 
-		const findIfSelected = updatedTools.some(
-			(updatedTool) => updatedTool === tool[ToolsParser.ID]
+		const checkIfSelected = updatedTools.some(
+			(updatedTool) =>
+				updatedTool[ToolsParser.ID] === tool[ToolsParser.ID]
 		);
 		setAddedToolPrice((prev) =>
-			findIfSelected ? prev + toolPrice : prev - toolPrice
+			checkIfSelected ? prev + toolPrice : prev - toolPrice
 		);
 	};
 
@@ -47,8 +48,9 @@ const ViewTool: React.FC<Props> = ({
 		const usersTools = JSON.parse(localStorage.getItem('User') || '{}');
 		setToolsOwned(usersTools?.[UsersParser.OWNED_TOOLS]);
 
-		const checkIfSelected = selectedToolsIds.some(
-			(selectedToolId) => selectedToolId === tool[ToolsParser.ID]
+		const checkIfSelected = selectedTools.some(
+			(selectedTool) =>
+				selectedTool[ToolsParser.ID] === tool[ToolsParser.ID]
 		);
 		setIsSelected(checkIfSelected);
 	}, []);

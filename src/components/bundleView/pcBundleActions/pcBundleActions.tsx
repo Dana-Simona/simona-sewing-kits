@@ -1,15 +1,17 @@
-'use client'
+'use client';
 import { cn } from '@/lib/utils';
 import { Button } from '@/commons/button/button';
+import { Tools, ToolsParser } from '@/models/interfaces/tools';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
+import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
-import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 
 const addToCart = 'Add to cart';
 
@@ -18,7 +20,7 @@ export interface AddToCartProps {
 	bundle: ShopItemsBundle;
 	selectedKit: SewingKitItem;
 	selectedSize: string;
-	selectedToolsIds: string[];
+	selectedTools: Tools[];
 }
 
 interface Props {
@@ -30,7 +32,7 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 	bundle,
 	selectedKit,
 	selectedSize,
-	selectedToolsIds,
+	selectedTools,
 	className,
 }) => {
 	const itemsToAddToCart: LocalStorageCart[] = [
@@ -38,11 +40,13 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 			itemId: selectedKit?.[SewingKitItemParser.ID],
 			color: selectedKit?.[SewingKitItemParser.COLOR],
 			size: selectedSize,
+			price: calculateKitPrice(selectedSize, bundle),
 		},
 	];
 
-	const toolsToAddToCart: LocalStorageCart[] = selectedToolsIds.map((toolId) => ({
-		itemId: toolId,
+	const toolsToAddToCart: LocalStorageCart[] = selectedTools.map((tool) => ({
+		itemId: tool[ToolsParser.ID],
+		price: tool[ToolsParser.MARKUP_PRICE],
 	}));
 
 	const fullAddedToCart = [...itemsToAddToCart, ...toolsToAddToCart];
@@ -73,7 +77,7 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 					bundle={bundle}
 					selectedKit={selectedKit}
 					selectedSize={selectedSize}
-					selectedToolsIds={selectedToolsIds}
+					selectedTools={selectedTools}
 				/>
 			</Dialog>
 			<p>{calculatedPrice}$</p>

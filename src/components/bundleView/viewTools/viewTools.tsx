@@ -1,51 +1,26 @@
 'use client';
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 
-import useGetData from '@/models/utils/db/getData';
-import { TableNames } from '@/models/interfaces/tableNames';
 import { Tools, ToolsParser } from '@/models/interfaces/tools';
-import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
 
 import ViewTool from './viewTool';
 
 interface Props {
-	bundle: ShopItemsBundle;
-	selectedToolsIds: string[];
-	setSelectedToolsIds: Dispatch<SetStateAction<string[]>>;
+	selectedTools: Tools[];
+	setSelectedTools: Dispatch<SetStateAction<Tools[]>>;
 	setAddedToolPrice: Dispatch<SetStateAction<number>>;
+	tools: Tools[];
 }
 
 const toolsTitle = 'Tools Needed For this Project:';
 const toolsSubtitle = 'Select the tools you need';
 
 const ViewTools: React.FC<Props> = ({
-	bundle,
-	selectedToolsIds,
-	setSelectedToolsIds,
+	selectedTools,
+	tools,
+	setSelectedTools,
 	setAddedToolPrice,
 }) => {
-	const toolsIds = bundle[ShopItemsBundleParser.TOOLS_ID_NEEDED];
-	const [toolsNeeded, setToolsNeeded] = useState<Tools[]>([]);
-
-	const { getData: getTools } = useGetData<Tools>(TableNames.TOOLS);
-
-	useEffect(() => {
-		const fetchNeededTools = async () => {
-			const fetchTools = await getTools({
-				where: { [ToolsParser.ID]: toolsIds },
-			});
-			const negotiableTools = fetchTools.filter(
-				(tool) => tool[ToolsParser.IS_NEGOTIABLE] === true
-			);
-			setToolsNeeded(negotiableTools);
-		};
-
-		fetchNeededTools();
-	}, [toolsIds]);
-
 	return (
 		<div
 			className='laptop:row-span-full laptop:order-1 laptop:col-span-3
@@ -66,11 +41,11 @@ const ViewTools: React.FC<Props> = ({
 					className='w-8/12 grid grid-cols-2 gap-5
 						 laptop:gap-2 laptop:grid-cols-1'
 				>
-					{toolsNeeded.map((tool) => (
+					{tools.map((tool) => (
 						<ViewTool
 							tool={tool}
-							selectedToolsIds={selectedToolsIds}
-							setSelectedToolsIds={setSelectedToolsIds}
+							selectedTools={selectedTools}
+							setSelectedTools={setSelectedTools}
 							setAddedToolPrice={setAddedToolPrice}
 							key={tool[ToolsParser.ID]}
 						/>
