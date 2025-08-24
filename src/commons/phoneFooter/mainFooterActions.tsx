@@ -67,7 +67,9 @@ const MainFooterActions: React.FC = () => {
 				)}
 			>
 				<span>cart</span>
-				<span>${pathName === URL_cart && cartPrice}</span>
+				<span className={cn(pathName !== URL_cart && 'hidden')}>
+					${pathName === URL_cart && cartPrice}
+				</span>
 			</Link>
 		</div>
 	);
