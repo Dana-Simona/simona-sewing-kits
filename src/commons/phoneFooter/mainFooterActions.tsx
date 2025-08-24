@@ -5,11 +5,12 @@ import { usePathname } from 'next/navigation';
 
 import { cn } from '@/lib/utils';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-import { AddToCartProps } from '@/components/bundleView/pcBundleActions/pcBundleActions';
+
 import {
 	URL_cart,
 	URL_exploreOutfits,
-	URL_favorites,
+	URL_favorite_kits,
+	URL_favorite_outfits,
 	URL_home,
 } from '@/models/utils/urlPaths';
 
@@ -51,9 +52,11 @@ const MainFooterActions: React.FC = () => {
 				outfits
 			</Link>
 			<Link
-				href={URL_favorites}
+				href={URL_favorite_kits}
 				className={cn(
-					pathName === URL_favorites && 'bg-slate-300',
+					(pathName === URL_favorite_kits ||
+						pathName === URL_favorite_outfits) &&
+						'bg-slate-300',
 					'rounded-full'
 				)}
 			>
