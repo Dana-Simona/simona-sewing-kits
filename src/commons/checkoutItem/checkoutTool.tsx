@@ -28,7 +28,7 @@ const CheckoutTool: React.FC<Props> = ({ tool }) => {
 				className='rounded-3xl w-5/12'
 			/>
 			<span>{tool[ToolsParser.TITLE]}</span>
-			<span>{tool[ToolsParser.MARKUP_PRICE]}$</span>
+			<span>${tool[ToolsParser.MARKUP_PRICE]}</span>
 			<div>
 				<Button onClick={handleRemoveItem}>
 					<Trash />

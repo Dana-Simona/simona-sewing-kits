@@ -109,7 +109,7 @@ const useCartItems = () => {
 
 	useEffect(() => {
 		const fetchTools = async () => {
-			const cartToolsIds = cartTools.map((tool) => tool.itemId);
+			const cartToolsIds = cartTools?.map((tool) => tool.itemId);
 			const findTools = await getTools({
 				where: { [ToolsParser.ID]: cartToolsIds },
 				returnFields: [
@@ -123,7 +123,7 @@ const useCartItems = () => {
 		};
 
 		fetchTools();
-	}, [cartTools]);
+	}, [cartTools,cartKits]);
 
 	const correspondingBundle = (kit: SewingKitItem) => {
 		const findBundle = bundles.find(

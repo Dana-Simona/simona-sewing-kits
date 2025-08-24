@@ -2,6 +2,14 @@
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
 
 import useCartItems from './useCartItems';
+import { Button } from '@/commons/button/button';
+import Link from 'next/link';
+import { URL_home } from '@/models/utils/urlPaths';
+
+const subTotal = 'Sub total';
+const cartEmpty = 'Cart is empty';
+const checkout = 'Checkout';
+const continueShopping = 'Continue shopping';
 
 const CartItems: React.FC = () => {
 	const {
@@ -50,10 +58,28 @@ const CartItems: React.FC = () => {
 									key={tool.id}
 								/>
 							))}
-							<div>totalPrice: {totalPrice}</div>
+							<div className='mb-10 flex justify-center items-start gap-5'>
+								<div className='flex justify-center items-center gap-2 pt-2'>
+									{subTotal}:{' '}
+									<span className='text-xl'>
+										${totalPrice}
+									</span>
+								</div>
+								<div className='flex flex-col justify-center items-center gap-2'>
+									<Button>{checkout}</Button>
+									<Link href={URL_home}>
+										<Button>{continueShopping}</Button>
+									</Link>
+								</div>
+							</div>
 						</div>
 					) : (
-						<span>Cart is empty</span>
+						<div className='flex justify-center items-center gap-3 h-[80vh] w-full flex-col'>
+							<span>{cartEmpty}</span>
+							<Link href={URL_home}>
+								<Button>{continueShopping}</Button>
+							</Link>
+						</div>
 					)}
 				</>
 			)}

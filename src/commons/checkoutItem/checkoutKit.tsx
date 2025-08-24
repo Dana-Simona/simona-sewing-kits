@@ -50,7 +50,7 @@ const CheckoutKit: React.FC<Props> = ({
 				<div className='text-xl'>
 					{bundle[ShopItemsBundleParser.TITLE]}
 				</div>
-				<div>{kitPrice}$</div>
+				<div>${kitPrice}</div>
 				<div>{selectedSize}</div>
 				<div>{selectedKit[SewingKitItemParser.COLOR]}</div>
 			</div>
