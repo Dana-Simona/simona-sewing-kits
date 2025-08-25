@@ -9,7 +9,7 @@ interface Props {
 	products: ShopItemsBundle[];
 	fetchData: (page: number) => Promise<void>;
 	totalProductsAmount: number;
-	isLikable: boolean;
+	isLikable?: boolean;
 }
 
 export const CustomInfiniteScroll = ({
@@ -46,7 +46,7 @@ export const CustomInfiniteScroll = ({
 				{isLikable
 					? products.map((item) => (
 							<LikableCard
-								product={item}
+								bundle={item}
 								colors
 								key={item.id}
 							/>

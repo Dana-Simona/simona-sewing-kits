@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PropsWithChildren } from 'react';
 
 import { cn } from '@/lib/utils';
 import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
@@ -6,20 +7,15 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
-import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
-import { PropsWithChildren } from 'react';
 
 interface Props {
-	bundle: ShopItemsBundle;
+	bundleId: string;
 	displayedKit: SewingKitItem | string;
 	className?: string;
 }
 
 const Card: React.FC<PropsWithChildren & Props> = ({
-	bundle,
+	bundleId,
 	displayedKit,
 	className,
 	children,
@@ -31,7 +27,7 @@ const Card: React.FC<PropsWithChildren & Props> = ({
 
 	return (
 		<Link
-			href={URL_bundlePagePrefix + bundle[ShopItemsBundleParser.ID]}
+			href={URL_bundlePagePrefix + bundleId}
 			className='w-full'
 		>
 			<img

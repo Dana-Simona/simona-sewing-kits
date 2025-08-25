@@ -14,21 +14,26 @@ import CardTitle from './cardTitle';
 import Card from './card';
 
 interface Props {
-	product: ShopItemsBundle;
+	bundle: ShopItemsBundle;
 	colors?: boolean;
+	initialDisplayedKit?: SewingKitItem;
 }
 
-const LikableCard: React.FC<Props> = ({ product, colors }) => {
+const LikableCard: React.FC<Props> = ({
+	bundle,
+	colors,
+	initialDisplayedKit,
+}) => {
 	const { allKitsInBundle, isLoading } = useAllKitsInBundle(
-		product[ShopItemsBundleParser.ID]
+		bundle[ShopItemsBundleParser.ID]
 	);
 
 	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>(
-		allKitsInBundle[0]
+		initialDisplayedKit ?? allKitsInBundle[0]
 	);
 
 	useEffect(() => {
-		setDisplayedKit(() => allKitsInBundle[0]);
+		setDisplayedKit(() => initialDisplayedKit ?? allKitsInBundle[0]);
 	}, [allKitsInBundle]);
 
 	return (
@@ -39,10 +44,10 @@ const LikableCard: React.FC<Props> = ({ product, colors }) => {
 				laptop:mb-5
 				pc:mb-20'
 				>
-					<CardTitle product={product} />
+					<CardTitle product={bundle} />
 					<div className='flex flex-col w-full justify-center items-center relative'>
 						<Card
-							bundle={product}
+							bundleId={bundle[ShopItemsBundleParser.ID]}
 							displayedKit={displayedKit}
 						/>
 						<LikeButton product={displayedKit} />
@@ -54,7 +59,7 @@ const LikableCard: React.FC<Props> = ({ product, colors }) => {
 								displayedKit={displayedKit}
 								setDisplayedKit={setDisplayedKit}
 							/>
-							<CardPrice product={product} />
+							<CardPrice product={bundle} />
 						</>
 					)}
 				</div>

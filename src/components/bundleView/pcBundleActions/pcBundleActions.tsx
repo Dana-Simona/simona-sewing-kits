@@ -12,6 +12,7 @@ import {
 } from '@/models/interfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
+import { uniqBy } from 'lodash';
 
 const addToCart = 'Add to cart';
 
@@ -57,7 +58,7 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 			? JSON.parse(localStorageCart)
 			: [];
 
-		const updatedCart = [...cartOfItems, ...addIdsToCart];
+		const updatedCart = uniqBy([...cartOfItems, ...addIdsToCart], SewingKitItemParser.ID);
 		localStorage.setItem('Cart', JSON.stringify(updatedCart));
 	};
 

@@ -1,15 +1,21 @@
 'use client';
+import { useEffect, useState } from 'react';
 
-import FavoriteOutfits from '@/app/favorite/outfits/page';
+import useGetData from '@/models/utils/db/getData';
+import { TableNames } from '@/models/interfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/user';
 import { Outfit, OutfitParser } from '@/models/interfaces/outfit';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
-import useGetData from '@/models/utils/db/getData';
-import { useEffect, useState } from 'react';
+import Card from '../browse/items/card';
+import { CustomInfiniteScroll } from '@/commons/infiniteScroll';
+import LikableCard from '../browse/items/likableCard';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/shopItemBundle';
 
 interface Props {
 	outfits?: boolean;
@@ -18,11 +24,14 @@ interface Props {
 const Favorites: React.FC<Props> = ({ outfits }) => {
 	const [favoriteKits, setFavoriteKits] = useState<SewingKitItem[]>([]);
 	const [favoriteOutfits, setFavoriteOutfits] = useState<Outfit[]>([]);
+	const [bundles, setBundles] = useState<ShopItemsBundle[]>([]);
 
 	const { getData: getKits, isLoading: isKitsLoading } =
 		useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS);
 	const { getData: getOutfits, isLoading: isOutfitsLoading } =
 		useGetData<Outfit>(TableNames.OUTFITS);
+	const { getData: getBundles, isLoading: isBundlesLoading } =
+		useGetData<ShopItemsBundle>(TableNames.SHOP_ITEM_BUNDLES);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -47,6 +56,21 @@ const Favorites: React.FC<Props> = ({ outfits }) => {
 		fetchData();
 	}, []);
 
+	useEffect(() => {
+		const fetchBundles = async () => {
+			const bundleIds: string[] = favoriteKits.map(
+				(kit) => kit[SewingKitItemParser.BUNDLE_ID]
+			);
+			const findBundles = await getBundles({
+				where: { [ShopItemsBundleParser.ID]: bundleIds },
+			});
+
+			setBundles(findBundles);
+		};
+
+		fetchBundles();
+	}, [favoriteKits]);
+
 	return (
 		<div>
 			{outfits ? (
@@ -61,15 +85,29 @@ const Favorites: React.FC<Props> = ({ outfits }) => {
 						))}
 					</div>
 				)
-			) : isKitsLoading ? (
+			) : isKitsLoading || isBundlesLoading ? (
 				<span>sewing kits are loading</span>
 			) : (
-				<div>
-					{favoriteKits.map((favorite) => (
-						<div key={favorite[SewingKitItemParser.ID]}>
-							{favorite[SewingKitItemParser.ID]}
-						</div>
-					))}
+				<div className='flex flex-col p-10 gap-10'>
+					{favoriteKits.map((kit) => {
+						const correspondingBundle = bundles.find(
+							(bundle) =>
+								bundle[ShopItemsBundleParser.ID] ===
+								kit[SewingKitItemParser.BUNDLE_ID]
+						);
+						return (
+							<div key={kit[SewingKitItemParser.ID]}>
+								{correspondingBundle ? (
+									<LikableCard
+										bundle={correspondingBundle}
+										initialDisplayedKit={kit}
+									/>
+								) : (
+									<span>Error - bundle not found</span>
+								)}
+							</div>
+						);
+					})}
 				</div>
 			)}
 		</div>
