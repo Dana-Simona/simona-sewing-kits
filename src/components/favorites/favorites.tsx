@@ -16,6 +16,9 @@ import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
+import Link from 'next/link';
+import { Button } from '@/commons/button/button';
+import { URL_home } from '@/models/utils/urlPaths';
 
 interface Props {
 	outfits?: boolean;
@@ -89,25 +92,36 @@ const Favorites: React.FC<Props> = ({ outfits }) => {
 				<span>sewing kits are loading</span>
 			) : (
 				<div className='flex flex-col p-10 gap-10'>
-					{favoriteKits.map((kit) => {
-						const correspondingBundle = bundles.find(
-							(bundle) =>
-								bundle[ShopItemsBundleParser.ID] ===
-								kit[SewingKitItemParser.BUNDLE_ID]
-						);
-						return (
-							<div key={kit[SewingKitItemParser.ID]}>
-								{correspondingBundle ? (
-									<LikableCard
-										bundle={correspondingBundle}
-										initialDisplayedKit={kit}
-									/>
-								) : (
-									<span>Error - bundle not found</span>
-								)}
-							</div>
-						);
-					})}
+					{favoriteKits.length > 0 ? (
+						favoriteKits.map((kit) => {
+							const correspondingBundle = bundles.find(
+								(bundle) =>
+									bundle[ShopItemsBundleParser.ID] ===
+									kit[SewingKitItemParser.BUNDLE_ID]
+							);
+							return (
+								<div key={kit[SewingKitItemParser.ID]}>
+									{correspondingBundle ? (
+										<LikableCard
+											bundle={correspondingBundle}
+											initialDisplayedKit={kit}
+										/>
+									) : (
+										<span>Error - bundle not found</span>
+									)}
+								</div>
+							);
+						})
+					) : (
+						<div className='flex flex-col items-center gap-3 mt-10'>
+							<span>Nothing in your favorites yet</span>
+							<Link href={URL_home}>
+								<Button>
+									Let's find you something you'll love!
+								</Button>
+							</Link>
+						</div>
+					)}
 				</div>
 			)}
 		</div>
