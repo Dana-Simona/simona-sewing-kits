@@ -9,14 +9,29 @@ import FilterTypes from './filterTypes';
 import FilterStyles from './filterStyles';
 import FilterColors from './filterColors';
 import FilterModesty from './filterModesty';
-import { Dialog, DialogContent, DialogTrigger } from '../../ui/dialog';
+import {
+	Dialog,
+	DialogContent,
+	DialogTitle,
+	DialogTrigger,
+} from '../../ui/dialog';
+import { Button } from '@/commons/button/button';
 
 const FILTER_BY = 'Filter by';
+const clearFilters = 'Clear all filters';
+
 const Filters: React.FC = () => {
 	const [types, setTypes] = useState<GarmentTypes[]>([]);
 	const [styles, setStyles] = useState<GarmentStyles[]>([]);
 	const [colors, setColors] = useState<BasicColors[]>([]);
 	const [isModest, setIsModest] = useState<boolean>(false);
+
+	const handleClearFilters = () => {
+		setTypes([]);
+		setStyles([]);
+		setColors([]);
+		setIsModest(false);
+	};
 
 	return (
 		<Dialog>
@@ -25,7 +40,15 @@ const Filters: React.FC = () => {
 					{FILTER_BY}
 				</span>
 			</DialogTrigger>
-			<DialogContent>
+			<DialogContent aria-describedby={undefined}>
+				<DialogTitle className='flex justify-between items-center'>
+					<h3>{FILTER_BY}</h3>
+					<Button onClick={handleClearFilters}>{clearFilters}</Button>
+				</DialogTitle>
+				<FilterModesty
+					isModest={isModest}
+					setIsModest={setIsModest}
+				/>
 				<FilterTypes
 					types={types}
 					setTypes={setTypes}
@@ -37,10 +60,6 @@ const Filters: React.FC = () => {
 				<FilterColors
 					colors={colors}
 					setColors={setColors}
-				/>
-				<FilterModesty
-					isModest={isModest}
-					setIsModest={setIsModest}
 				/>
 			</DialogContent>
 		</Dialog>

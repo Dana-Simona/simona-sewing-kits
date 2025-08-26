@@ -10,7 +10,7 @@ const buttonVariants = cva(
 		variants: {
 			variant: {
 				default: 'bg-primaryColor rounded-full',
-				pagination: 'bg-transparent text-black hover:bg-selectSecondary hover:rounded-full rounded-full',
+				secondary: 'bg-secondaryColor text-black hover:bg-selectSecondary hover:rounded-full rounded-full',
 			},
 			size: {
 				default: 'h-10 px-4 py-2',
