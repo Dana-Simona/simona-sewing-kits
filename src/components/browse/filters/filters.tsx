@@ -1,6 +1,6 @@
-'use client';
-import { useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 
+import { Button } from '@/commons/button/button';
 import { BasicColors } from '@/models/enums/colors';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
 import { GarmentStyles } from '@/models/enums/garmentStyles';
@@ -15,17 +15,31 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '../../ui/dialog';
-import { Button } from '@/commons/button/button';
 
 const FILTER_BY = 'Filter by';
 const clearFilters = 'Clear all filters';
 
-const Filters: React.FC = () => {
-	const [types, setTypes] = useState<GarmentTypes[]>([]);
-	const [styles, setStyles] = useState<GarmentStyles[]>([]);
-	const [colors, setColors] = useState<BasicColors[]>([]);
-	const [isModest, setIsModest] = useState<boolean>(false);
+interface Props {
+	isModest: boolean;
+	setIsModest: Dispatch<SetStateAction<boolean>>;
+	types: GarmentTypes[];
+	setTypes: Dispatch<SetStateAction<GarmentTypes[]>>;
+	styles: GarmentStyles[];
+	setStyles: Dispatch<SetStateAction<GarmentStyles[]>>;
+	colors: BasicColors[];
+	setColors: Dispatch<SetStateAction<BasicColors[]>>;
+}
 
+const Filters: React.FC<Props> = ({
+	isModest,
+	setIsModest,
+	types,
+	setTypes,
+	styles,
+	setStyles,
+	colors,
+	setColors,
+}) => {
 	const handleClearFilters = () => {
 		setTypes([]);
 		setStyles([]);
@@ -35,15 +49,20 @@ const Filters: React.FC = () => {
 
 	return (
 		<Dialog>
-			<DialogTrigger>
+			<DialogTrigger className='sticky top-10 z-50'>
 				<span className='bg-primaryColor rounded-full p-5 px-10'>
 					{FILTER_BY}
 				</span>
 			</DialogTrigger>
 			<DialogContent aria-describedby={undefined}>
 				<DialogTitle className='flex justify-between items-center'>
-					<h3>{FILTER_BY}</h3>
-					<Button onClick={handleClearFilters}>{clearFilters}</Button>
+					<span>{FILTER_BY}</span>
+					<Button
+						onClick={handleClearFilters}
+						variant='secondary'
+					>
+						{clearFilters}
+					</Button>
 				</DialogTitle>
 				<FilterModesty
 					isModest={isModest}

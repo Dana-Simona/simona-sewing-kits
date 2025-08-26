@@ -1,4 +1,3 @@
-import { Tools } from './tools';
 import { FabricTypes } from '../enums/fabricTypes';
 import { GarmentTypes } from '../enums/garmentTypes';
 

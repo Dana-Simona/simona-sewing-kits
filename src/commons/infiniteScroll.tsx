@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import Card from '@/components/browse/items/card';
 import LikableCard from '@/components/browse/items/likableCard';
 import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
 
 interface Props {
-	products: ShopItemsBundle[];
+	bundles: ShopItemsBundle[];
 	fetchData: (page: number) => Promise<void>;
 	totalProductsAmount: number;
 	isLikable?: boolean;
 }
 
 export const CustomInfiniteScroll = ({
-	products,
+	bundles,
 	totalProductsAmount,
 	fetchData,
 	isLikable,
@@ -31,9 +30,9 @@ export const CustomInfiniteScroll = ({
 	};
 	return (
 		<InfiniteScroll
-			dataLength={products.length}
+			dataLength={bundles.length}
 			next={handleLoadMoreData}
-			hasMore={totalProductsAmount > products.length}
+			hasMore={totalProductsAmount > bundles.length}
 			loader={<p>Loading...</p>}
 		>
 			<div
@@ -44,14 +43,14 @@ export const CustomInfiniteScroll = ({
 			'
 			>
 				{isLikable
-					? products.map((item) => (
+					? bundles.map((item) => (
 							<LikableCard
 								bundle={item}
 								colors
 								key={item.id}
 							/>
 					  ))
-					: products.map((item) => (
+					: bundles.map((item) => (
 							<></>
 							// <Card
 							// 	product={item}
