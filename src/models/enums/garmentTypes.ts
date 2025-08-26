@@ -1,7 +1,8 @@
 export enum GarmentTypes {
-    TOPS = 'tops',
-    PANTS = 'pants',
-    DRESSES = 'dresses',
-    SKIRTS = 'skirts',
-    JACKETS_N_COATS = 'Jackets & coats'
+	SHIRT = 'shirt',
+	PANTS = 'pants',
+	DRESS = 'dress',
+	SKIRT = 'skirt',
+	JACKET = 'jacket',
+	SHORTS = 'shorts',
 }

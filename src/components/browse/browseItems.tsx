@@ -68,7 +68,9 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 				item[ShopItemsBundleParser.TAGS][ShopItemsBundleParser.TYPE];
 			return (
 				(isModest ? itemModesty : true) &&
-				types.find((type) => type === itemType)
+				(types.length > 0
+					? types.find((type) => type === itemType)
+					: true)
 			);
 		});
 		setFilteredItems(filtered);
@@ -76,6 +78,12 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 
 	return (
 		<div className='flex flex-col m-10 gap-5'>
+			{filteredItems.length === 0 && (
+				<span>
+					Couldn't find items matching your filters, remove some
+					filters and try again
+				</span>
+			)}
 			<CustomInfiniteScroll
 				bundles={filteredItems}
 				fetchData={fetchData}
