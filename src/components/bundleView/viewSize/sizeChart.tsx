@@ -50,7 +50,7 @@ const SizeChart: React.FC = () => {
 			</TableHeader>
 			<TableBody>
 				{sizes.map((size) => (
-					<TableRow>
+					<TableRow key={size[0]}>
 						{size.map((measurement) => (
 							<TableCell key={measurement}>
 								{measurement}

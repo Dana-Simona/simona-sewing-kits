@@ -37,7 +37,7 @@ const FavoriteGroups: React.FC = () => {
 					</Link>
 				))}
 			</div>
-			<Favorites outfits={pathName === URL_favorite_outfits} />
+			<Favorites isOutfits={pathName === URL_favorite_outfits} />
 		</div>
 	);
 };

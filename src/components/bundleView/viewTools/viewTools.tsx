@@ -39,7 +39,7 @@ const ViewTools: React.FC<Props> = ({
 			<div className='flex w-full justify-center items-center'>
 				<div
 					className='w-8/12 grid grid-cols-2 gap-5
-						 laptop:gap-2 laptop:grid-cols-1'
+						laptop:gap-2 laptop:grid-cols-1'
 				>
 					{tools.map((tool) => (
 						<ViewTool

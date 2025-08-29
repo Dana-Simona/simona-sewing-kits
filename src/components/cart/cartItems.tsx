@@ -1,10 +1,12 @@
 'use client';
+import Link from 'next/link';
+
+import { Button } from '@/commons/button/button';
+import { URL_home } from '@/models/utils/urlPaths';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
+import { SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
 
 import useCartItems from './useCartItems';
-import { Button } from '@/commons/button/button';
-import Link from 'next/link';
-import { URL_home } from '@/models/utils/urlPaths';
 
 const subTotal = 'Sub total';
 const cartEmpty = 'Cart is empty';
@@ -12,43 +14,45 @@ const checkout = 'Checkout';
 const continueShopping = 'Continue shopping';
 
 const CartItems: React.FC = () => {
-	const {
-		cartKits,
-		cartTools,
-		kits,
-		tools,
-		totalPrice,
-		isKitsLoading,
-		isBundleLoading,
-		correspondingBundle,
-	} = useCartItems();
+	const { cartKits, cartTools, kits, tools, totalPrice, isKitsLoading } =
+		useCartItems();
 
 	return (
 		<div className='flex flex-col m-10'>
-			{isKitsLoading || isBundleLoading ? (
+			{isKitsLoading ? (
 				<p>loading</p>
 			) : (
 				<>
 					{!!cartKits?.length || !!cartTools?.length ? (
 						<div className='flex flex-col gap-10'>
-							{kits.map((kit) => {
-								const correspondingSize = cartKits.find(
-									(cartKit) => cartKit.itemId === kit.id
-								)?.size;
+							{cartKits?.map((cartKit) => {
+								const correspondingSize = cartKit?.size;
 
-								const bundle = correspondingBundle(kit);
+								const correspondingKit = kits.find(
+									(kit) =>
+										kit[SewingKitItemParser.ID] ===
+										cartKit?.itemId
+								);
+
 								return (
-									<div key={kit.id}>
-										{bundle && correspondingSize && (
-											<CheckoutItem
-												kit={{
-													bundle,
-													selectedKit: kit,
-													selectedSize:
-														correspondingSize,
-												}}
-											/>
-										)}
+									<div
+										key={
+											cartKit.itemId +
+											cartKit.size +
+											cartKit.color
+										}
+									>
+										{correspondingSize &&
+											correspondingKit && (
+												<CheckoutItem
+													kit={{
+														selectedKit:
+															correspondingKit,
+														selectedSize:
+															correspondingSize,
+													}}
+												/>
+											)}
 									</div>
 								);
 							})}

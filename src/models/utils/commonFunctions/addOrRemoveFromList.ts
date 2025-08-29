@@ -1,28 +1,30 @@
-interface Identifiable {
-	id: string;
+interface Props {
+	id?: string;
 }
 
-const removeItem = <T extends Identifiable>(
+const removeItem = <T extends string | Props>(
 	fullList: T[],
 	removedItem: T
 ): T[] => {
 	return fullList.filter((item) =>
 		typeof item === 'string'
 			? item !== removedItem
-			: item.id !== removedItem.id
+			: (item as Props).id !== (removedItem as Props).id
 	);
 };
 
-const addItem = <T extends Identifiable>(fullList: T[], addItem: T): T[] => {
+const addItem = <T extends string | Props>(fullList: T[], addItem: T): T[] => {
 	return [...fullList, addItem];
 };
 
-export const updateList = <T extends Identifiable>(
+export const updateList = <T extends string | Props>(
 	listOfItems: T[],
 	newItem: T
 ) => {
 	const isItemAlreadyInList = listOfItems.some((item) =>
-		typeof item === 'string' ? item === newItem : item.id === newItem.id
+		typeof item === 'string'
+			? item === newItem
+			: (item as Props).id === (newItem as Props).id
 	);
 
 	return isItemAlreadyInList

@@ -3,17 +3,15 @@ import Link from 'next/link';
 
 import { Button } from '@/commons/button/button';
 import { URL_cart } from '@/models/utils/urlPaths';
-import { DialogContent } from '@/components/ui/dialog';
 import { Tools, ToolsParser } from '@/models/interfaces/tools';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
 import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const addedToCart = 'Added to your cart';
 
 interface Props {
 	calculatedPrice: number;
-	bundle: ShopItemsBundle;
 	selectedKit: SewingKitItem;
 	selectedSize: string;
 	selectedTools: Tools[];
@@ -21,22 +19,20 @@ interface Props {
 
 const CartConfirmation: React.FC<Props> = ({
 	calculatedPrice,
-	bundle,
 	selectedKit,
 	selectedSize,
 	selectedTools,
 }) => {
 	return (
 		<DialogContent
-			aria-description='added to cart'
+			aria-describedby={undefined}
 			className='bg-transparent border-0 h-5/6 overflow-auto'
 		>
-			<span className='bg-primaryColor rounded-full text-white text-center'>
+			<DialogTitle className='bg-primaryColor rounded-full text-white text-center flex justify-center items-center'>
 				{addedToCart}
-			</span>
+			</DialogTitle>
 			<CheckoutItem
 				kit={{
-					bundle: bundle,
 					selectedKit: selectedKit,
 					selectedSize: selectedSize,
 				}}
@@ -48,7 +44,10 @@ const CartConfirmation: React.FC<Props> = ({
 				/>
 			))}
 			<span>{calculatedPrice}$</span>
-			<Link href={URL_cart}>
+			<Link
+				href={URL_cart}
+				className='w-fit'
+			>
 				<Button>View Cart</Button>
 			</Link>
 		</DialogContent>

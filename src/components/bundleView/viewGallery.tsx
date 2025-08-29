@@ -1,6 +1,8 @@
 'use client';
+import { uniq } from 'lodash';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
+import { cn } from '@/lib/utils';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
@@ -9,8 +11,6 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
-import { uniq } from 'lodash';
-import { cn } from '@/lib/utils';
 
 interface Props {
 	bundle: ShopItemsBundle;
@@ -33,11 +33,9 @@ const ViewGallery: React.FC<Props> = ({
 		kits.forEach((kit) => {
 			setSrcs((prev) => uniq([kit[SewingKitItemParser.SRC], ...prev]));
 		});
-		setShownImageSrc(srcs[0]);
 	}, [kits]);
 
 	return (
-		// <div className='bg-gray-400 flex items-center'>
 		<div
 			className='col-span-1 p-4 ring-slate-600 ring-1
             		rounded-xl overflow-y-auto min-h-0 flex flex-col gap-3 
@@ -61,7 +59,6 @@ const ViewGallery: React.FC<Props> = ({
 				</button>
 			))}
 		</div>
-		// </div>
 	);
 };
 

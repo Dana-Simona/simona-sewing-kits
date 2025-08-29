@@ -20,8 +20,7 @@ const BundleView: React.FC = () => {
 		selectedSize,
 		selectedTools,
 		calcPrice,
-		isKitsLoading,
-		isBundleLoading,
+		isLoading,
 		tools,
 		setShownImageSrc,
 		setSelectedKit,
@@ -32,7 +31,7 @@ const BundleView: React.FC = () => {
 
 	return (
 		<>
-			{isKitsLoading || isBundleLoading ? (
+			{isLoading ? (
 				<p>loading...</p>
 			) : (
 				bundle && (

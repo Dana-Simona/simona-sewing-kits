@@ -1,6 +1,7 @@
 'use client';
+import { isEqual, uniqWith } from 'lodash';
+
 import { cn } from '@/lib/utils';
-import { Button } from '@/commons/button/button';
 import { Tools, ToolsParser } from '@/models/interfaces/tools';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
@@ -12,7 +13,6 @@ import {
 } from '@/models/interfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
-import { uniqBy } from 'lodash';
 
 const addToCart = 'Add to cart';
 
@@ -52,13 +52,16 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 
 	const fullAddedToCart = [...itemsToAddToCart, ...toolsToAddToCart];
 
-	const handleAddToCart = (addIdsToCart: LocalStorageCart[]) => {
+	const handleAddToCart = (addItemsToCart: LocalStorageCart[]) => {
 		const localStorageCart = localStorage.getItem('Cart');
 		const cartOfItems: LocalStorageCart[] = localStorageCart
 			? JSON.parse(localStorageCart)
 			: [];
 
-		const updatedCart = uniqBy([...cartOfItems, ...addIdsToCart], SewingKitItemParser.ID);
+		const updatedCart = uniqWith(
+			[...cartOfItems, ...addItemsToCart],
+			isEqual
+		);
 		localStorage.setItem('Cart', JSON.stringify(updatedCart));
 	};
 
@@ -66,22 +69,21 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 		<div className={cn('justify-between px-4 items-center', className)}>
 			<Dialog>
 				<DialogTrigger>
-					<Button
-						className='laptop:hover:scale-105'
+					<div
+						className='laptop:hover:scale-10 bg-primaryColor p-2 px-4 rounded-full'
 						onClick={() => handleAddToCart(fullAddedToCart)}
 					>
 						{addToCart}
-					</Button>
+					</div>
 				</DialogTrigger>
 				<CartConfirmation
 					calculatedPrice={calculatedPrice}
-					bundle={bundle}
 					selectedKit={selectedKit}
 					selectedSize={selectedSize}
 					selectedTools={selectedTools}
 				/>
 			</Dialog>
-			<p>{calculatedPrice}$</p>
+			<p>${calculatedPrice}</p>
 		</div>
 	);
 };

@@ -10,8 +10,9 @@ const calculateKitPrice = (selectedSize: string, bundle: ShopItemsBundle) => {
 		)?.[1] ?? fabricLengths[selectedSize];
 	const fabricType = bundle[ShopItemsBundleParser.FABRIC_TYPE];
 	const fabricPrice = fabricToPrice[fabricType] * chosenSizeLength;
+	const priceRounded = Math.round(fabricPrice * 100) / 100;
 
-    return fabricPrice
+    return priceRounded
 };
 
 export default calculateKitPrice;

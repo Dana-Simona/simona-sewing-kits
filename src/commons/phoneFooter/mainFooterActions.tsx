@@ -17,11 +17,11 @@ import {
 const MainFooterActions: React.FC = () => {
 	const pathName = usePathname();
 
-	const [cartPrice, setCartPrice] = useState<number>(0);
+	const [price, setPrice] = useState<number>(0);
 
 	useEffect(() => {
 		const getFooterCartData = (cartPrice: number) => {
-			setCartPrice(cartPrice);
+			setPrice(cartPrice);
 		};
 
 		emitter.on('footerCartData', getFooterCartData);
@@ -71,7 +71,7 @@ const MainFooterActions: React.FC = () => {
 			>
 				<span>cart</span>
 				<span className={cn(pathName !== URL_cart && 'hidden')}>
-					${pathName === URL_cart && cartPrice}
+					${pathName === URL_cart && price}
 				</span>
 			</Link>
 		</div>

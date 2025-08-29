@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 
 import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
-import { useAllKitsInBundle } from '@/models/utils/hooks/useAllKitsInBundle';
+import useKitsForBundle from '@/models/utils/db/useKitsForBundle';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
 
-import LikeButton from './likeButton';
-import CardColors from './cardColors/cardColors';
+import Card from './card';
 import CardPrice from './cardPrice';
 import CardTitle from './cardTitle';
-import Card from './card';
+import LikeButton from './likeButton';
+import CardColors from './cardColors/cardColors';
 
 interface Props {
 	bundle: ShopItemsBundle;
@@ -24,7 +24,7 @@ const LikableCard: React.FC<Props> = ({
 	colors,
 	initialDisplayedKit,
 }) => {
-	const { allKitsInBundle, isLoading } = useAllKitsInBundle(
+	const { data: allKitsInBundle, isLoading } = useKitsForBundle(
 		bundle[ShopItemsBundleParser.ID]
 	);
 

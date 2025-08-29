@@ -1,35 +1,42 @@
 import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
-import useGetData from '@/models/utils/db/getData';
+import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
+import { Tools, ToolsParser } from '@/models/interfaces/tools';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
-import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
-import { AddToCartProps } from './pcBundleActions/pcBundleActions';
+import useBundleWithKits from '@/models/utils/db/useBundleWithKits';
+import { ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+
+import { AddToCartProps } from './pcBundleActions/pcBundleActions';
 
 const useBundleView = () => {
-	const bundleId = useParams()?.bundleId;
-	const { getData: getBundle, isLoading: isBundleLoading } =
-		useGetData<ShopItemsBundle>(TableNames.SHOP_ITEM_BUNDLES);
-	const { getData: getKits, isLoading: isKitsLoading } =
-		useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS);
-	const { getData: getTools } = useGetData<Tools>(TableNames.TOOLS);
+	const bundleId = useParams()?.bundleId as string;
+	const { data: bundlesAndKits, isLoading } = useBundleWithKits(bundleId);
+	const { data: tools } = useGetData<Tools>(TableNames.TOOLS, {
+		where: {
+			[ToolsParser.ID]:
+				bundlesAndKits?.bundle?.[ShopItemsBundleParser.TOOLS_ID_NEEDED],
+			[ToolsParser.IS_NEGOTIABLE]: true,
+		},
+		returnFields: [
+			ToolsParser.ID,
+			ToolsParser.IN_STOCK,
+			ToolsParser.MARKUP_PRICE,
+			ToolsParser.SRC,
+			ToolsParser.TITLE,
+		],
+	});
 
-	const [bundle, setBundle] = useState<ShopItemsBundle>();
-	const [kits, setKits] = useState<SewingKitItem[]>([]);
-	const [tools, setTools] = useState<Tools[]>([]);
 	const [shownImageSrc, setShownImageSrc] = useState<string>('');
-
-	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(kits[0]);
+	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(
+		bundlesAndKits?.kits?.[0]
+	);
 	const [selectedSize, setSelectedSize] = useState<string>('m');
 	const [selectedTools, setSelectedTools] = useState<Tools[]>([]);
 
@@ -37,75 +44,43 @@ const useBundleView = () => {
 	const [calcPrice, setCalcPrice] = useState<number>(0);
 
 	useEffect(() => {
-		const getBundleFromURL = async () => {
-			const dbBundle = await getBundle({ where: { id: bundleId } });
-			setBundle(dbBundle[0]);
-		};
-
-		const getAllKitsInBundle = async () => {
-			const allKitsInBundle = await getKits({
-				where: { [SewingKitItemParser.BUNDLE_ID]: bundleId },
-			});
-			setKits(allKitsInBundle);
-			setSelectedKit(allKitsInBundle[0]);
-		};
-
-		getBundleFromURL();
-		getAllKitsInBundle();
-	}, []);
+		setSelectedKit(bundlesAndKits?.kits?.[0]);
+	}, [bundlesAndKits?.bundle]);
 
 	useEffect(() => {
-		if (bundle) {
-			const getToolsFromBundle = async () => {
-				const findTools = await getTools({
-					where: {
-						[ToolsParser.ID]:
-							bundle?.[ShopItemsBundleParser.TOOLS_ID_NEEDED],
-						[ToolsParser.IS_NEGOTIABLE]: true,
-					},
-					returnFields: [
-						ToolsParser.ID,
-						ToolsParser.IN_STOCK,
-						ToolsParser.MARKUP_PRICE,
-						ToolsParser.SRC,
-						ToolsParser.TITLE,
-					],
-				});
-
-				setTools(findTools);
-			};
-			getToolsFromBundle();
-		}
-	}, [bundle]);
+		setShownImageSrc(
+			bundlesAndKits?.kits?.[0]?.[SewingKitItemParser.SRC] ?? ''
+		);
+	}, [bundlesAndKits?.kits]);
 
 	useEffect(() => {
-		if (bundle) {
+		if (bundlesAndKits?.bundle) {
 			const priceWithTools =
-				calculateKitPrice(selectedSize, bundle) + addedToolPrice;
+				calculateKitPrice(selectedSize, bundlesAndKits?.bundle) +
+				addedToolPrice;
 
 			setCalcPrice(priceWithTools);
 
 			const dataForFooter: AddToCartProps = {
 				calculatedPrice: priceWithTools,
 				selectedKit,
-				bundle,
+				bundle: bundlesAndKits?.bundle,
 				selectedSize,
 				selectedTools,
 			};
 			emitter.emit('footerBundleData', dataForFooter);
 		}
-	}, [selectedSize, bundle, selectedTools, selectedKit]);
+	}, [selectedSize, bundlesAndKits?.bundle, selectedTools, selectedKit]);
 
 	return {
-		bundle,
-		kits,
+		bundle: bundlesAndKits?.bundle,
+		kits: bundlesAndKits?.kits,
 		shownImageSrc,
 		selectedKit,
 		selectedSize,
 		selectedTools,
 		calcPrice,
-		isKitsLoading,
-		isBundleLoading,
+		isLoading,
 		tools,
 		setShownImageSrc,
 		setSelectedKit,

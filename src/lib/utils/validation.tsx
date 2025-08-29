@@ -3,14 +3,20 @@
 import { ReactNode, useEffect } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
-import useGetData from '@/models/utils/db/getData';
+import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
 
 // stop users from changing local storage manually
 const ValidationWrapper = ({ children }: { children: ReactNode }) => {
+	const localStorageUser: User = JSON.parse(
+		localStorage.getItem('User') || '{}'
+	);
+
 	const { data, status } = useSession();
-	const { getData } = useGetData<User>(TableNames.USERS);
+	const { data: users } = useGetData<User>(TableNames.USERS, {
+		where: { [UsersParser.ID]: localStorageUser[UsersParser.ID] },
+	});
 
 	useEffect(() => {
 		const handleStorageChange = async () => {
@@ -23,21 +29,15 @@ const ValidationWrapper = ({ children }: { children: ReactNode }) => {
 				owned_tools: [],
 			};
 
-			const localStorageUser: User = JSON.parse(
-				localStorage.getItem('User') || '{}'
-			);
 			if (status === 'authenticated') {
 				const userComparisonName =
 					localStorageUser?.[UsersParser.NAME] === data.user?.name;
 				const userComparisonEmail =
 					localStorageUser?.[UsersParser.EMAIL] === data.user?.email;
-				const allUsersWithThisId = await getData({
-					where: { id: localStorageUser[UsersParser.ID] },
-				});
 				if (
 					!userComparisonName ||
 					!userComparisonEmail ||
-					allUsersWithThisId.length === 0
+					users.length === 0
 				) {
 					signOut();
 					localStorage.setItem('User', JSON.stringify(GuestUser));

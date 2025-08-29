@@ -43,7 +43,7 @@ const CheckoutKit: React.FC<Props> = ({
 		<div className='flex gap-5 p-10 bg-gray-300'>
 			<Card
 				bundleId={bundle[ShopItemsBundleParser.ID]}
-				displayedKit={selectedKit[SewingKitItemParser.SRC]}
+				displayedKit={selectedKit?.[SewingKitItemParser.SRC]}
 				className='w-full'
 			/>
 			<div>

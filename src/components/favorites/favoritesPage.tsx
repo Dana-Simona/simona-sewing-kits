@@ -1,4 +1,3 @@
-import Favorites from './favorites';
 import FavoriteGroups from './favoritesGroupToggle';
 
 const favoritesTitle = 'Favorites <3';

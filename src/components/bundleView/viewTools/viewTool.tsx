@@ -74,7 +74,7 @@ const ViewTool: React.FC<Props> = ({
 			/>
 			<div className='flex flex-col justify-center items-center'>
 				<span className='leading-4'>{tool[ToolsParser.TITLE]}</span>
-				<span>+{toolPrice}$</span>
+				<span>+${toolPrice}</span>
 			</div>
 		</div>
 	);

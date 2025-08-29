@@ -1,12 +1,13 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { useEffect, useState } from 'react';
 import { useSession, signIn } from 'next-auth/react';
 
 import { Button } from '@/commons/button/button';
-import useCreateData from '@/models/utils/db/createData';
+import useCreateData from '@/models/utils/db/useCreateData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
+
 import SignInPopup from './logPopUp';
 
 const SIGN_UP = 'Sign up';
@@ -27,9 +28,11 @@ const SignUp: React.FC = () => {
 	const { createData } = useCreateData(TableNames.USERS);
 
 	useEffect(() => {
-		const guestFavorites: string[] | undefined = JSON.parse(
+		const localData: User | undefined = JSON.parse(
 			localStorage.getItem('User') || '{}'
-		)?.[UsersParser.FAVORITES];
+		);
+		const isGuest = localData?.[UsersParser.ID] === 'Guest';
+		const guestFavorites = isGuest && localData[UsersParser.FAVORITES];
 		if (currentUserAttempt.email !== placeholderInitInfo.email) {
 			const newUserId = uuidv4();
 			const newUserData: User = {
