@@ -501,7 +501,7 @@ VALUES
         'white',
         NULL,
         '/placeholders/outfitPic2.jpg',
-        '{"casual", "formal"}',
+        'casual',
         '{"variation1", "variation2"}'
     ),
     (
@@ -510,7 +510,7 @@ VALUES
         'black',
         NULL,
         '/placeholders/outfitPic13.jpg',
-        '{"formal"}',
+        'formal',
         '{"variation3", "variation4"}'
     ),
     (
@@ -519,7 +519,7 @@ VALUES
         'blue',
         NULL,
         '/placeholders/outfitPic4.jpg',
-        '{"casual"}',
+        'sport',
         '{"variation5", "variation6"}'
     ),
     (
@@ -528,7 +528,7 @@ VALUES
         'red',
         '#ff0000',
         '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
+        'goth',
         '{"variation7", "variation8"}'
     ),
     -- Bundle 2 (3 kits)
@@ -538,7 +538,7 @@ VALUES
         'green',
         NULL,
         '/placeholders/outfitPic12.jpg',
-        '{"casual"}',
+        'cute',
         '{"variation9", "variation10"}'
     ),
     (
@@ -547,7 +547,7 @@ VALUES
         'yellow',
         NULL,
         '/placeholders/outfitPic15.jpg',
-        '{"casual"}',
+        'ethereal',
         '{"variation11", "variation12"}'
     ),
     (
@@ -556,7 +556,7 @@ VALUES
         'orange',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'cyberwear',
         '{"variation13", "variation14"}'
     ),
     -- Bundle 3 (4 kits)
@@ -566,7 +566,7 @@ VALUES
         'pink',
         NULL,
         '/placeholders/outfitPic8.jpg',
-        '{"formal"}',
+        'cottage core',
         '{"variation15", "variation16"}'
     ),
     (
@@ -575,7 +575,7 @@ VALUES
         'purple',
         '#800080',
         '/placeholders/outfitPic1.jpg',
-        '{"casual"}',
+        'casual',
         '{"variation17", "variation18"}'
     ),
     (
@@ -584,7 +584,7 @@ VALUES
         'brown',
         NULL,
         '/placeholders/outfitPic3.jpg',
-        '{"casual"}',
+        'formal',
         '{"variation19", "variation20"}'
     ),
     (
@@ -593,7 +593,7 @@ VALUES
         'black',
         NULL,
         '/placeholders/outfitPic13.jpg',
-        '{"formal"}',
+        'sport',
         '{"variation21", "variation22"}'
     ),
     -- Bundle 4 (3 kits)
@@ -603,7 +603,7 @@ VALUES
         'white',
         '#ffffff',
         '/placeholders/outfitPic2.jpg',
-        '{"casual", "formal"}',
+        'goth',
         '{"variation23", "variation24"}'
     ),
     (
@@ -612,7 +612,7 @@ VALUES
         'blue',
         NULL,
         '/placeholders/outfitPic4.jpg',
-        '{"casual"}',
+        'cute',
         '{"variation25", "variation26"}'
     ),
     (
@@ -621,7 +621,7 @@ VALUES
         'red',
         NULL,
         '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
+        'ethereal',
         '{"variation27", "variation28"}'
     ),
     -- Bundle 5 (4 kits)
@@ -631,7 +631,7 @@ VALUES
         'green',
         NULL,
         '/placeholders/outfitPic12.jpg',
-        '{"casual"}',
+        'cyberwear',
         '{"variation29", "variation30"}'
     ),
     (
@@ -640,7 +640,7 @@ VALUES
         'yellow',
         NULL,
         '/placeholders/outfitPic15.jpg',
-        '{"casual"}',
+        'cottage core',
         '{"variation31", "variation32"}'
     ),
     (
@@ -649,7 +649,7 @@ VALUES
         'orange',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'casual',
         '{"variation33", "variation34"}'
     ),
     (
@@ -658,7 +658,7 @@ VALUES
         'pink',
         NULL,
         '/placeholders/outfitPic8.jpg',
-        '{"formal"}',
+        'formal',
         '{"variation35", "variation36"}'
     ),
     -- Bundle 6 (3 kits)
@@ -668,7 +668,7 @@ VALUES
         'purple',
         NULL,
         '/placeholders/outfitPic1.jpg',
-        '{"casual"}',
+        'sport',
         '{"variation37", "variation38"}'
     ),
     (
@@ -677,7 +677,7 @@ VALUES
         'brown',
         NULL,
         '/placeholders/outfitPic3.jpg',
-        '{"casual"}',
+        'goth',
         '{"variation39", "variation40"}'
     ),
     (
@@ -686,7 +686,7 @@ VALUES
         'black',
         NULL,
         '/placeholders/outfitPic13.jpg',
-        '{"formal"}',
+        'cute',
         '{"variation41", "variation42"}'
     ),
     -- Bundle 7 (4 kits)
@@ -696,7 +696,7 @@ VALUES
         'white',
         NULL,
         '/placeholders/outfitPic7.jpg',
-        '{"casual", "formal"}',
+        'ethereal',
         '{"variation43", "variation44"}'
     ),
     (
@@ -705,7 +705,7 @@ VALUES
         'blue',
         NULL,
         '/placeholders/outfitPic11.jpg',
-        '{"casual"}',
+        'cyberwear',
         '{"variation45", "variation46"}'
     ),
     (
@@ -714,7 +714,7 @@ VALUES
         'red',
         NULL,
         '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
+        'cottage core',
         '{"variation47", "variation48"}'
     ),
     (
@@ -723,7 +723,7 @@ VALUES
         'green',
         NULL,
         '/placeholders/outfitPic12.jpg',
-        '{"casual"}',
+        'casual',
         '{"variation49", "variation50"}'
     ),
     -- Bundle 8 (3 kits)
@@ -733,7 +733,7 @@ VALUES
         'yellow',
         NULL,
         '/placeholders/outfitPic15.jpg',
-        '{"casual"}',
+        'formal',
         '{"variation51", "variation52"}'
     ),
     (
@@ -742,7 +742,7 @@ VALUES
         'orange',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'sport',
         '{"variation53", "variation54"}'
     ),
     (
@@ -751,7 +751,7 @@ VALUES
         'pink',
         NULL,
         '/placeholders/outfitPic8.jpg',
-        '{"formal"}',
+        'goth',
         '{"variation55", "variation56"}'
     ),
     -- Bundle 9 (4 kits)
@@ -761,7 +761,7 @@ VALUES
         'purple',
         NULL,
         '/placeholders/outfitPic14.jpg',
-        '{"casual"}',
+        'cute',
         '{"variation57", "variation58"}'
     ),
     (
@@ -770,7 +770,7 @@ VALUES
         'brown',
         NULL,
         '/placeholders/outfitPic6.jpg',
-        '{"casual"}',
+        'ethereal',
         '{"variation59", "variation60"}'
     ),
     (
@@ -779,7 +779,7 @@ VALUES
         'black',
         NULL,
         '/placeholders/outfitPic13.jpg',
-        '{"formal"}',
+        'cyberwear',
         '{"variation61", "variation62"}'
     ),
     (
@@ -788,7 +788,7 @@ VALUES
         'white',
         NULL,
         '/placeholders/outfitPic7.jpg',
-        '{"casual", "formal"}',
+        'cottage core',
         '{"variation63", "variation64"}'
     ),
     -- Bundle 10 (3 kits)
@@ -798,7 +798,7 @@ VALUES
         'blue',
         NULL,
         '/placeholders/outfitPic11.jpg',
-        '{"casual"}',
+        'casual',
         '{"variation65", "variation66"}'
     ),
     (
@@ -807,7 +807,7 @@ VALUES
         'red',
         NULL,
         '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
+        'formal',
         '{"variation67", "variation68"}'
     ),
     (
@@ -816,7 +816,7 @@ VALUES
         'green',
         NULL,
         '/placeholders/outfitPic12.jpg',
-        '{"casual"}',
+        'sport',
         '{"variation69", "variation70"}'
     ),
     -- Bundle 11 (4 kits)
@@ -826,7 +826,7 @@ VALUES
         'yellow',
         NULL,
         '/placeholders/outfitPic15.jpg',
-        '{"casual"}',
+        'goth',
         '{"variation71", "variation72"}'
     ),
     (
@@ -835,7 +835,7 @@ VALUES
         'orange',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'cute',
         '{"variation73", "variation74"}'
     ),
     (
@@ -844,7 +844,7 @@ VALUES
         'pink',
         NULL,
         '/placeholders/outfitPic8.jpg',
-        '{"formal"}',
+        'ethereal',
         '{"variation75", "variation76"}'
     ),
     (
@@ -853,7 +853,7 @@ VALUES
         'purple',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'cyberwear',
         '{"variation77", "variation78"}'
     ),
     -- Bundle 12 (3 kits)
@@ -863,7 +863,7 @@ VALUES
         'brown',
         NULL,
         '/placeholders/outfitPic6.jpg',
-        '{"casual"}',
+        'cottage core',
         '{"variation79", "variation80"}'
     ),
     (
@@ -872,7 +872,7 @@ VALUES
         'black',
         NULL,
         '/placeholders/outfitPic13.jpg',
-        '{"formal"}',
+        'casual',
         '{"variation81", "variation82"}'
     ),
     (
@@ -881,7 +881,7 @@ VALUES
         'white',
         NULL,
         '/placeholders/outfitPic7.jpg',
-        '{"casual", "formal"}',
+        'formal',
         '{"variation83", "variation84"}'
     ),
     -- Bundle 13 (4 kits)
@@ -891,7 +891,7 @@ VALUES
         'blue',
         NULL,
         '/placeholders/outfitPic11.jpg',
-        '{"casual"}',
+        'sport',
         '{"variation85", "variation86"}'
     ),
     (
@@ -900,7 +900,7 @@ VALUES
         'red',
         NULL,
         '/placeholders/outfitPic5.jpg',
-        '{"casual"}',
+        'goth',
         '{"variation87", "variation88"}'
     ),
     (
@@ -909,7 +909,7 @@ VALUES
         'green',
         NULL,
         '/placeholders/outfitPic12.jpg',
-        '{"casual"}',
+        'cute',
         '{"variation89", "variation90"}'
     ),
     (
@@ -918,7 +918,7 @@ VALUES
         'yellow',
         NULL,
         '/placeholders/outfitPic15.jpg',
-        '{"casual"}',
+        'ethereal',
         '{"variation91", "variation92"}'
     ),
     -- Bundle 14 (3 kits)
@@ -928,7 +928,7 @@ VALUES
         'orange',
         NULL,
         '/placeholders/outfitPic10.jpg',
-        '{"casual"}',
+        'cyberwear',
         '{"variation93", "variation94"}'
     ),
     (
@@ -937,7 +937,7 @@ VALUES
         'pink',
         NULL,
         '/placeholders/outfitPic8.jpg',
-        '{"formal"}',
+        'cottage core',
         '{"variation95", "variation96"}'
     ),
     (
@@ -946,7 +946,7 @@ VALUES
         'purple',
         NULL,
         '/placeholders/outfitPic14.jpg',
-        '{"casual"}',
+        'casual',
         '{"variation97", "variation98"}'
     ),
     -- Bundle 15 (3 kits)
@@ -956,7 +956,7 @@ VALUES
         'brown',
         NULL,
         '/placeholders/outfitPic6.jpg',
-        '{"casual"}',
+        'formal',
         '{"variation99", "variation100"}'
     );
 

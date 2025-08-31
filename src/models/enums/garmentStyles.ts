@@ -1,9 +1,10 @@
 export enum GarmentStyles {
-	GOTH = 'Goth',
-	CUTE = 'Cute',
-	ETHEREAL = 'Ethereal',
-	CYBERWEAR = 'Cyberwear',
-	COTTAGE_CORE = 'Cottage Core',
-	PROFESSIONAL = 'Professional',
-	CASUAL = 'Casual',
+	CASUAL = 'casual',
+	FORMAL = 'formal',
+	SPORT = 'sport',
+	GOTH = 'goth',
+	CUTE = 'cute',
+	ETHEREAL = 'ethereal',
+	CYBERWEAR = 'cyberwear',
+	COTTAGE_CORE = 'cottage core',
 }

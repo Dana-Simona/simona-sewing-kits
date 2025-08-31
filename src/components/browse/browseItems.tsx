@@ -1,5 +1,5 @@
 'use client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { BasicColors } from '@/models/enums/colors';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
@@ -21,6 +21,8 @@ interface Props {
 
 const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 	const itemsPerPage = 5;
+
+	const [totalProductsAmount, setTotalProductsAmount] = useState<number>(0);
 
 	const whereClause = useMemo(() => {
 		const where: Record<string, any> = {};
@@ -57,7 +59,10 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 		return data?.pages.flatMap((page) => page.data) || [];
 	}, [data]);
 
-	const totalProductsAmount = data?.pages[0]?.pagination.totalCount || 0;
+	useEffect(() => {
+		const countProducts = data?.pages[0]?.pagination.totalCount || 0;
+		setTotalProductsAmount(countProducts);
+	}, [data?.pages]);
 
 	const loadMoreData = async () => {
 		if (hasNextPage && !isFetchingNextPage) {
@@ -69,13 +74,6 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 		<div className='flex flex-col m-10 gap-5'>
 			{isLoading && <span>Loading items...</span>}
 			{isError && <span>Error loading items: {error?.message}</span>}
-
-			{!isLoading && totalProductsAmount > 0 && (
-				<span className='fixed bottom-16 left-5 z-50'>
-					Showing {allBundles.length} of {totalProductsAmount}{' '}
-					products
-				</span>
-			)}
 
 			{allBundles.length === 0 && !isLoading && (
 				<span>
@@ -89,6 +87,7 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 				fetchData={loadMoreData}
 				totalProductsAmount={totalProductsAmount}
 				isLikable
+				filters={{ colors, styles, setTotalProductsAmount }}
 			/>
 		</div>
 	);

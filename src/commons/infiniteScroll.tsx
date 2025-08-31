@@ -1,14 +1,32 @@
-import { useState } from 'react';
+'use client';
+import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
+import { BasicColors } from '@/models/enums/colors';
+import { GarmentStyles } from '@/models/enums/garmentStyles';
 import LikableCard from '@/components/browse/items/likableCard';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/shopItemBundle';
+import useGetData from '@/models/utils/db/useGetData';
+import {
+	SewingKitItem,
+	SewingKitItemParser,
+} from '@/models/interfaces/sewingKitItem';
+import { TableNames } from '@/models/interfaces/tableNames';
+import { intersectionBy } from 'lodash';
 
 interface Props {
 	bundles: ShopItemsBundle[];
 	fetchData: (page: number) => Promise<void>;
 	totalProductsAmount: number;
 	isLikable?: boolean;
+	filters?: {
+		styles: GarmentStyles[];
+		colors: BasicColors[];
+		setTotalProductsAmount: Dispatch<SetStateAction<number>>;
+	};
 }
 
 export const CustomInfiniteScroll = ({
@@ -16,8 +34,62 @@ export const CustomInfiniteScroll = ({
 	totalProductsAmount,
 	fetchData,
 	isLikable,
+	filters,
 }: Props) => {
 	const [page, setPage] = useState(1);
+
+	const { data: kitsByStyle } = useGetData<SewingKitItem>(
+		TableNames.SEWING_KIT_ITEMS,
+		{
+			where: {
+				[SewingKitItemParser.STYLE_TAGS]: filters?.styles,
+			},
+			enabled: !!filters?.styles?.length,
+		}
+	);
+
+	const { data: kitsByColor } = useGetData<SewingKitItem>(
+		TableNames.SEWING_KIT_ITEMS,
+		{
+			where: {
+				[SewingKitItemParser.COLOR]: filters?.colors,
+			},
+			enabled: !!filters?.colors?.length,
+		}
+	);
+
+	const kitsByFilters = useMemo(() => {
+		if (!!filters?.colors?.length && !!filters?.styles?.length) {
+			return intersectionBy(kitsByColor, kitsByStyle, 'id');
+		}
+		if (!!filters?.colors?.length) {
+			return kitsByColor;
+		}
+		if (!!filters?.styles?.length) {
+			return kitsByStyle;
+		}
+		return null;
+	}, [kitsByColor, kitsByStyle]);
+
+	useEffect(() => {
+		if (kitsByFilters) {
+			filters?.setTotalProductsAmount(kitsByFilters.length);
+		}
+	}, [kitsByFilters]);
+
+	const filteredBundles = useMemo(() => {
+		if (!kitsByFilters) {
+			return bundles;
+		} else {
+			return bundles.filter((bundle) =>
+				kitsByFilters?.find(
+					(kit) =>
+						bundle[ShopItemsBundleParser.ID] ===
+						kit[SewingKitItemParser.BUNDLE_ID]
+				)
+			);
+		}
+	}, [kitsByColor]);
 
 	const handleLoadMoreData = async () => {
 		try {
@@ -43,13 +115,23 @@ export const CustomInfiniteScroll = ({
 			'
 			>
 				{isLikable
-					? bundles.map((item) => (
-							<LikableCard
-								bundle={item}
-								colors
-								key={item.id}
-							/>
-					  ))
+					? filteredBundles.map((item) => {
+							const displayKitByFilter:
+								| SewingKitItem
+								| undefined = kitsByColor.find(
+								(kit) =>
+									item[ShopItemsBundleParser.ID] ===
+									kit[SewingKitItemParser.BUNDLE_ID]
+							);
+							return (
+								<LikableCard
+									bundle={item}
+									colors
+									initialDisplayedKit={displayKitByFilter}
+									key={item.id}
+								/>
+							);
+					  })
 					: bundles.map((item) => (
 							<></>
 							// <Card

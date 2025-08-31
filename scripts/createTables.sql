@@ -87,7 +87,7 @@ create table sewing_kit_items (
     color basic_colors not null,
     custom_hex text,
     src text not null,
-    style_tags garment_styles[],
+    style_tags garment_styles,
     outfit_variations_ids text[]
 );
 

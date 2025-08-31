@@ -33,7 +33,7 @@ const LikableCard: React.FC<Props> = ({
 	);
 
 	useEffect(() => {
-		setDisplayedKit(() => initialDisplayedKit ?? allKitsInBundle[0]);
+		setDisplayedKit(() => initialDisplayedKit || allKitsInBundle[0]);
 	}, [allKitsInBundle]);
 
 	return (
