@@ -1,7 +1,5 @@
 import axios from 'axios';
-
 import { useInfiniteQuery } from '@tanstack/react-query';
-
 import { TableNames } from '../../interfaces/tableNames';
 
 interface InfiniteQueryOptions<T> {
@@ -10,37 +8,52 @@ interface InfiniteQueryOptions<T> {
 	pageSize?: number;
 }
 
+interface InfiniteResponse<T> {
+	data: T[];
+	pagination: {
+		page: number;
+		pageSize: number;
+		totalCount: number;
+		totalPages: number;
+		hasNext: boolean;
+		hasPrev: boolean;
+	};
+}
+
 const useInfiniteData = <T extends Record<string, any>>(
 	fromTable: TableNames,
 	options?: InfiniteQueryOptions<T>
 ) => {
 	const pageSize = options?.pageSize || 20;
 
-	return useInfiniteQuery({
+	return useInfiniteQuery<InfiniteResponse<T>, Error>({
 		queryKey: [
 			'infinite',
 			fromTable,
 			options?.where,
 			options?.returnFields,
+			pageSize,
 		],
-		queryFn: async ({ pageParam = 0 }) => {
-			const minRange = pageParam * pageSize;
-			const maxRange = minRange + pageSize - 1;
-
-			const response = await axios.post('/api/db-get', {
+		queryFn: async ({ pageParam = 0 }): Promise<InfiniteResponse<T>> => {
+			const response = await axios.post('/api/db-infinite', {
 				table: fromTable,
 				where: options?.where || {},
-				range: `${minRange}-${maxRange}`,
+				page: pageParam,
+				pageSize: pageSize,
 				returnFields: options?.returnFields,
 			});
+
 			return response.data;
 		},
-		getNextPageParam: (lastPage, allPages) => {
-			// If we got a full page, there might be more
-			return lastPage.length === pageSize ? allPages.length : undefined;
+		getNextPageParam: (lastPage) => {
+			return lastPage.pagination.hasNext
+				? lastPage.pagination.page + 1
+				: undefined;
 		},
-		getPreviousPageParam: (firstPage, allPages) => {
-			return allPages.length > 1 ? allPages.length - 2 : undefined;
+		getPreviousPageParam: (firstPage) => {
+			return firstPage.pagination.hasPrev
+				? firstPage.pagination.page - 1
+				: undefined;
 		},
 		initialPageParam: 0,
 		staleTime: 5 * 60 * 1000,

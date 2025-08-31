@@ -1,22 +1,34 @@
 'use client';
 
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
 import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
 
-// stop users from changing local storage manually
 const ValidationWrapper = ({ children }: { children: ReactNode }) => {
-	const localStorageUser: User = JSON.parse(
-		localStorage.getItem('User') || '{}'
-	);
+	const { data: sessionData, status } = useSession();
+	const [localStorageUser, setLocalStorageUser] = useState<User | null>(null);
 
-	const { data, status } = useSession();
 	const { data: users } = useGetData<User>(TableNames.USERS, {
-		where: { [UsersParser.ID]: localStorageUser[UsersParser.ID] },
+		where: localStorageUser
+			? { [UsersParser.ID]: localStorageUser[UsersParser.ID] }
+			: undefined,
+		enabled: !!localStorageUser,
 	});
+
+	useEffect(() => {
+		const userStr = localStorage.getItem('User');
+		if (userStr) {
+			try {
+				setLocalStorageUser(JSON.parse(userStr));
+			} catch (error) {
+				console.error('Error parsing localStorage User:', error);
+				setLocalStorageUser(null);
+			}
+		}
+	}, []);
 
 	useEffect(() => {
 		const handleStorageChange = async () => {
@@ -31,13 +43,15 @@ const ValidationWrapper = ({ children }: { children: ReactNode }) => {
 
 			if (status === 'authenticated') {
 				const userComparisonName =
-					localStorageUser?.[UsersParser.NAME] === data.user?.name;
+					localStorageUser?.[UsersParser.NAME] ===
+					sessionData.user?.name;
 				const userComparisonEmail =
-					localStorageUser?.[UsersParser.EMAIL] === data.user?.email;
+					localStorageUser?.[UsersParser.EMAIL] ===
+					sessionData.user?.email;
 				if (
 					!userComparisonName ||
 					!userComparisonEmail ||
-					users.length === 0
+					(users && users.length === 0)
 				) {
 					signOut();
 					localStorage.setItem('User', JSON.stringify(GuestUser));
@@ -52,7 +66,7 @@ const ValidationWrapper = ({ children }: { children: ReactNode }) => {
 		return () => {
 			window.removeEventListener('storage', handleStorageChange);
 		};
-	}, [status]);
+	}, [status, localStorageUser, sessionData, users]);
 
 	return <>{children}</>;
 };

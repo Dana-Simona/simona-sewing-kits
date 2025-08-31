@@ -6,11 +6,11 @@ import { GarmentTypes } from '@/models/enums/garmentTypes';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { GarmentStyles } from '@/models/enums/garmentStyles';
 import { CustomInfiniteScroll } from '@/commons/infiniteScroll';
-import useInfiniteData from '@/models/utils/hooks/useInfiniteData';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/shopItemBundle';
+import useInfiniteData from '@/models/utils/db/useInfiniteData';
 
 interface Props {
 	isModest: boolean;
@@ -20,7 +20,25 @@ interface Props {
 }
 
 const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
-	const itemsPerPage = 20;
+	const itemsPerPage = 5;
+
+	const whereClause = useMemo(() => {
+		const where: Record<string, any> = {};
+
+		if (isModest) {
+			where[
+				`${ShopItemsBundleParser.TAGS}->>'${ShopItemsBundleParser.IS_MODEST}'`
+			] = 'true';
+		}
+
+		if (types.length > 0) {
+			where[
+				`${ShopItemsBundleParser.TAGS}->>'${ShopItemsBundleParser.TYPE}'`
+			] = types;
+		}
+
+		return where;
+	}, [isModest, types]);
 
 	const {
 		data,
@@ -32,29 +50,16 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 		error,
 	} = useInfiniteData<ShopItemsBundle>(TableNames.SHOP_ITEM_BUNDLES, {
 		pageSize: itemsPerPage,
+		where: whereClause,
 	});
 
 	const allBundles = useMemo(() => {
-		return data?.pages.flat() || [];
+		return data?.pages.flatMap((page) => page.data) || [];
 	}, [data]);
 
-	const filteredItems = useMemo(() => {
-		return allBundles.filter((item) => {
-			const itemModesty =
-				item[ShopItemsBundleParser.TAGS]?.[
-					ShopItemsBundleParser.IS_MODEST
-				];
-			const itemType =
-				item[ShopItemsBundleParser.TAGS]?.[ShopItemsBundleParser.TYPE];
+	const totalProductsAmount = data?.pages[0]?.pagination.totalCount || 0;
 
-			return (
-				(isModest ? itemModesty : true) &&
-				(types.length > 0 ? types.includes(itemType) : true)
-			);
-		});
-	}, [allBundles, isModest, types]);
-
-	const loadMoreData = async (page: number) => {
+	const loadMoreData = async () => {
 		if (hasNextPage && !isFetchingNextPage) {
 			await fetchNextPage();
 		}
@@ -64,7 +69,15 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 		<div className='flex flex-col m-10 gap-5'>
 			{isLoading && <span>Loading items...</span>}
 			{isError && <span>Error loading items: {error?.message}</span>}
-			{filteredItems.length === 0 && !isLoading && (
+
+			{!isLoading && totalProductsAmount > 0 && (
+				<span className='fixed bottom-16 left-5 z-50'>
+					Showing {allBundles.length} of {totalProductsAmount}{' '}
+					products
+				</span>
+			)}
+
+			{allBundles.length === 0 && !isLoading && (
 				<span>
 					Couldn't find items matching your filters, remove some
 					filters and try again
@@ -72,9 +85,9 @@ const BrowseItems: React.FC<Props> = ({ isModest, types, styles, colors }) => {
 			)}
 
 			<CustomInfiniteScroll
-				bundles={filteredItems}
+				bundles={allBundles}
 				fetchData={loadMoreData}
-				totalProductsAmount={filteredItems.length}
+				totalProductsAmount={totalProductsAmount}
 				isLikable
 			/>
 		</div>

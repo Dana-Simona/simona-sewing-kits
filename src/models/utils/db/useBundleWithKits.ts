@@ -30,7 +30,6 @@ const useBundleWithKits = (
 		queryFn: async (): Promise<BundleWithKits> => {
 			let targetBundleId = bundleId;
 
-			// If we have kitId but no bundleId, find the bundle from the kit
 			if (kitId && !bundleId) {
 				const kitResponse = await axios.post('/api/db-get', {
 					table: 'sewing_kit_items',
@@ -49,7 +48,6 @@ const useBundleWithKits = (
 				throw new Error('Either bundleId or kitId must be provided');
 			}
 
-			// Check cache for bundle and kits
 			const cachedBundle = queryClient.getQueryData<ShopItemsBundle>([
 				'bundle',
 				targetBundleId,
@@ -63,7 +61,6 @@ const useBundleWithKits = (
 			let bundle: ShopItemsBundle | null = null;
 			let kits: SewingKitItem[] = [];
 
-			// Fetch bundle if not in cache
 			if (cachedBundle) {
 				bundle = cachedBundle;
 			} else {
@@ -80,11 +77,9 @@ const useBundleWithKits = (
 				}
 
 				bundle = bundles[0];
-				// Cache the bundle
 				queryClient.setQueryData(['bundle', targetBundleId], bundle);
 			}
 
-			// Fetch kits if not in cache
 			if (cachedKits) {
 				kits = cachedKits;
 			} else {
@@ -94,7 +89,6 @@ const useBundleWithKits = (
 				});
 
 				kits = kitsResponse.data || [];
-				// Cache the kits
 				queryClient.setQueryData(
 					['kits-for-bundle', targetBundleId],
 					kits
@@ -107,7 +101,6 @@ const useBundleWithKits = (
 		staleTime: 10 * 60 * 1000,
 	});
 
-	// Ensure data is never undefined
 	return {
 		data: data || { bundle: null, kits: [] },
 		isLoading,

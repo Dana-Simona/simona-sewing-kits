@@ -1,8 +1,5 @@
 'use client';
-import Link from 'next/link';
 
-import { Button } from '@/commons/button/button';
-import { URL_home } from '@/models/utils/urlPaths';
 import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
