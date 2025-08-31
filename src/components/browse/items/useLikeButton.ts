@@ -6,11 +6,11 @@ import useGetData from '@/models/utils/db/useGetData';
 import useUpdateData from '@/models/utils/db/useUpdateData';
 import { TableNames } from '@/models/interfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/user';
-import { updateList } from '@/models/utils/commonFunctions/addOrRemoveFromList';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/sewingKitItem';
+import { xor } from 'lodash';
 
 interface UseLikeButtonProps {
 	product: SewingKitItem;
@@ -87,11 +87,7 @@ const useLikeButton = ({ product }: UseLikeButtonProps) => {
 		);
 		const userCurrentFavorites: string[] =
 			localStorageUser?.[UsersParser.FAVORITES];
-		updateList;
-		const updatedFavoriteList = updateList(
-			userCurrentFavorites,
-			likedKitId
-		);
+		const updatedFavoriteList = xor(userCurrentFavorites, [likedKitId]);
 
 		updateLocalStorage(localStorageUser, updatedFavoriteList);
 		updateDB(localStorageUser[UsersParser.ID], updatedFavoriteList);

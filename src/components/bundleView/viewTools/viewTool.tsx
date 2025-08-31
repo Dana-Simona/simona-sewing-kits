@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { UsersParser } from '@/models/interfaces/user';
 import { Tools, ToolsParser } from '@/models/interfaces/tools';
-import { updateList } from '@/models/utils/commonFunctions/addOrRemoveFromList';
+import { xorBy } from 'lodash';
 
 interface Props {
 	tool: Tools;
@@ -31,7 +31,7 @@ const ViewTool: React.FC<Props> = ({
 	);
 
 	const handleToolClick = () => {
-		const updatedTools = updateList(selectedTools, tool);
+		const updatedTools = xorBy(selectedTools, [tool], 'id');
 		setSelectedTools(updatedTools);
 		setIsSelected((prev) => !prev);
 
