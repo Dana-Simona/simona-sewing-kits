@@ -1,7 +1,7 @@
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import { fabricToPrice } from '@/models/enums/fabricTypes';
 
 interface Props {

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import PlainItem from '@/commons/Items/plainItem';
 import EmptyNewCard from '@/commons/emptyNewCard/emptyNewCard';
-import { allMockItems } from '@/models/interfaces/sewingKitItem';
-import { mockUser } from '@/models/interfaces/user';
+import { allMockItems } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { mockUser } from '@/models/interfaces/dbInterfaces/user';
 import { intersectionBy } from 'lodash';
 
 const MySewingKits: React.FC = () => {

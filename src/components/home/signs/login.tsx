@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/commons/button/button';
 import SignInPopup from '@/components/home/signs/logPopUp';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import useManualGetData from '@/models/utils/db/useManualGetData'; // New hook
 
 const LOGIN = 'Login';

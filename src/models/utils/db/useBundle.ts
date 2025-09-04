@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 import { useQuery } from '@tanstack/react-query';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 const useBundle = (bundleId?: string) => {
 	return useQuery<ShopItemsBundle, Error>({

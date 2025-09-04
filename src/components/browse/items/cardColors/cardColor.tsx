@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction } from 'react';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { cn } from '@/lib/utils';
 import { ParseColorSwatchToClass } from '@/models/enums/colors';
 

@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import { useQuery } from '@tanstack/react-query';
 
-import { TableNames } from '../../interfaces/tableNames';
+import { TableNames } from '../../interfaces/dbInterfaces/tableNames';
 
 interface QueryOptions<T> {
 	where?: Record<string, any>;

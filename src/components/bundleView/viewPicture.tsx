@@ -1,7 +1,7 @@
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import Card from '../browse/items/card';
 

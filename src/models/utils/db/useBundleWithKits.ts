@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 interface BundleWithKits {
 	bundle: ShopItemsBundle | null;

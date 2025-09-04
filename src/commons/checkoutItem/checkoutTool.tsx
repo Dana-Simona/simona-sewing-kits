@@ -1,6 +1,6 @@
 import { Trash } from 'lucide-react';
 
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 
 import { Button } from '../button/button';

@@ -1,4 +1,4 @@
-import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 interface Props {
 	bundle: ShopItemsBundle;

@@ -1,6 +1,6 @@
 'use client';
 
-import { ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import ViewColors from './viewColors';
 import ViewGallery from './viewGallery';

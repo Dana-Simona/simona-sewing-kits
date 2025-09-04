@@ -1,13 +1,13 @@
 'use client';
 
 import useGetData from '@/models/utils/db/useGetData';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
-import { Outfit, OutfitParser } from '@/models/interfaces/outfit';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
+import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import Favorite from './favorite';
 import NoFavoritesFound from './noFavoritesFound';

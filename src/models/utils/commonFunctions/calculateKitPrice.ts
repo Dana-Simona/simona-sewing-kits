@@ -1,5 +1,5 @@
 import { fabricToPrice } from '@/models/enums/fabricTypes';
-import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 const calculateKitPrice = (selectedSize: string, bundle: ShopItemsBundle) => {
 	const fabricLengths = bundle[ShopItemsBundleParser.FABRIC_LENGTH];

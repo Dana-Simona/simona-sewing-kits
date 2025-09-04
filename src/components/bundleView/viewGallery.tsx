@@ -6,11 +6,11 @@ import { cn } from '@/lib/utils';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 interface Props {
 	bundle: ShopItemsBundle;

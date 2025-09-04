@@ -5,8 +5,8 @@ import { useSession, signIn } from 'next-auth/react';
 
 import { Button } from '@/commons/button/button';
 import useCreateData from '@/models/utils/db/useCreateData';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
 
 import SignInPopup from './logPopUp';
 

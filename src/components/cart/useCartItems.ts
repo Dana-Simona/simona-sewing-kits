@@ -2,14 +2,14 @@
 import { useEffect, useState } from 'react';
 
 import useGetData from '@/models/utils/db/useGetData';
-import { TableNames } from '@/models/interfaces/tableNames';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 const useCartItems = () => {
 	const [cartKits, setCartKits] = useState<LocalStorageCart[]>([]);

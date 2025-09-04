@@ -1,10 +1,10 @@
 import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
-import { TableNames } from '@/models/interfaces/tableNames';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 const useKitsForBundle = (bundleId: string) => {
 	const result = useQuery<SewingKitItem[], Error>({

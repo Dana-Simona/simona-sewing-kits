@@ -2,8 +2,8 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import { cn } from '@/lib/utils';
-import { UsersParser } from '@/models/interfaces/user';
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { UsersParser } from '@/models/interfaces/dbInterfaces/user';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { xorBy } from 'lodash';
 
 interface Props {

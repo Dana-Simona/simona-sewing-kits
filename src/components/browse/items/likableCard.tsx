@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import useKitsForBundle from '@/models/utils/db/useKitsForBundle';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import Card from './card';
 import CardPrice from './cardPrice';

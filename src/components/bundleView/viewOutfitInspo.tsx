@@ -1,5 +1,5 @@
 import { Button } from '@/commons/button/button';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 const outfitInspoTitle = 'Outfit inspo';
 const createYourOwnOutfit = 'Crate your own outfit';

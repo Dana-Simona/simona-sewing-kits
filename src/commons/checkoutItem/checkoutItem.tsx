@@ -1,8 +1,8 @@
-import { Tools } from '@/models/interfaces/tools';
+import { Tools } from '@/models/interfaces/dbInterfaces/tools';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import CheckoutKit from './checkoutKit';
 import CheckoutTool from './checkoutTool';
 import useBundle from '@/models/utils/db/useBundle';

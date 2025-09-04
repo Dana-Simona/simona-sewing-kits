@@ -1,7 +1,7 @@
 'use client';
 import { Dispatch, SetStateAction } from 'react';
 
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 
 import ViewTool from './viewTool';
 

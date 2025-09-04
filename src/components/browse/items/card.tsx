@@ -6,7 +6,7 @@ import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 interface Props {
 	bundleId: string;

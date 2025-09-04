@@ -72,6 +72,7 @@ drop table if exists shop_item_bundles cascade;
 create table shop_item_bundles (
     id text primary key,
     title text not null,
+    description text,
     tools_id_needed text[],
     fabric_type fabric_types,
     fabric_length jsonb,
@@ -94,7 +95,7 @@ create table sewing_kit_items (
 drop table if exists outfit_variations cascade;
 create table outfit_variations (
     id text primary key,
-    item_id text not null references sewing_kit_items(id),
+    item_id text references sewing_kit_items(id),
     color basic_colors not null,
     png_src text not null,
     x int not null,

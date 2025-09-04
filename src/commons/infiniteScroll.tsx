@@ -8,13 +8,13 @@ import LikableCard from '@/components/browse/items/likableCard';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import useGetData from '@/models/utils/db/useGetData';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
-import { TableNames } from '@/models/interfaces/tableNames';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { intersectionBy } from 'lodash';
 
 interface Props {

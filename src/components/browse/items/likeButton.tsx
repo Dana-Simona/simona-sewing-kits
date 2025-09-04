@@ -1,7 +1,7 @@
 'use client';
 import useLikeButton from './useLikeButton';
 
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 interface Props {
 	product: SewingKitItem;

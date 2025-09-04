@@ -4,8 +4,8 @@ import { ReactNode, useEffect, useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
 import useGetData from '@/models/utils/db/useGetData';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
 
 const ValidationWrapper = ({ children }: { children: ReactNode }) => {
 	const { data: sessionData, status } = useSession();

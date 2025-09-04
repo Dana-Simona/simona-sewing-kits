@@ -3,13 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { BasicColors } from '@/models/enums/colors';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
-import { TableNames } from '@/models/interfaces/tableNames';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { GarmentStyles } from '@/models/enums/garmentStyles';
 import { CustomInfiniteScroll } from '@/commons/infiniteScroll';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
-} from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import useInfiniteData from '@/models/utils/db/useInfiniteData';
 
 interface Props {

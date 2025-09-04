@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { TableNames } from '../../interfaces/tableNames';
+import { TableNames } from '../../interfaces/dbInterfaces/tableNames';
 
 interface UseCreateDataResult {
 	isCreating: boolean;

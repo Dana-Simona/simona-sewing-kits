@@ -4,8 +4,8 @@ import { Dispatch, SetStateAction } from 'react';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import CardColor from '../browse/items/cardColors/cardColor';
 import { isEqual } from 'lodash';

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/commons/button/button';
 import { URL_home } from '@/models/utils/urlPaths';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
-import { SewingKitItemParser } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import useCartItems from './useCartItems';
 

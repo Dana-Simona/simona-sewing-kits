@@ -3,7 +3,7 @@ import useBundle from '@/models/utils/db/useBundle';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import LikableCard from '../browse/items/likableCard';
 

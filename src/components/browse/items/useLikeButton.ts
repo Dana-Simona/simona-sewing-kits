@@ -4,12 +4,12 @@ import { useSession } from 'next-auth/react';
 
 import useGetData from '@/models/utils/db/useGetData';
 import useUpdateData from '@/models/utils/db/useUpdateData';
-import { TableNames } from '@/models/interfaces/tableNames';
-import { User, UsersParser } from '@/models/interfaces/user';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { xor } from 'lodash';
 
 interface UseLikeButtonProps {

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { TableNames } from '../../interfaces/tableNames';
+import { TableNames } from '../../interfaces/dbInterfaces/tableNames';
 
 interface InfiniteQueryOptions<T> {
 	where?: Record<string, any>;

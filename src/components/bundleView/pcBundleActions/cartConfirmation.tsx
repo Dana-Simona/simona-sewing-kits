@@ -3,9 +3,9 @@ import Link from 'next/link';
 
 import { Button } from '@/commons/button/button';
 import { URL_cart } from '@/models/utils/urlPaths';
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const addedToCart = 'Added to your cart';

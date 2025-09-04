@@ -2,15 +2,15 @@
 import { isEqual, uniqWith } from 'lodash';
 
 import { cn } from '@/lib/utils';
-import { Tools, ToolsParser } from '@/models/interfaces/tools';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
-import { ShopItemsBundle } from '@/models/interfaces/shopItemBundle';
+import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
 

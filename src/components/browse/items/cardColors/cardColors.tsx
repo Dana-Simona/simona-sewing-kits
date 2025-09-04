@@ -4,7 +4,7 @@ import {
 } from '@/models/interfaces/sewingKitItem';
 
 import CardColor from './cardColor';
-import { Dispatch, SetStateAction, } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 
 interface Props {
 	allKitsInBundle: SewingKitItem[];
@@ -24,7 +24,8 @@ const CardColors: React.FC<Props> = ({
 					kit={kit}
 					setDisplayedKit={setDisplayedKit}
 					isSelected={
-						displayedKit?.[SewingKitItemParser.ID] === kit?.[SewingKitItemParser.ID]
+						displayedKit?.[SewingKitItemParser.ID] ===
+						kit?.[SewingKitItemParser.ID]
 					}
 					key={kit[SewingKitItemParser.ID]}
 				/>

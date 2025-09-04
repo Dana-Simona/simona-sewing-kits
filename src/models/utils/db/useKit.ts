@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { SewingKitItem } from '@/models/interfaces/sewingKitItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { useQuery } from '@tanstack/react-query';
 
 const useKit = (kitId?: string) => {
