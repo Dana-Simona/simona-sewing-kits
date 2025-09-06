@@ -54,7 +54,7 @@ const BuilderSlider: React.FC<Props> = ({
 
 	return (
 		<div className='absolute w-44 top-10 left-10 z-50'>
-			{!!data.length && (
+			{data.length > 1 && (
 				<Slider
 					max={maxSteps}
 					onValueChange={handleChange}

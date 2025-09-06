@@ -1,9 +1,10 @@
 'use client';
 
 import useGetData from '@/models/utils/db/useGetData';
+import { OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
-import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
+import { OutfitLayer } from '@/models/interfaces/dbInterfaces/outfitLayers';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
@@ -22,7 +23,7 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 	const userFavorites = user?.[UsersParser.FAVORITES];
 
 	const { data: favoriteOutfits, isLoading: isOutfitsLoading } =
-		useGetData<Outfit>(TableNames.OUTFITS, {
+		useGetData<OutfitLayer>(TableNames.OUTFITS, {
 			where: { [OutfitParser.ID]: userFavorites },
 		});
 

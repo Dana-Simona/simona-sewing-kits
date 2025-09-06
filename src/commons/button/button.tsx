@@ -9,7 +9,7 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: 'bg-primaryColor rounded-full',
+				default: 'bg-primaryColor rounded-full text-white',
 				secondary: 'bg-secondaryColor text-black hover:bg-selectSecondary hover:rounded-full rounded-full',
 			},
 			size: {

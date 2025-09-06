@@ -1,6 +1,7 @@
 'use client';
 import { Dispatch, SetStateAction } from 'react';
 
+import { cn } from '@/lib/utils';
 import { Layer } from '@/models/interfaces/layer';
 import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
@@ -61,7 +62,7 @@ const CatalogItem: React.FC<Props> = ({
 
 	return (
 		<img
-			className='card'
+			className={cn('card', kit[SewingKitItemParser.ID] === activeLayer?.itemId && 'ring-4 shadow-lg')}
 			src={kit[SewingKitItemParser.SRC]}
 			key={kit[SewingKitItemParser.ID]}
 			onClick={handleClickItem}

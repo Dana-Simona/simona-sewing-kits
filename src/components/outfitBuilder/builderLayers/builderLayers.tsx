@@ -4,6 +4,7 @@ import { Reorder } from 'framer-motion';
 import { Layer } from '@/models/interfaces/layer';
 
 import AddLayer from './addLayer';
+import SaveOutfit from './saveOutfit';
 import LayerButton from '../builderModel/LayerButton';
 import { ResizablePanel } from '../../ui/resizable';
 
@@ -55,6 +56,9 @@ const BuilderLayers: React.FC<Props> = ({
 				layers={layers}
 				setLayers={setLayers}
 				setActiveLayer={setActiveLayer}
+			/>
+			<SaveOutfit
+				layers={layers}
 			/>
 		</ResizablePanel>
 	);
