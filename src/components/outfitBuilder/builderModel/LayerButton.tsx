@@ -7,6 +7,7 @@ import { Dispatch, SetStateAction } from 'react';
 import { cn } from '@/lib/utils';
 import { Layer } from '@/models/interfaces/layer';
 import { Button } from '@/commons/button/button';
+import BuilderSlider from '../builderLayers/variationsSlider';
 
 interface Props {
 	layer: Layer;
@@ -51,9 +52,7 @@ const LayerButton: React.FC<Props> = ({
 					setActiveLayer(layer);
 				}}
 			>
-				<span className='w-full'>
-					{layer.itemId || layer.category} layer
-				</span>
+				<span className='w-full'>{layer.category} layer</span>
 			</Button>
 		</Reorder.Item>
 	);

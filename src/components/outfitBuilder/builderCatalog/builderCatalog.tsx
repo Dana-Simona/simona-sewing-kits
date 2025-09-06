@@ -1,28 +1,33 @@
 'use client';
 import { Dispatch, SetStateAction } from 'react';
 
+import { Layer } from '@/models/interfaces/layer';
 import useGetData from '@/models/utils/db/useGetData';
+import { layerToGarmentTypeParser } from '@/models/enums/garmentTypes';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import { Layer } from '@/models/interfaces/layer';
-import { layerToGarmentTypeParser } from '@/models/enums/garmentTypes';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
-import { ResizablePanel } from '../../ui/resizable';
 import CatalogItem from './catalogItem';
+import { ResizablePanel } from '../../ui/resizable';
 
 interface Props {
 	activeLayer: Layer | undefined;
 	setActiveLayer: Dispatch<SetStateAction<Layer | undefined>>;
+	setLayers: Dispatch<SetStateAction<Layer[]>>;
 }
 
-const BuilderCatalog: React.FC<Props> = ({ activeLayer, setActiveLayer }) => {
+const BuilderCatalog: React.FC<Props> = ({
+	activeLayer,
+	setActiveLayer,
+	setLayers,
+}) => {
 	const bundleWhereClause = {
 		[`${ShopItemsBundleParser.TAGS}->>'${ShopItemsBundleParser.TYPE}'`]:
 			layerToGarmentTypeParser(activeLayer?.category),
@@ -42,8 +47,6 @@ const BuilderCatalog: React.FC<Props> = ({ activeLayer, setActiveLayer }) => {
 		}
 	);
 
-	console.log(activeLayer);
-
 	return (
 		<ResizablePanel
 			defaultSize={30}
@@ -56,6 +59,7 @@ const BuilderCatalog: React.FC<Props> = ({ activeLayer, setActiveLayer }) => {
 						activeLayer={activeLayer}
 						setActiveLayer={setActiveLayer}
 						key={kit[SewingKitItemParser.ID]}
+						setLayers={setLayers}
 					/>
 				))}
 			</div>

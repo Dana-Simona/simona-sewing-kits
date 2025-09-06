@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Layer } from '@/models/interfaces/layer';
 import PcHeader from '@/commons/header/pcHeader/pcHeader';
 import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
-import BuilderModel from '@/components/outfitBuilder/builderModel';
+import BuilderModel from '@/components/outfitBuilder/builderModel/builderModel';
 import BuilderLayers from '@/components/outfitBuilder/builderLayers/builderLayers';
 import BuilderCatalog from '@/components/outfitBuilder/builderCatalog/builderCatalog';
 import {
@@ -27,11 +27,17 @@ const OutfitBuilder: React.FC = () => {
 					setLayers={setLayers}
 				/>
 				<ResizableHandle withHandle />
-				<BuilderModel />
+				<BuilderModel
+					setLayers={setLayers}
+					layers={layers}
+					activeLayer={activeLayer}
+					setActiveLayer={setActiveLayer}
+				/>
 				<ResizableHandle withHandle />
 				<BuilderCatalog
 					activeLayer={activeLayer}
 					setActiveLayer={setActiveLayer}
+					setLayers={setLayers}
 				/>
 			</ResizablePanelGroup>
 			<PhoneFooter />

@@ -4,6 +4,7 @@ import { GarmentTypes } from '../../enums/garmentTypes';
 export enum ShopItemsBundleParser {
 	ID = 'id',
 	TITLE = 'title',
+	DESCRIPTION = 'description',
 	TOOLS_ID_NEEDED = 'tools_id_needed',
 	FABRIC_TYPE = 'fabric_type',
 	FABRIC_LENGTH = 'fabric_length',
@@ -19,6 +20,7 @@ export enum ShopItemsBundleParser {
 export interface ShopItemsBundle {
 	[ShopItemsBundleParser.ID]: string;
 	[ShopItemsBundleParser.TITLE]: string;
+	[ShopItemsBundleParser.DESCRIPTION]: string;
 	[ShopItemsBundleParser.TOOLS_ID_NEEDED]: string[];
 	[ShopItemsBundleParser.FABRIC_TYPE]: FabricTypes;
 	[ShopItemsBundleParser.FABRIC_LENGTH]: {
@@ -39,26 +41,3 @@ export interface ShopItemsBundle {
 	[ShopItemsBundleParser.ADDITIONAL_IMAGES_SRC]?: string[];
 	[ShopItemsBundleParser.GENERAL_PRICE]: number;
 }
-
-export const mockBundle: ShopItemsBundle = {
-	id: '111',
-	title: 'new sewing kit 1',
-	tools_id_needed: [],
-	fabric_type: FabricTypes.COTTON,
-	fabric_length: {
-		xs: 1,
-		s: 2,
-		m: 3,
-		l: 4,
-		xl: 5,
-		xxl: 6,
-		xxxl: 7,
-	},
-	tags: {
-		type: GarmentTypes.DRESSES,
-		is_modest: false,
-		collection: 'aaaa',
-	},
-	item_ids_per_color: ['mockItem1', 'mockItem3', 'mockItem2'],
-	general_price: 12,
-};

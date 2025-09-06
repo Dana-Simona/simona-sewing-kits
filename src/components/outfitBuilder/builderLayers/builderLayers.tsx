@@ -4,7 +4,7 @@ import { Reorder } from 'framer-motion';
 import { Layer } from '@/models/interfaces/layer';
 
 import AddLayer from './addLayer';
-import LayerButton from './LayerButton';
+import LayerButton from '../builderModel/LayerButton';
 import { ResizablePanel } from '../../ui/resizable';
 
 interface Props {
@@ -20,6 +20,16 @@ const BuilderLayers: React.FC<Props> = ({
 	layers,
 	setLayers,
 }) => {
+	const handleReorder = (newOrder: Layer[]) => {
+		const numOfLayers = newOrder.length;
+		setLayers(
+			newOrder.map((layer, index) => ({
+				...layer,
+				zIndex: numOfLayers - index,
+			}))
+		);
+	};
+
 	return (
 		<ResizablePanel
 			defaultSize={30}
@@ -27,7 +37,7 @@ const BuilderLayers: React.FC<Props> = ({
 			className='flex flex-col gap-10'
 		>
 			<Reorder.Group
-				onReorder={setLayers}
+				onReorder={handleReorder}
 				values={layers}
 				className='flex flex-col bg-gray-100 gap-3 p-3'
 			>

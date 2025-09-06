@@ -1,7 +1,11 @@
+import { uniqueId } from 'lodash';
+import { Plus } from 'lucide-react';
 import { Dispatch, SetStateAction, useRef } from 'react';
 
 import { Button } from '@/commons/button/button';
 import { Layer } from '@/models/interfaces/layer';
+import { LayerType } from '@/models/enums/garmentTypes';
+import layerIcons from '@/models/utils/commonFunctions/layerTypeIcons';
 import {
 	Dialog,
 	DialogClose,
@@ -9,10 +13,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/ui/dialog';
-import { Plus } from 'lucide-react';
-import { LayerType } from '@/models/enums/garmentTypes';
-import layerIcons from '@/models/utils/commonFunctions/layerTypeIcons';
-import { uniqueId } from 'lodash';
 
 interface Props {
 	layers: Layer[];
@@ -29,10 +29,7 @@ const AddLayer: React.FC<Props> = ({ setLayers, layers, setActiveLayer }) => {
 			layerId: uniqueId(),
 			category: layerType,
 			itemId: null,
-			src: null,
 			variationId: null,
-			x: 0,
-			y: 0,
 			zIndex: lastLayer?.zIndex - 1 || 10,
 		};
 		setLayers((prev) => [...prev, newLayer]);
