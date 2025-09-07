@@ -1,10 +1,11 @@
+import { Dispatch, SetStateAction } from 'react';
+
 import {
 	SewingKitItem,
 	SewingKitItemParser,
-} from '@/models/interfaces/sewingKitItem';
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import CardColor from './cardColor';
-import { Dispatch, SetStateAction } from 'react';
 
 interface Props {
 	allKitsInBundle: SewingKitItem[];
