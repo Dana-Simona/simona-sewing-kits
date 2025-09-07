@@ -1,14 +1,16 @@
 'use client';
 import useLikeButton from './useLikeButton';
 
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-
 interface Props {
-	product: SewingKitItem;
+	product: any;
+	productIdKey: string;
 }
 
-const LikeButton: React.FC<Props> = ({ product }) => {
-	const { isLiked, handleLike } = useLikeButton({ product });
+const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
+	const { isLiked, handleLike } = useLikeButton({
+		product,
+		productIdKey: productIdKey,
+	});
 
 	return (
 		<button

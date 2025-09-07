@@ -1,5 +1,3 @@
-import { OutfitVariations } from './outfitVariations';
-
 export enum OutfitParser {
 	ID = 'id',
 	CREATOR_ID = 'creator_id',

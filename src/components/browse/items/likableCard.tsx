@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import {
+	SewingKitItem,
+	SewingKitItemParser,
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import useKitsForBundle from '@/models/utils/db/useKitsForBundle';
 import {
 	ShopItemsBundle,
@@ -50,7 +53,10 @@ const LikableCard: React.FC<Props> = ({
 							bundleId={bundle[ShopItemsBundleParser.ID]}
 							displayedKit={displayedKit}
 						/>
-						<LikeButton product={displayedKit} />
+						<LikeButton
+							product={displayedKit}
+							productIdKey={SewingKitItemParser.ID}
+						/>
 					</div>
 					{colors && (
 						<>

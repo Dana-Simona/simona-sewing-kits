@@ -11,6 +11,7 @@ import {
 
 import Favorite from './favorite';
 import NoFavoritesFound from './noFavoritesFound';
+import OutfitCard from '../exploreOutfits/outfitCard';
 
 interface Props {
 	isOutfits?: boolean;
@@ -37,12 +38,13 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 				isOutfitsLoading ? (
 					<span>outfits are loading</span>
 				) : (
-					<div>
+					<div className='grid grid-cols-2 gap-10'>
 						{favoriteOutfits.length > 0 ? (
-							favoriteOutfits.map((favorite) => (
-								<div key={favorite[OutfitParser.ID]}>
-									{favorite[OutfitParser.ID]}
-								</div>
+							favoriteOutfits.map((outfit) => (
+								<OutfitCard
+									outfit={outfit}
+									key={outfit[OutfitParser.ID]}
+								/>
 							))
 						) : (
 							<NoFavoritesFound isOutfitsTab />

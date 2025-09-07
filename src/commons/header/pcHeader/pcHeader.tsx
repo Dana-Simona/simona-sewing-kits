@@ -1,4 +1,5 @@
 import Link from 'next/link';
+
 import Account from '../account';
 import HeaderActions from '../headerActions/headerActions';
 

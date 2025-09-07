@@ -1,9 +1,9 @@
 export enum OutfitLayersParser {
-	outfitId = 'outfit_id',
-	variation_id = 'variation_id',
+	OUTFIT_ID = 'outfit_id',
+	VARIATION_ID = 'variation_id',
 }
 
 export interface OutfitLayer {
-	[OutfitLayersParser.outfitId]: string;
-	[OutfitLayersParser.variation_id]: string;
+	[OutfitLayersParser.OUTFIT_ID]: string;
+	[OutfitLayersParser.VARIATION_ID]: string;
 }

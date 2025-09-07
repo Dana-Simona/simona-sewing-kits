@@ -1,7 +1,14 @@
 import axios from 'axios';
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import {
+	SewingKitItem,
+	SewingKitItemParser,
+} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 interface BundleWithKits {
 	bundle: ShopItemsBundle | null;
@@ -32,8 +39,8 @@ const useBundleWithKits = (
 
 			if (kitId && !bundleId) {
 				const kitResponse = await axios.post('/api/db-get', {
-					table: 'sewing_kit_items',
-					where: { id: kitId },
+					table: TableNames.SEWING_KIT_ITEMS,
+					where: { [SewingKitItemParser.ID]: kitId },
 				});
 
 				const kits = kitResponse.data || [];
@@ -65,8 +72,8 @@ const useBundleWithKits = (
 				bundle = cachedBundle;
 			} else {
 				const bundleResponse = await axios.post('/api/db-get', {
-					table: 'shop_item_bundles',
-					where: { id: targetBundleId },
+					table: TableNames.SHOP_ITEM_BUNDLES,
+					where: { [ShopItemsBundleParser.ID]: targetBundleId },
 				});
 
 				const bundles = bundleResponse.data || [];
@@ -84,8 +91,8 @@ const useBundleWithKits = (
 				kits = cachedKits;
 			} else {
 				const kitsResponse = await axios.post('/api/db-get', {
-					table: 'sewing_kit_items',
-					where: { bundle_id: targetBundleId },
+					table: TableNames.SEWING_KIT_ITEMS,
+					where: { [SewingKitItemParser.BUNDLE_ID]: targetBundleId },
 				});
 
 				kits = kitsResponse.data || [];

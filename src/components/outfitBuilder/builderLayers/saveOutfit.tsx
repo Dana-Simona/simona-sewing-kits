@@ -41,8 +41,8 @@ const SaveOutfit: React.FC<Props> = ({ layers }) => {
 		if (!!filledLayers.length) {
 			const newOutfitLayers: OutfitLayer[] = filledLayers.map(
 				(layer) => ({
-					[OutfitLayersParser.outfitId]: newOutfitId,
-					[OutfitLayersParser.variation_id]:
+					[OutfitLayersParser.OUTFIT_ID]: newOutfitId,
+					[OutfitLayersParser.VARIATION_ID]:
 						layer.variationId as string,
 				})
 			);

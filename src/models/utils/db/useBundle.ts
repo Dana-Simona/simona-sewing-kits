@@ -1,15 +1,19 @@
 import axios from 'axios';
 
 import { useQuery } from '@tanstack/react-query';
-import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 
 const useBundle = (bundleId?: string) => {
 	return useQuery<ShopItemsBundle, Error>({
 		queryKey: ['bundle', bundleId],
 		queryFn: async () => {
 			const response = await axios.post('/api/db-get', {
-				table: 'shop_item_bundles',
-				where: { id: bundleId },
+				table: TableNames.SHOP_ITEM_BUNDLES,
+				where: { [ShopItemsBundleParser.ID]: bundleId },
 			});
 
 			if (response.data.length === 0) {
