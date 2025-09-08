@@ -11,7 +11,7 @@ import {
 	OutfitVariationsParser,
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
 
-const useOutfit = (outfitId?: string) => {
+const useOutfitForVariants = (outfitId: string) => {
 	return useQuery<OutfitVariations[], Error>({
 		queryKey: ['outfit', outfitId],
 		queryFn: async () => {
@@ -45,4 +45,4 @@ const useOutfit = (outfitId?: string) => {
 	});
 };
 
-export default useOutfit;
+export default useOutfitForVariants;

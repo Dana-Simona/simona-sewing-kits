@@ -1,4 +1,4 @@
-import useOutfit from '@/models/utils/db/useOutfit';
+import useOutfitForVariants from '@/models/utils/db/useOutfitForVariants';
 import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import { OutfitVariationsParser } from '@/models/interfaces/dbInterfaces/outfitVariations';
 import LikeButton from '../browse/items/likeButton';
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const OutfitCard: React.FC<Props> = ({ outfit }) => {
-	const { data: variations } = useOutfit(outfit[OutfitParser.ID]);
+	const { data: variations } = useOutfitForVariants(outfit[OutfitParser.ID]);
 
 	return (
 		<div className='bg-gray-400 card flex justify-center items-center relative'>

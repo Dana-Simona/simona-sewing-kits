@@ -103,7 +103,7 @@ const BundleView: React.FC = () => {
 								/>
 							</div>
 						</div>
-						<ViewOutfitInspo bundle={bundle} />
+						<ViewOutfitInspo bundle={bundle} selectedKit={selectedKit}/>
 					</div>
 				)
 			)}

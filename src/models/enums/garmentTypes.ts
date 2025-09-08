@@ -16,14 +16,26 @@ export enum LayerType {
 	SHOES = 'Shoes',
 }
 
-export enum GarmentTypeToLayerTypeParser {
-	'pants' = 'Bottoms',
-	'skirt' = 'Bottoms',
-	'shorts' = 'Bottoms',
-	'shirt' = 'Top',
-	'dress' = 'Dress',
-	'jacket' = 'Layer piece',
-}
+export const garmentTypeToLayerTypeParser = (
+	garmentType: GarmentTypes | undefined
+): LayerType => {
+	switch (garmentType) {
+		case GarmentTypes.PANTS:
+			return LayerType.BOTTOMS;
+		case GarmentTypes.JACKET:
+			return LayerType.LAYER_PIECE;
+		case GarmentTypes.DRESS:
+			return LayerType.DRESS;
+		case GarmentTypes.SHIRT:
+			return LayerType.TOP;
+		case GarmentTypes.SHORTS:
+			return LayerType.BOTTOMS;
+		case GarmentTypes.SKIRT:
+			return LayerType.BOTTOMS;
+		default:
+			return LayerType.LAYER_PIECE;
+	}
+};
 
 export const layerToGarmentTypeParser = (
 	layerType: LayerType | undefined

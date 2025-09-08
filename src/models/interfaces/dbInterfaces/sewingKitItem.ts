@@ -17,44 +17,6 @@ export interface SewingKitItem {
 	[SewingKitItemParser.COLOR]: BasicColors;
 	[SewingKitItemParser.CUSTOM_HEX]?: string;
 	[SewingKitItemParser.SRC]: string;
-	[SewingKitItemParser.STYLE_TAGS]: GarmentStyles[];
-	[SewingKitItemParser.OUTFIT_VARIATIONS_IDS]: string[]; //all the pieces that match the item and color
+	[SewingKitItemParser.STYLE_TAGS]: GarmentStyles;
+	[SewingKitItemParser.OUTFIT_VARIATIONS_IDS]: string[];
 }
-
-export const mockItem1: SewingKitItem = {
-	id: '1',
-	bundle_id: '111',
-	color: BasicColors.PINK,
-	outfit_variations_ids: [],
-	src: '/placeholders/outfitPic1.jpg',
-	style_tags: [GarmentStyles.CUTE],
-};
-
-export const mockItem2: SewingKitItem = {
-	id: '2',
-	bundle_id: '111',
-	color: BasicColors.BLACK,
-	outfit_variations_ids: [],
-	src: '/placeholders/outfitPic2.jpg',
-	style_tags: [GarmentStyles.GOTH],
-};
-
-export const mockItem3: SewingKitItem = {
-	id: '3',
-	bundle_id: '111',
-	color: BasicColors.GREEN,
-	outfit_variations_ids: [],
-	src: '/placeholders/outfitPic3.jpg',
-	style_tags: [GarmentStyles.CUTE],
-};
-
-export const mockItem4: SewingKitItem = {
-	id: '4',
-	bundle_id: '111',
-	color: BasicColors.PINK,
-	outfit_variations_ids: [],
-	src: '/placeholders/outfitPic4.jpg',
-	style_tags: [GarmentStyles.GOTH],
-};
-
-export const allMockItems = [mockItem1, mockItem2, mockItem3, mockItem4];
