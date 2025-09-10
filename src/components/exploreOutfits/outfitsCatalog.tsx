@@ -1,6 +1,6 @@
 import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 
-import OutfitCard from './outfitCard';
+import OutfitCard from './outfitCard/outfitCard';
 import {
 	Collapsible,
 	CollapsibleContent,

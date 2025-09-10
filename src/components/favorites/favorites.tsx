@@ -11,7 +11,7 @@ import {
 
 import Favorite from './favorite';
 import NoFavoritesFound from './noFavoritesFound';
-import OutfitCard from '../exploreOutfits/outfitCard';
+import OutfitCard from '../exploreOutfits/outfitCard/outfitCard';
 
 interface Props {
 	isOutfits?: boolean;
