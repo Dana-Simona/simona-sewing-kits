@@ -24,7 +24,7 @@ import {
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 const OutfitBuilder: React.FC = () => {
-	const kitId = useParams()?.kitId[0] as string | undefined;
+	const kitId = useParams()?.kitId?.[0] as string | undefined;
 	const { data: kitFromUrl } = useKit(kitId);
 	const { data: bundleFromKit } = useGetData<ShopItemsBundle>(
 		TableNames.SHOP_ITEM_BUNDLES,

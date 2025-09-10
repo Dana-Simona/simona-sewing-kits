@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { useRouter } from 'next/navigation';
-import { useSession } from 'next-auth/react';
+import { signIn, useSession } from 'next-auth/react';
 
 import { Button } from '@/commons/button/button';
 import { Layer } from '@/models/interfaces/layer';
@@ -57,12 +57,13 @@ const SaveOutfit: React.FC<Props> = ({ layers }) => {
 					createLayers(newData);
 				});
 				setButtonText('Saved!');
+				setTimeout(() => {
+					router.push(URL_exploreOutfits);
+				}, 1000);
 			} else {
 				setButtonText('Login to save an outfit');
+				signIn(); //TODO: don't lose outfit progress
 			}
-			setTimeout(() => {
-				router.push(URL_exploreOutfits);
-			}, 2000);
 		} else {
 			setButtonText('Design your outfit first!');
 			setTimeout(() => {
