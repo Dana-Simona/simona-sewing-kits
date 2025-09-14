@@ -1,5 +1,7 @@
 export const URL_home = '/browse';
 export const URL_outfitBuilder = '/outfit-builder';
+export const URL_outfitBuilder_byKitId = '/outfit-builder/kit';
+export const URL_outfitBuilder_byVariationId = '/outfit-builder/edit-outfit';
 export const URL_exploreOutfits = '/explore-outfits';
 export const URL_favorite_prefix = '/favorite/';
 export const URL_favorite_kits = '/favorite/kits';

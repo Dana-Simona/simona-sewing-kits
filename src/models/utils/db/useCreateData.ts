@@ -1,7 +1,5 @@
 import axios from 'axios';
-
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-
 import { TableNames } from '../../interfaces/dbInterfaces/tableNames';
 
 interface UseCreateDataResult {
@@ -9,6 +7,7 @@ interface UseCreateDataResult {
 	error: Error | null;
 	createData: (newRow: Record<string, any>) => Promise<any>;
 	reset: () => void;
+	isSuccess: boolean;
 }
 
 const useCreateData = (inTable: TableNames): UseCreateDataResult => {
@@ -22,7 +21,7 @@ const useCreateData = (inTable: TableNames): UseCreateDataResult => {
 			});
 			return response.data;
 		},
-		onSuccess: (data) => {
+		onSuccess: (_) => {
 			queryClient.invalidateQueries({
 				queryKey: [inTable],
 			});
@@ -37,6 +36,7 @@ const useCreateData = (inTable: TableNames): UseCreateDataResult => {
 		error: mutation.error,
 		createData: mutation.mutateAsync,
 		reset: mutation.reset,
+		isSuccess: mutation.isSuccess,
 	};
 };
 

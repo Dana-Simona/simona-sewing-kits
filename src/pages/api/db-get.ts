@@ -34,16 +34,37 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 			const conditions = Object.keys(where)
 				.map((key) => {
 					const value = where[key];
+
+					if (
+						typeof value === 'object' &&
+						value !== null &&
+						!Array.isArray(value)
+					) {
+						if (value.$overlap) {
+							params.push(value.$overlap);
+							return `${key} && $${paramIndex++}`;
+						} else if (value.$contains) {
+							params.push(value.$contains);
+							return `${key} @> $${paramIndex++}`;
+						} else if (value.$contained) {
+							params.push(value.$contained);
+							return `${key} <@ $${paramIndex++}`;
+						} else if (value.$length) {
+							params.push(value.$length);
+							return `array_length(${key}, 1) = $${paramIndex++}`;
+						} else if (value.$empty) {
+							return `${key} = '{}'`;
+						}
+						params.push(value);
+						return `${key} = $${paramIndex++}`;
+					}
+
 					if (Array.isArray(value)) {
 						params.push(value);
-						const condition = `${key} = ANY($${paramIndex})`;
-						paramIndex++;
-						return condition;
+						return `${key} = ANY($${paramIndex++})`;
 					} else {
 						params.push(value);
-						const condition = `${key} = $${paramIndex}`;
-						paramIndex++;
-						return condition;
+						return `${key} = $${paramIndex++}`;
 					}
 				})
 				.join(' AND ');

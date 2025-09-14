@@ -10,7 +10,10 @@ const ExploreOutfitsPage: React.FC = () => {
 	return (
 		<div className='flex flex-col'>
 			<PcHeader />
-			<Link href={URL_outfitBuilder}>
+			<Link
+				href={URL_outfitBuilder}
+				className='w-fit'
+			>
 				<Button>+ build an outfit</Button>
 			</Link>
 			<ExploreOutfits />

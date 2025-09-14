@@ -6,9 +6,9 @@ import {
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
-const useKitsForBundle = (bundleId: string) => {
+const useKitsInBundle = (bundleId: string) => {
 	const result = useQuery<SewingKitItem[], Error>({
-		queryKey: ['kits-for-bundle', bundleId],
+		queryKey: ['kits-in-bundle', bundleId],
 		queryFn: async () => {
 			const response = await axios.post('/api/db-get', {
 				table: TableNames.SEWING_KIT_ITEMS,
@@ -25,4 +25,4 @@ const useKitsForBundle = (bundleId: string) => {
 	};
 };
 
-export default useKitsForBundle;
+export default useKitsInBundle;

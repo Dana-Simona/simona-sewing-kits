@@ -1,11 +1,11 @@
 'use client';
+import { Layer } from '@/models/interfaces/layer';
+import useGetData from '@/models/utils/db/useGetData';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
 	OutfitVariations,
 	OutfitVariationsParser,
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
-import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
-import { Layer } from '@/models/interfaces/layer';
-import useGetData from '@/models/utils/db/useGetData';
 
 interface Props {
 	layer: Layer;

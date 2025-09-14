@@ -51,12 +51,25 @@ const OutfitItemList: React.FC<Props> = ({ variations }) => {
 
 	return (
 		<div className='flex flex-col justify-center gap-3 col-span-1'>
-			{bundles.map((bundle, index) => (
-				<OutfitItem
-					bundle={bundle}
-					key={bundle[ShopItemsBundleParser.ID] + index}
-				/>
-			))}
+			{bundleIds.map((bundleId, index) => {
+				const correspondingBundle = bundles?.find(
+					(bundle) => bundle[ShopItemsBundleParser.ID] === bundleId
+				);
+				return (
+					<>
+						{!!correspondingBundle && (
+							<OutfitItem
+								bundle={correspondingBundle}
+								key={
+									correspondingBundle[
+										ShopItemsBundleParser.ID
+									] + index
+								}
+							/>
+						)}
+					</>
+				);
+			})}
 		</div>
 	);
 };

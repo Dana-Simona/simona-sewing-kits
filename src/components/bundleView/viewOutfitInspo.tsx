@@ -2,7 +2,7 @@
 import Link from 'next/link';
 
 import { Button } from '@/commons/button/button';
-import { URL_outfitBuilder } from '@/models/utils/urlPaths';
+import { URL_outfitBuilder_byKitId } from '@/models/utils/urlPaths';
 import useKitIdsForOutfits from '@/models/utils/db/useKitIdForOutfits';
 import {
 	ShopItemsBundle,
@@ -38,7 +38,7 @@ const ViewOutfitInspo: React.FC<Props> = ({ bundle, selectedKit }) => {
 				</h3>
 				<Link
 					href={
-						URL_outfitBuilder +
+						URL_outfitBuilder_byKitId +
 						'/' +
 						selectedKit?.[SewingKitItemParser.ID]
 					}

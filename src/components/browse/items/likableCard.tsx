@@ -4,7 +4,7 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import useKitsForBundle from '@/models/utils/db/useKitsForBundle';
+import useKitsInBundle from '@/models/utils/db/useKitsInBundle';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
@@ -27,7 +27,7 @@ const LikableCard: React.FC<Props> = ({
 	colors,
 	initialDisplayedKit,
 }) => {
-	const { data: allKitsInBundle, isLoading } = useKitsForBundle(
+	const { data: allKitsInBundle, isLoading } = useKitsInBundle(
 		bundle[ShopItemsBundleParser.ID]
 	);
 
