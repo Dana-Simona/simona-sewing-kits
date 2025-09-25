@@ -6,7 +6,12 @@ export const DESKTOP_WIDTH = 1920;
 
 const config = {
 	darkMode: ['class'],
-	content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
+	content: [
+		'./pages/**/*.{ts,tsx}',
+		'./components/**/*.{ts,tsx}',
+		'./app/**/*.{ts,tsx}',
+		'./src/**/*.{ts,tsx}',
+	],
 	prefix: '',
 	theme: {
 		screens: {
@@ -15,8 +20,8 @@ const config = {
 			pc: `${DESKTOP_WIDTH}px`,
 		},
 		fontFamily: {
-			main: ['"Julius Sans One"', 'sans-serif'],
-			secondary: ['"Judson"', 'serif'],
+			main: ['"Kalnia"', 'sans-serif'],
+			secondary: ['"Koulen"', 'serif'],
 		},
 		container: {
 			center: true,
@@ -27,15 +32,18 @@ const config = {
 		},
 		extend: {
 			colors: {
-				backgroundMain: '#F9F3EE',
-				primaryColor: '#9f0e35',
-				secondaryColor: '#f8d794',
+				backgroundMain: '#241010',
+				primaryColor: '#DD004D',
+				secondaryColor: '#82161F',
+				textColor: '#EFDBBF',
+
 				selectBlue: '#7B31F5',
 				selectSecondary: '#BD98FA',
 				unselected: '#9A8781',
 				blurPink: '#d8a3a3b3',
 				blurGray: '#373737b3',
 				outfitSelected: '#251e16c4',
+
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -103,7 +111,7 @@ const config = {
 				'122': '1.22',
 			},
 			dropShadow: {
-				'2xl-white': '0 0 35px rgba(255, 255, 255, 1)',
+				glow: '0 0 35px rgba(255, 255, 255, 0.7)',
 			},
 		},
 	},

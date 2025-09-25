@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Judson:ital,wght@0,400;0,700;1,400&family=Julius+Sans+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalnia:wght@100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalnia:wght@100..700&family=Koulen&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -38,40 +38,10 @@
 		--radius: 0.5rem;
 	}
 
-	.dark {
-		--background: 222.2 84% 4.9%;
-		--foreground: 210 40% 98%;
-
-		--card: 222.2 84% 4.9%;
-		--card-foreground: 210 40% 98%;
-
-		--popover: 222.2 84% 4.9%;
-		--popover-foreground: 210 40% 98%;
-
-		--primary: 210 40% 98%;
-		--primary-foreground: 222.2 47.4% 11.2%;
-
-		--secondary: 217.2 32.6% 17.5%;
-		--secondary-foreground: 210 40% 98%;
-
-		--muted: 217.2 32.6% 17.5%;
-		--muted-foreground: 215 20.2% 65.1%;
-
-		--accent: 217.2 32.6% 17.5%;
-		--accent-foreground: 210 40% 98%;
-
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 210 40% 98%;
-
-		--border: 217.2 32.6% 17.5%;
-		--input: 217.2 32.6% 17.5%;
-		--ring: 212.7 26.8% 83.9%;
-	}
-
 	.buttonHover {
 		@apply bg-primaryColor hover:brightness-90 hover:shadow-inner hover:-hue-rotate-15 transition-all;
 	}
-	
+
 	.colorSwatchHover {
 		@apply hover:scale-105 hover:shadow-lg transition-all hover:border-black;
 	}
@@ -109,43 +79,8 @@
 		@apply bg-[#745E44];
 	}
 
-
-	.gradient-black {
-		@apply bg-gradient-to-b from-[#6C6E4E] to-[#776753];
-	}
-	.gradient-white {
-		@apply bg-gradient-to-b from-[#ECEECE] to-[#F7E7D3] text-[#7F7979];
-	}
-	.gradient-red {
-		@apply bg-gradient-to-b from-[#D85C3B] to-[#EE4E46];
-	}
-	.gradient-orange {
-		@apply bg-gradient-to-b from-[#D8B15E] to-[#EEA369];
-	}
-	.gradient-yellow {
-		@apply bg-gradient-to-b from-[#D5DC7A] to-[#EBCE85];
-	}
-	.gradient-green {
-		@apply bg-gradient-to-b from-[#9ADC5D] to-[#B0CE68];
-	}
-	.gradient-blue {
-		@apply bg-gradient-to-b from-[#72749C] to-[#8866A7];
-	}
-	.gradient-purple {
-		@apply bg-gradient-to-b from-[#B26B78] to-[#C85D83];
-	}
-	.gradient-pink {
-		@apply bg-gradient-to-b from-[#D89784] to-[#EE898F];
-	}
-	.gradient-brown {
-		@apply bg-gradient-to-b from-[#8E6837] to-[#A45A42];
-	}
-
 	.card {
 		@apply w-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
-	}
-	.card-gradient{
-		@apply bg-gradient-to-b from-[#e8e7c5] to-[#f3e0ca] rounded-2xl
 	}
 }
 
