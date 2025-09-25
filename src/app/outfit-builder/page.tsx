@@ -1,46 +1,15 @@
-'use client';
 import PcHeader from '@/commons/header/pcHeader/pcHeader';
 import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
-import BuilderModel from '@/components/outfitBuilder/builderModel/builderModel';
-import BuilderLayers from '@/components/outfitBuilder/builderLayers/builderLayers';
-import BuilderCatalog from '@/components/outfitBuilder/builderCatalog/builderCatalog';
-import {
-	ResizableHandle,
-	ResizablePanelGroup,
-} from '@/components/ui/resizable';
-import useOutfitBuilder from './useOutfitBuilder';
+import OutfitBuilder from '@/components/outfitBuilder/outfitBuilder';
 
-const OutfitBuilder: React.FC = () => {
-	const { activeLayer, setActiveLayer, layers, setLayers } =
-		useOutfitBuilder();
-
+const OutfitBuilderPage: React.FC = () => {
 	return (
 		<div className='flex flex-col h-[90vh]'>
 			<PcHeader />
-			<ResizablePanelGroup direction='horizontal'>
-				<BuilderLayers
-					activeLayer={activeLayer}
-					setActiveLayer={setActiveLayer}
-					layers={layers}
-					setLayers={setLayers}
-				/>
-				<ResizableHandle withHandle />
-				<BuilderModel
-					setLayers={setLayers}
-					layers={layers}
-					activeLayer={activeLayer}
-					setActiveLayer={setActiveLayer}
-				/>
-				<ResizableHandle withHandle />
-				<BuilderCatalog
-					activeLayer={activeLayer}
-					setActiveLayer={setActiveLayer}
-					setLayers={setLayers}
-				/>
-			</ResizablePanelGroup>
+			<OutfitBuilder />
 			<PhoneFooter />
 		</div>
 	);
 };
 
-export default OutfitBuilder;
+export default OutfitBuilderPage;

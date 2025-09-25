@@ -28,6 +28,15 @@ const Login: React.FC = () => {
 			email: 'Admin@Admin.com',
 			password: 'Admin',
 		});
+		const adminUser: User = {
+			email: 'Admin@Admin.com',
+			favorites: [],
+			id: 'Admin',
+			name: 'Admin',
+			owned_items: [],
+			owned_tools: [],
+		};
+		localStorage.setItem('User', JSON.stringify(adminUser));
 	};
 
 	const onLogin = async (data: LoginInformation) => {

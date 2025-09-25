@@ -13,12 +13,14 @@ import {
 	OutfitVariations,
 	OutfitVariationsParser,
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
+import useManualGetData from '@/models/utils/db/useManualGetData';
 
 interface Props {
 	kit: SewingKitItem;
 	activeLayer: Layer | undefined;
 	setActiveLayer: Dispatch<SetStateAction<Layer | undefined>>;
 	setLayers: Dispatch<SetStateAction<Layer[]>>;
+	onClick?: () => void;
 }
 
 const CatalogItem: React.FC<Props> = ({
@@ -26,43 +28,47 @@ const CatalogItem: React.FC<Props> = ({
 	setActiveLayer,
 	activeLayer,
 	setLayers,
+	onClick,
 }) => {
-	const { data: outfitVariations } = useGetData<OutfitVariations>(
-		TableNames.OUTFIT_VARIATIONS,
-		{
+	const { getData } = useManualGetData<OutfitVariations>(
+		TableNames.OUTFIT_VARIATIONS
+	);
+
+	const handleClickItem = async () => {
+		const outfitVariations = await getData({
 			where: {
 				[OutfitVariationsParser.ITEM_ID]: kit[SewingKitItemParser.ID],
 			},
 			returnFields: [OutfitVariationsParser.ID],
-		}
-	);
+		});
 
-	const handleClickItem = () => {
 		!outfitVariations.length &&
 			console.log('DOES NOT HAVE A VARIATION RIGHT NOW');
 
-		if (!!outfitVariations.length) {
-			const updatedLayer: Layer | undefined = activeLayer && {
-				...activeLayer,
-				itemId: kit[SewingKitItemParser.ID],
-				variationId: outfitVariations[0][OutfitVariationsParser.ID],
-			};
+		const updatedLayer: Layer | undefined = activeLayer && {
+			...activeLayer,
+			itemId: kit[SewingKitItemParser.ID],
+			variationId:
+				outfitVariations[0]?.[OutfitVariationsParser.ID] || null,
+		};
 
-			setActiveLayer(updatedLayer);
+		setActiveLayer(updatedLayer);
 
-			setLayers((prev) =>
-				prev.map((layer) =>
-					layer.layerId === updatedLayer?.layerId
-						? updatedLayer
-						: layer
-				)
-			);
-		}
+		setLayers((prev) =>
+			prev.map((layer) =>
+				layer.layerId === updatedLayer?.layerId ? updatedLayer : layer
+			)
+		);
+		onClick && onClick();
 	};
 
 	return (
 		<img
-			className={cn('card', kit[SewingKitItemParser.ID] === activeLayer?.itemId && 'ring-4 shadow-lg')}
+			className={cn(
+				'card',
+				kit[SewingKitItemParser.ID] === activeLayer?.itemId &&
+					'ring-4 shadow-lg'
+			)}
 			src={kit[SewingKitItemParser.SRC]}
 			key={kit[SewingKitItemParser.ID]}
 			onClick={handleClickItem}

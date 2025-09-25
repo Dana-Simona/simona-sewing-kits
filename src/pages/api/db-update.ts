@@ -9,7 +9,23 @@ const pool = new Pool({
 	port: parseInt(process.env.NEXT_PUBLIC_DB_PORT || '5432', 10),
 });
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+interface ArrayUpdateOperations {
+	$append?: any | any[];
+}
+
+function isArrayOperation(obj: any): obj is ArrayUpdateOperations {
+	return (
+		typeof obj === 'object' &&
+		obj !== null &&
+		!Array.isArray(obj) &&
+		'$append' in obj
+	);
+}
+
+export default async function handler(
+	req: NextApiRequest,
+	res: NextApiResponse
+) {
 	if (req.method !== 'PUT') {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
@@ -17,41 +33,53 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	const { table, where, updateFields } = req.body;
 
 	if (!table || !updateFields || typeof updateFields !== 'object') {
-		return res.status(400).json({ error: 'Table name and update fields are required' });
+		return res
+			.status(400)
+			.json({ error: 'Table name and update fields are required' });
 	}
 
 	try {
-		// Build WHERE clause
 		const whereClause = Object.keys(where || {})
 			.map((key, index) => `${key} = $${index + 1}`)
 			.join(' AND ');
 		const whereValues = Object.values(where || {});
 
-		// Check if any updateField contains a function
-		const fieldsToFetch = Object.keys(updateFields).filter((field) => typeof updateFields[field] === 'function');
+		const fieldsToFetch = Object.keys(updateFields).filter(
+			(field) => typeof updateFields[field] === 'function'
+		);
 
 		let currentData: Record<string, any> = {};
 
 		if (fieldsToFetch.length > 0) {
-			// Fetch current values for fields that need function-based updates
-			const fetchQuery = `SELECT ${fieldsToFetch.join(', ')} FROM ${table} ${
-				whereClause ? `WHERE ${whereClause}` : ''
-			}`;
+			const fetchQuery = `SELECT ${fieldsToFetch.join(
+				', '
+			)} FROM ${table} ${whereClause ? `WHERE ${whereClause}` : ''}`;
 			const fetchResult = await pool.query(fetchQuery, whereValues);
 			if (fetchResult.rows.length > 0) {
 				currentData = fetchResult.rows[0];
 			}
 		}
 
-		// Build UPDATE clause
 		const updateClauses: string[] = [];
 		const updateValues: any[] = [];
-		let paramIndex = whereValues.length; // Offset for where values
+		let paramIndex = whereValues.length;
 
 		for (const [field, updateLogic] of Object.entries(updateFields)) {
+			if (
+				isArrayOperation(updateLogic) &&
+				updateLogic.$append !== undefined
+			) {
+				updateClauses.push(`${field} = ${field} || $${++paramIndex}`);
+				updateValues.push(
+					Array.isArray(updateLogic.$append)
+						? updateLogic.$append
+						: [updateLogic.$append]
+				);
+				continue;
+			}
+
 			if (typeof updateLogic === 'function') {
 				if (currentData[field] !== undefined) {
-					// Apply function to get new value
 					const newValue = updateLogic(currentData[field]);
 					updateClauses.push(`${field} = $${++paramIndex}`);
 					updateValues.push(newValue);
@@ -62,18 +90,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			}
 		}
 
-		// If there are no updates, return early
 		if (updateClauses.length === 0) {
-			return res.status(400).json({ error: 'No valid update fields provided' });
+			return res
+				.status(400)
+				.json({ error: 'No valid update fields provided' });
 		}
-		// Final Update Query
-		const query = `
-		UPDATE ${table}
-		SET ${updateClauses.join(', ')}
-		${whereClause ? `WHERE ${whereClause}` : ''}
-        `;
 
-		const result = await pool.query(query, [...whereValues, ...updateValues]);
+		const query = `
+      UPDATE ${table}
+      SET ${updateClauses.join(', ')}
+      ${whereClause ? `WHERE ${whereClause}` : ''}
+    `;
+
+		const result = await pool.query(query, [
+			...whereValues,
+			...updateValues,
+		]);
 		res.status(200).json({ updatedRows: result.rowCount });
 	} catch (error) {
 		console.error('Error updating data:', error);

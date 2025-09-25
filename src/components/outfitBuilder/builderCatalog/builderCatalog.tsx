@@ -1,8 +1,10 @@
 'use client';
-import { Dispatch, SetStateAction } from 'react';
+import { User } from 'next-auth';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import { Layer } from '@/models/interfaces/layer';
 import useGetData from '@/models/utils/db/useGetData';
+import { UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import { layerToGarmentTypeParser } from '@/models/enums/garmentTypes';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
@@ -16,6 +18,7 @@ import {
 
 import CatalogItem from './catalogItem';
 import { ResizablePanel } from '../../ui/resizable';
+import OutfitBuilderAdmin from '../outfitBuilderAdmin/outfitBuilderAdmin';
 
 interface Props {
 	activeLayer: Layer | undefined;
@@ -28,6 +31,11 @@ const BuilderCatalog: React.FC<Props> = ({
 	setActiveLayer,
 	setLayers,
 }) => {
+	const localUser = localStorage.getItem('User');
+	const parsedUser: User = localUser && JSON.parse(localUser);
+	const isAdmin = parsedUser?.[UsersParser.ID] === 'Admin';
+	const [isAdminMode, setIsAdminMode] = useState<boolean>(false);
+
 	const bundleWhereClause = {
 		[`${ShopItemsBundleParser.TAGS}->>'${ShopItemsBundleParser.TYPE}'`]:
 			layerToGarmentTypeParser(activeLayer?.category),
@@ -52,17 +60,27 @@ const BuilderCatalog: React.FC<Props> = ({
 			defaultSize={30}
 			minSize={20}
 		>
-			<div className='grid grid-cols-3 gap-3 mx-5 overflow-auto h-full'>
-				{kits.map((kit) => (
-					<CatalogItem
-						kit={kit}
-						activeLayer={activeLayer}
-						setActiveLayer={setActiveLayer}
-						key={kit[SewingKitItemParser.ID]}
-						setLayers={setLayers}
-					/>
-				))}
-			</div>
+			{isAdmin && isAdminMode ? (
+				<OutfitBuilderAdmin
+					setIsAdminMode={setIsAdminMode}
+					activeLayer={activeLayer}
+					setActiveLayer={setActiveLayer}
+					setLayers={setLayers}
+				/>
+			) : (
+				<div className='grid grid-cols-3 gap-3 mx-5 overflow-auto h-full'>
+					{kits.map((kit) => (
+						<CatalogItem
+							kit={kit}
+							activeLayer={activeLayer}
+							setActiveLayer={setActiveLayer}
+							key={kit[SewingKitItemParser.ID]}
+							setLayers={setLayers}
+							onClick={() => setIsAdminMode(true)}
+						/>
+					))}
+				</div>
+			)}
 		</ResizablePanel>
 	);
 };

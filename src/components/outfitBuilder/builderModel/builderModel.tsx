@@ -1,9 +1,9 @@
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useRef } from 'react';
 
 import { Layer } from '@/models/interfaces/layer';
 
 import { ResizablePanel } from '../../ui/resizable';
-import BuilderSlider from '../builderLayers/variationsSlider';
+import VariationsSlider from '../builderLayers/variationsSlider/variationsSlider';
 import ModelLayer from './modelLayer';
 
 interface Props {
@@ -19,23 +19,31 @@ const BuilderModel: React.FC<Props> = ({
 	setLayers,
 	setActiveLayer,
 }) => {
+	const containerRef = useRef(null);
 	return (
 		<ResizablePanel
 			defaultSize={40}
 			minSize={37}
 			className='flex justify-center items-center relative'
 		>
-			<img
-				src='/outfits/model.png'
-				className='h-full object-cover'
-			/>
-			{layers.map((layer) => (
-				<ModelLayer
-					layer={layer}
-					key={layer.layerId}
+			<div
+				className='relative h-full'
+				ref={containerRef}
+			>
+				<img
+					src='/outfits/model.png'
+					className='h-full object-cover'
 				/>
-			))}
-			<BuilderSlider
+				{layers.map((layer) => (
+					<ModelLayer
+						layer={layer}
+						isActive={layer.layerId === activeLayer?.layerId}
+						containerRef={containerRef}
+						key={layer.layerId}
+					/>
+				))}
+			</div>
+			<VariationsSlider
 				activeLayer={activeLayer}
 				setActiveLayer={setActiveLayer}
 				setLayers={setLayers}

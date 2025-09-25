@@ -1,7 +1,7 @@
-import OutfitBuilder from '../../page';
+import OutfitBuilderPage from '../../page';
 
 const OutfitPageVariant: React.FC = () => {
-	return <OutfitBuilder />;
+	return <OutfitBuilderPage />;
 };
 
 export default OutfitPageVariant;

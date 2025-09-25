@@ -54,7 +54,7 @@ const SaveOutfit: React.FC<Props> = ({ layers }) => {
 
 		if (!!filledLayers.length) {
 			const isOutfitBelongsToUser =
-				outfitFromUrl[0][OutfitParser.CREATOR_ID] === userId;
+				outfitFromUrl[0]?.[OutfitParser.CREATOR_ID] === userId;
 
 			const newOutfitLayers: OutfitLayer[] = filledLayers.map(
 				(layer) => ({

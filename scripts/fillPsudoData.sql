@@ -1078,368 +1078,50 @@ VALUES
     );
 
 --=============================================================================================
-INSERT INTO
-    outfit_variations (id, item_id, color, png_src, x, y)
+INSERT INTO outfit_variations (id, item_id, png_src, x, y, scale)
 VALUES
-    -- kit-1 (green)
-    (
-        'outfit-1-1',
-        'kit-1',
-        'green',
-        '/outfits/outfitVariations/1.png',
-        0,
-        0
-    ),
-    (
-        'outfit-1-2',
-        'kit-1',
-        'green',
-        '/outfits/outfitVariations/6.png',
-        0,
-        0
-    ),
-    -- kit-2 (white)
-    (
-        'outfit-2-1',
-        'kit-2',
-        'white',
-        '/outfits/outfitVariations/2.png',
-        0,
-        0
-    ),
-    (
-        'outfit-2-2',
-        'kit-2',
-        'white',
-        '/outfits/outfitVariations/3.png',
-        0,
-        0
-    ),
-    -- kit-3 (white) + special variations 3a, 3b
-    (
-        'outfit-3a-1',
-        'kit-3a',
-        'white',
-        '/outfits/outfitVariations/2.png',
-        0,
-        0
-    ),
-    (
-        'outfit-3a-2',
-        'kit-3a',
-        'white',
-        '/outfits/outfitVariations/3.png',
-        0,
-        0
-    ),
-    (
-        'outfit-3b-1',
-        'kit-3b',
-        'white',
-        '/outfits/outfitVariations/2.png',
-        0,
-        0
-    ),
-    (
-        'outfit-3b-2',
-        'kit-3b',
-        'white',
-        '/outfits/outfitVariations/3.png',
-        0,
-        0
-    ),
-    -- kit-4 (red)
-    (
-        'outfit-4-1',
-        'kit-4',
-        'red',
-        '/outfits/outfitVariations/4.png',
-        0,
-        0
-    ),
-    (
-        'outfit-4-2',
-        'kit-4',
-        'red',
-        '/outfits/outfitVariations/5.png',
-        0,
-        0
-    ),
-    -- kit-5 (red) + special variations 5a, 5b, 5c
-    (
-        'outfit-5a-1',
-        'kit-5',
-        'red',
-        '/outfits/outfitVariations/4.png',
-        0,
-        0
-    ),
-    (
-        'outfit-5a-2',
-        'kit-5',
-        'red',
-        '/outfits/outfitVariations/5.png',
-        0,
-        0
-    ),
-    (
-        'outfit-5b-1',
-        'kit-5b',
-        'red',
-        '/outfits/outfitVariations/4.png',
-        0,
-        0
-    ),
-    (
-        'outfit-5b-2',
-        'kit-5b',
-        'red',
-        '/outfits/outfitVariations/5.png',
-        0,
-        0
-    ),
-    -- kit-6 (green) + special variations 6a, 6b
-    (
-        'outfit-6a-1',
-        'kit-6a',
-        'green',
-        '/outfits/outfitVariations/1.png',
-        0,
-        0
-    ),
-    (
-        'outfit-6a-2',
-        'kit-6a',
-        'green',
-        '/outfits/outfitVariations/6.png',
-        0,
-        0
-    ),
-    (
-        'outfit-6b-1',
-        'kit-6b',
-        'green',
-        '/outfits/outfitVariations/1.png',
-        0,
-        0
-    ),
-    (
-        'outfit-6b-2',
-        'kit-6b',
-        'green',
-        '/outfits/outfitVariations/6.png',
-        0,
-        0
-    ),
-    -- kit-7 (black)
-    (
-        'outfit-7-1',
-        'kit-7',
-        'black',
-        '/outfits/outfitVariations/7.png',
-        0,
-        0
-    ),
-    (
-        'outfit-7-2',
-        'kit-7',
-        'black',
-        '/outfits/outfitVariations/8.png',
-        0,
-        0
-    ),
-    -- kit-8 (black)
-    (
-        'outfit-8-1',
-        'kit-8',
-        'black',
-        '/outfits/outfitVariations/7.png',
-        0,
-        0
-    ),
-    (
-        'outfit-8-2',
-        'kit-8',
-        'black',
-        '/outfits/outfitVariations/8.png',
-        0,
-        0
-    ),
-    -- kit-9 (yellow)
-    (
-        'outfit-9-1',
-        'kit-9',
-        'yellow',
-        '/outfits/outfitVariations/9.png',
-        0,
-        0
-    ),
-    -- kit-10 (orange)
-    (
-        'outfit-10-1',
-        'kit-10',
-        'orange',
-        '/outfits/outfitVariations/10.png',
-        0,
-        0
-    ),
-    -- kit-11 (pink) + special variations 11a, 11b
-    (
-        'outfit-11a-1',
-        'kit-11',
-        'pink',
-        '/outfits/outfitVariations/11.png',
-        0,
-        0
-    ),
-    (
-        'outfit-11b-1',
-        'kit-11',
-        'pink',
-        '/outfits/outfitVariations/11.png',
-        0,
-        0
-    ),
-    -- kit-12 (blue)
-    (
-        'outfit-12-1',
-        'kit-12',
-        'blue',
-        '/outfits/outfitVariations/12.png',
-        0,
-        0
-    ),
-    (
-        'outfit-12-2',
-        'kit-12',
-        'blue',
-        '/outfits/outfitVariations/13.png',
-        0,
-        0
-    ),
-    -- kit-13 (blue)
-    (
-        'outfit-13-1',
-        'kit-13',
-        'blue',
-        '/outfits/outfitVariations/12.png',
-        0,
-        0
-    ),
-    (
-        'outfit-13-2',
-        'kit-13',
-        'blue',
-        '/outfits/outfitVariations/13.png',
-        0,
-        0
-    ),
-    -- kit-14 to kit-28 (follow pattern based on color mapping)
-    -- kit-14 (green - following kit-1 pattern)
-    (
-        'outfit-14-1',
-        'kit-14',
-        'green',
-        '/outfits/outfitVariations/1.png',
-        0,
-        0
-    ),
-    (
-        'outfit-14-2',
-        'kit-14',
-        'green',
-        '/outfits/outfitVariations/6.png',
-        0,
-        0
-    ),
-    -- kit-15 (white - following kit-2 pattern)
-    (
-        'outfit-15-1',
-        'kit-15',
-        'white',
-        '/outfits/outfitVariations/2.png',
-        0,
-        0
-    ),
-    (
-        'outfit-15-2',
-        'kit-15',
-        'white',
-        '/outfits/outfitVariations/3.png',
-        0,
-        0
-    ),
-    -- Continue this pattern for kits 16-34...
-    -- kit-28 (special variations 28a, 28b) - need to determine color for kit-28
-    -- Assuming kit-28 follows white pattern based on typical numbering
-    (
-        'outfit-28b-1',
-        'kit-28',
-        'white',
-        '/outfits/outfitVariations/2.png',
-        0,
-        0
-    ),
-    (
-        'outfit-28b-2',
-        'kit-28',
-        'white',
-        '/outfits/outfitVariations/3.png',
-        0,
-        0
-    ),
-    -- kit-35 (special variation 35b) - need to determine color for kit-35
-    -- Assuming kit-35 follows blue pattern
-    (
-        'outfit-35-1',
-        'kit-35a',
-        'blue',
-        '/outfits/outfitVariations/12.png',
-        0,
-        0
-    ),
-    (
-        'outfit-35-2',
-        'kit-35a',
-        'blue',
-        '/outfits/outfitVariations/13.png',
-        0,
-        0
-    ),
-    (
-        'outfit-35b-1',
-        'kit-35b',
-        'blue',
-        '/outfits/outfitVariations/12.png',
-        0,
-        0
-    ),
-    (
-        'outfit-35b-2',
-        'kit-35b',
-        'blue',
-        '/outfits/outfitVariations/13.png',
-        0,
-        0
-    ),
-    -- kit-45 (special variations 45a, 45b) - need to determine color for kit-45
-    -- Assuming kit-45 follows orange pattern
-    (
-        'outfit-45a-1',
-        'kit-45a',
-        'orange',
-        '/outfits/outfitVariations/10.png',
-        0,
-        0
-    ),
-    (
-        'outfit-45b-1',
-        'kit-45b',
-        'orange',
-        '/outfits/outfitVariations/10.png',
-        0,
-        0
-    );
+('outfit-1-1', 'kit-1', '/outfits/outfitVariations/1.png', 0, 0, 1),
+('outfit-1-2', 'kit-1', '/outfits/outfitVariations/6.png', 0, 0, 1),
+('outfit-3a-1', 'kit-3a', '/outfits/outfitVariations/2.png', 0, 0, 1),
+('outfit-3a-2', 'kit-3a', '/outfits/outfitVariations/3.png', 0, 0, 1),
+('outfit-3b-1', 'kit-3b', '/outfits/outfitVariations/2.png', 0, 0, 1),
+('outfit-3b-2', 'kit-3b', '/outfits/outfitVariations/3.png', 0, 0, 1),
+('outfit-5a-1', 'kit-5', '/outfits/outfitVariations/4.png', 0, 0, 1),
+('outfit-5a-2', 'kit-5', '/outfits/outfitVariations/5.png', 0, 0, 1),
+('outfit-5b-1', 'kit-5b', '/outfits/outfitVariations/4.png', 0, 0, 1),
+('outfit-5b-2', 'kit-5b', '/outfits/outfitVariations/5.png', 0, 0, 1),
+('outfit-6a-1', 'kit-6a', '/outfits/outfitVariations/1.png', 0, 0, 1),
+('outfit-6a-2', 'kit-6a', '/outfits/outfitVariations/6.png', 0, 0, 1),
+('outfit-6b-1', 'kit-6b', '/outfits/outfitVariations/1.png', 0, 0, 1),
+('outfit-6b-2', 'kit-6b', '/outfits/outfitVariations/6.png', 0, 0, 1),
+('outfit-9-1', 'kit-9', '/outfits/outfitVariations/9.png', 0, 0, 1),
+('outfit-28b-1', 'kit-28', '/outfits/outfitVariations/2.png', 0, 0, 1),
+('outfit-28b-2', 'kit-28', '/outfits/outfitVariations/3.png', 0, 0, 1),
+('outfit-35-1', 'kit-35a', '/outfits/outfitVariations/12.png', 0, 0, 1),
+('outfit-35-2', 'kit-35a', '/outfits/outfitVariations/13.png', 0, 0, 1),
+('outfit-35b-1', 'kit-35b', '/outfits/outfitVariations/12.png', 0, 0, 1),
+('outfit-35b-2', 'kit-35b', '/outfits/outfitVariations/13.png', 0, 0, 1),
+('outfit-45a-1', 'kit-45a', '/outfits/outfitVariations/10.png', 0, 0, 1),
+('outfit-45b-1', 'kit-45b', '/outfits/outfitVariations/10.png', 0, 0, 1),
+('outfit-13-1', 'kit-13', '/outfits/outfitVariations/12.png', 104, 84, 0.75),
+('outfit-14-1', 'kit-14', '/outfits/outfitVariations/1.png', 104, 64, 1.05),
+('outfit-2-1', 'kit-2', '/outfits/outfitVariations/2.png', 104, 50, 1.1),
+('outfit-2-2', 'kit-2', '/outfits/outfitVariations/3.png', 104, 56, 1.1),
+('outfit-8-1', 'kit-8', '/outfits/outfitVariations/7.png', 102, 60, 1.05),
+('outfit-14-2', 'kit-14', '/outfits/outfitVariations/6.png', 104, 72, 1.1),
+('outfit-8-2', 'kit-8', '/outfits/outfitVariations/8.png', 102, 63, 1.05),
+('outfit-4-1', 'kit-4', '/outfits/outfitVariations/4.png', 108, 62, 1.05),
+('outfit-15-1', 'kit-15', '/outfits/outfitVariations/2.png', 106, 52, 1.05),
+('outfit-4-2', 'kit-4', '/outfits/outfitVariations/5.png', 100, 70, 1.1),
+('outfit-7-1', 'kit-7', '/outfits/outfitVariations/7.png', 106, 64, 1.05),
+('outfit-7-2', 'kit-7', '/outfits/outfitVariations/8.png', 102, 66, 1.05),
+('outfit-10-1', 'kit-10', '/outfits/outfitVariations/10.png', 106, 80, 1),
+('outfit-11a-1', 'kit-11', '/outfits/outfitVariations/11.png', 104, 78, 1),
+('outfit-11b-1', 'kit-11', '/outfits/outfitVariations/11.png', 102, 84, 1),
+('outfit-12-1', 'kit-12', '/outfits/outfitVariations/12.png', 102, 86, 0.75),
+('outfit-15-2', 'kit-15', '/outfits/outfitVariations/3.png', 102, 56, 1.1),
+('outfit-12-2', 'kit-12', '/outfits/outfitVariations/13.png', 102, 52, 1.05),
+('outfit-13-2', 'kit-13', '/outfits/outfitVariations/13.png', 102, 64, 1.1);
 
 insert into
     order_items (sewing_kit_id, color, size, tools, price)

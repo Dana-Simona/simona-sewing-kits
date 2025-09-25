@@ -96,10 +96,10 @@ drop table if exists outfit_variations cascade;
 create table outfit_variations (
     id text primary key,
     item_id text references sewing_kit_items(id),
-    color basic_colors not null,
     png_src text not null,
     x int not null,
-    y int not null
+    y int not null,
+    scale float not null
 );
 
 drop table if exists outfits cascade;
