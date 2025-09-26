@@ -7,8 +7,8 @@ interface Props {
 }
 const PCAction: React.FC<Props> = ({ title, href }) => {
 	return (
-		<Link href={href} className='flex flex-col'>
-			<div className='w-64 h-40 bg-gray-500 rounded-4xl'></div>
+		<Link href={href} className='flex flex-col h-full w-full gap-3'>
+			<div className='w-full h-full bg-gray-500 rounded-4xl'></div>
 			<Button>{title}</Button>
 		</Link>
 	);

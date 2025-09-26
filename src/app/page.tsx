@@ -1,27 +1,29 @@
-import Title from '@/components/home/title';
-import Login from '@/components/home/signs/login';
-import SignUp from '@/components/home/signs/signUp';
 import PhoneAction from '@/components/home/actions/phoneAction';
 import PCActions from '@/components/home/actions/pcActions/pcActions';
-import AnimatedBackground from '@/components/home/animatedBackground';
+import TitleBackground from '@/components/home/signs/title/titleBackground';
 
 const Home: React.FC = () => {
 	return (
-		<>
-			{/* <AnimatedBackground /> */}
-			<div className='flex flex-col justify-between h-screen'>
-				<div className='flex flex-col gap-16'>
-					<Title />
-					<div className='flex flex-col gap-5 px-10'>
-						<SignUp /> <Login />
-					</div>
+		<div
+			className='bg-backgroundMain p-5 pb-20 flex justify-center items-center w-full h-screen
+				overflow-hidden transition-all
+				tablet:pb-5'
+		>
+			<div className='bg-[#CA0034] w-full h-full rounded-5xl relative overflow-hidden'>
+				<TitleBackground />
+				<div className='absolute top-0 z-20 h-screen w-full flex justify-center'>
+					<img
+						src='/landingPage/model1.png'
+						className='h-full object-cover drop-shadow-[-5px_-5px_0px_rgba(255,255,255,1)]'
+					/>
 				</div>
-				<div>
-					<PCActions />
-					<PhoneAction />
-				</div>
+				<TitleBackground foreground />
 			</div>
-		</>
+			<div>
+				<PCActions />
+				<PhoneAction />
+			</div>
+		</div>
 	);
 };
 

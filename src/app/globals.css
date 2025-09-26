@@ -82,6 +82,28 @@
 	.card {
 		@apply w-full object-cover rounded-2xl aspect-[3/4] pc:rounded-3xl max-h-[85vh];
 	}
+	.text-outline-lite {
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+
+		-webkit-text-stroke-width: 1px;
+		-webkit-text-stroke-color: #ffffff;
+	}
+	.text-outline {
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+
+		-webkit-text-stroke-width: 2px;
+		-webkit-text-stroke-color: #ffffff;
+	}
+	.text-outline-glow {
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+
+		-webkit-text-stroke-width: 2px;
+		-webkit-text-stroke-color: #ffffff75;
+		filter: blur(2px);
+	}
 }
 
 @layer base {
