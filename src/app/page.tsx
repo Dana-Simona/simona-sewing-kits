@@ -10,7 +10,7 @@ const loggedUser = 'Guest';
 const Home: React.FC = () => {
 	return (
 		<div
-			className='bg-backgroundMain p-5 pb-20 flex justify-center items-center w-full h-screen
+			className='bg-background-main p-5 pb-20 flex justify-center items-center w-full h-screen
 				overflow-hidden transition-all
 				tablet:pb-5'
 		>

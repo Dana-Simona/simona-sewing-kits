@@ -50,7 +50,7 @@ const ViewGallery: React.FC<Props> = ({
 						className={cn(
 							'aspect-square object-cover rounded-lg',
 							src === shownImageSrc
-								? 'ring-4 ring-selectBlue shadow-lg shadow-selectBlue/20'
+								? 'ring-4 ring-select-blue shadow-lg shadow-select-blue/20'
 								: 'brightness-50'
 						)}
 						src={src}

@@ -43,7 +43,7 @@ const TitleBackground: React.FC<Props> = ({ foreground }) => {
 			className={cn(
 				'flex flex-col absolute top-0 left-0 font-main w-full text-[21vw]',
 				'leading-normal text-[#610B21] select-none',
-				'tablet:text-[15vw] tablet:leading-[15rem]',
+				'tablet:text-[15vw] tablet:leading-60',
 				foreground ? 'z-30 text-transparent' : 'z-10'
 			)}
 			variants={scrollVariants}

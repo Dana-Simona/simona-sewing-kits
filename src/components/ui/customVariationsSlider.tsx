@@ -62,7 +62,7 @@ const Slider = React.forwardRef<
 				step={calculatedStep}
 				{...props}
 			>
-				<SliderPrimitive.Track className='relative h-2 w-full grow overflow-hidden rounded-full bg-secondaryColor'>
+				<SliderPrimitive.Track className='relative h-2 w-full grow overflow-hidden rounded-full bg-secondary-color'>
 					{steps.length > 0 && (
 						<div className='absolute inset-0 flex items-center justify-between px-2'>
 							{steps.map((stepValue, index) => (
@@ -73,7 +73,7 @@ const Slider = React.forwardRef<
 											  stepValue
 											: stepValue
 									}
-									className='h-1 w-1 rounded-full bg-primaryColor'
+									className='h-1 w-1 rounded-full bg-primary-color'
 									style={{ marginLeft: index === 0 ? 0 : -2 }}
 								/>
 							))}
@@ -81,7 +81,7 @@ const Slider = React.forwardRef<
 					)}
 				</SliderPrimitive.Track>
 
-				<SliderPrimitive.Thumb className='block h-5 w-5 rounded-b-full rounded-tr-full rotate-45 border-2 border-primaryColor bg-background ring-offset-background transition-colors mt-12 focus-visible:outline-none focus-visible:bg-primaryColor focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50' />
+				<SliderPrimitive.Thumb className='block h-5 w-5 rounded-b-full rounded-tr-full rotate-45 border-2 border-primary-color bg-background ring-offset-background transition-colors mt-12 focus-visible:outline-hidden focus-visible:bg-primary-color focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50' />
 			</SliderPrimitive.Root>
 
 			{isAdmin && variations.length > 0 && (

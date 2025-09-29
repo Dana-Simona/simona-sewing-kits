@@ -32,7 +32,7 @@ const actions: HeaderActionType[] = [
 const PhoneHeader: React.FC = () => {
 	return (
 		<header
-			className='fixed bottom-0 z-50 w-full bg-backgroundMain py-3 flex justify-between px-6 rounded-t-3xl items-center shadow-md 
+			className='fixed bottom-0 z-50 w-full bg-background-main py-3 flex justify-between px-6 rounded-t-3xl items-center shadow-md 
 			tablet:justify-evenly
 			laptop:hidden
 		'

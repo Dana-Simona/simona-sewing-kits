@@ -24,7 +24,7 @@ const ViewTools: React.FC<Props> = ({
 	return (
 		<div
 			className='laptop:row-span-full laptop:order-1 laptop:col-span-3
-				laptop:row-start-1 laptop:bg-backgroundMain laptop:shadow-[-20px_-15px_33px_-22px_#0000002e] laptop:h-[85vh]
+				laptop:row-start-1 laptop:bg-background-main laptop:shadow-[-20px_-15px_33px_-22px_#0000002e] laptop:h-[85vh]
 				laptop:ml-10 laptop:overflow-auto'
 		>
 			<div className='flex flex-col justify-center items-center my-10 text-center'>

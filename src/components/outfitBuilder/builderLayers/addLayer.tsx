@@ -39,7 +39,7 @@ const AddLayer: React.FC<Props> = ({ setLayers, layers, setActiveLayer }) => {
 
 	return (
 		<Dialog>
-			<DialogTrigger className='bg-primaryColor rounded-full p-3 text-white w-fit'>
+			<DialogTrigger className='bg-primary-color rounded-full p-3 text-white w-fit'>
 				<Plus />
 			</DialogTrigger>
 			<DialogContent aria-describedby={undefined}>

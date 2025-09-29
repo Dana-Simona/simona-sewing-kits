@@ -17,7 +17,7 @@ const PhoneHeaderButton: React.FC<Props> = ({ action }) => {
 		<Link href={action.linkSrc} className='px-3 relative aspect-square flex justify-center items-center w-10'>
 			{action.linkSrc === pathName && (
 				<motion.div
-					className='absolute w-20 aspect-square bg-backgroundMain -z-1 rounded-full -left-5 mb-20 -top-11'
+					className='absolute w-20 aspect-square bg-background-main -z-1 rounded-full -left-5 mb-20 -top-11'
 					layoutId='chosenActionBg'
 				>
 					<div className='bg-[#FF6767] rounded-full absolute bottom-2 w-14 left-3 aspect-square' />

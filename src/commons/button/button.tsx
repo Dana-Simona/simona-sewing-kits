@@ -5,12 +5,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-	'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+	'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
 	{
 		variants: {
 			variant: {
-				default: 'bg-primaryColor rounded-full text-white',
-				secondary: 'bg-secondaryColor text-black hover:bg-selectSecondary hover:rounded-full rounded-full',
+				default: 'bg-primary-color rounded-full text-white',
+				secondary: 'bg-secondary-color text-black hover:bg-select-secondary hover:rounded-full rounded-full',
 			},
 			size: {
 				default: 'h-10 px-4 py-2',

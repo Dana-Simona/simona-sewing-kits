@@ -5,7 +5,7 @@ import HeaderActions from '../headerActions/headerActions';
 
 const PcHeader: React.FC = () => {
 	return (
-		<header className='hidden laptop:flex w-full justify-between mt-2 sticky top-0 bg-backgroundMain p-2 z-50'>
+		<header className='hidden laptop:flex w-full justify-between mt-2 sticky top-0 bg-background-main p-2 z-50'>
 			<div>
 				<Link href={'/'}>Logo</Link>
 				<div>menu</div>

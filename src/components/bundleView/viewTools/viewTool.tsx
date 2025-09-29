@@ -64,7 +64,7 @@ const ViewTool: React.FC<Props> = ({
 			<img
 				className={cn(
 					isSelected
-						? 'shadow-xl ring-4 ring-selectBlue shadow-selectBlue/30'
+						? 'shadow-xl ring-4 ring-select-blue shadow-select-blue/30'
 						: 'brightness-50 opacity-60',
 					'rounded-3xl aspect-square transition-all w-full tablet:rounded-5xl',
 					'laptop:rounded-3xl'

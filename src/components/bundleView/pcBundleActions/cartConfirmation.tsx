@@ -28,7 +28,7 @@ const CartConfirmation: React.FC<Props> = ({
 			aria-describedby={undefined}
 			className='bg-transparent border-0 h-5/6 overflow-auto'
 		>
-			<DialogTitle className='bg-primaryColor rounded-full text-white text-center flex justify-center items-center'>
+			<DialogTitle className='bg-primary-color rounded-full text-white text-center flex justify-center items-center'>
 				{addedToCart}
 			</DialogTitle>
 			<CheckoutItem

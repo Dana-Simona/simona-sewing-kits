@@ -10,7 +10,7 @@ const Banner: React.FC = () => {
 			/>
 			<div
 				className='absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-center 
-					text-textColor'
+					text-text-color'
 			>
 				<span className='text-[9vw] font-main drop-shadow-glow'>
 					{bannerTitle}

@@ -10,7 +10,7 @@ export const metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<html lang='en'>
-			<body className='bg-backgroundMain'>
+			<body className='bg-background-main'>
 				<QueryProvider>
 					<SessionProviderWrapper>{children}</SessionProviderWrapper>
 				</QueryProvider>

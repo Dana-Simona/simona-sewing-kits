@@ -70,7 +70,7 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 			<Dialog>
 				<DialogTrigger>
 					<div
-						className='laptop:hover:scale-10 bg-primaryColor p-2 px-4 rounded-full'
+						className='laptop:hover:scale-10 bg-primary-color p-2 px-4 rounded-full'
 						onClick={() => handleAddToCart(fullAddedToCart)}
 					>
 						{addToCart}

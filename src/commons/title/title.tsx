@@ -11,16 +11,16 @@ const TitleHighlight: React.FC<PropsWithChildren & Props> = ({
 }) => {
 	return (
 		<div className='relative'>
-			<div className={cn('w-full h-26 flex blur-sm', className)}>
-				<div className='w-10 bg-gradient-to-bl from-primaryColor from-10% via-backgroundMain' />
+			<div className={cn('w-full h-26 flex blur-xs', className)}>
+				<div className='w-10 bg-linear-to-bl from-primary-color from-10% via-background-main' />
 				<div className='w-full'>
-					<div className='w-full h-10 bg-primaryColor' />
-					<div className='w-full h-20 bg-gradient-to-b from-primaryColor' />
+					<div className='w-full h-10 bg-primary-color' />
+					<div className='w-full h-20 bg-linear-to-b from-primary-color' />
 				</div>
-				<div className='w-10 bg-gradient-to-br from-primaryColor from-10% via-backgroundMain' />
+				<div className='w-10 bg-linear-to-br from-primary-color from-10% via-background-main' />
 			</div>
 			<h3
-				className='font-main drop-shadow-glow text-textColor text-center text-4xl absolute 
+				className='font-main drop-shadow-glow text-text-color text-center text-4xl absolute 
                         bottom-11 mb-5 w-full'
 			>
 				{children}

@@ -22,14 +22,14 @@ const FavoriteGroups: React.FC = () => {
 
 	return (
 		<div>
-			<div className='bg-secondaryColor rounded-full flex justify-evenly items-center gap-10 p-2'>
+			<div className='bg-secondary-color rounded-full flex justify-evenly items-center gap-10 p-2'>
 				{Object.values(TabGroups).map((tab) => (
 					<Link
 						href={URL_favorite_prefix + tab}
 						className={cn(
 							'w-full text-center rounded-full p-4',
 							pathName === URL_favorite_prefix + tab &&
-								'bg-primaryColor'
+								'bg-primary-color'
 						)}
 						key={tab}
 					>

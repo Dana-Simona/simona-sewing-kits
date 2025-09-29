@@ -50,7 +50,7 @@ const Filters: React.FC<Props> = ({
 	return (
 		<Dialog>
 			<DialogTrigger className='sticky top-10 z-50'>
-				<span className='bg-primaryColor rounded-full p-5 px-10'>
+				<span className='bg-primary-color rounded-full p-5 px-10'>
 					{FILTER_BY}
 				</span>
 			</DialogTrigger>
