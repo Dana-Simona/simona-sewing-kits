@@ -101,8 +101,8 @@
 		color: transparent;
 
 		-webkit-text-stroke-width: 2px;
-		-webkit-text-stroke-color: #ffffff75;
-		filter: blur(2px);
+		-webkit-text-stroke-color: #ffffff;
+		filter: blur(3px);
 	}
 }
 

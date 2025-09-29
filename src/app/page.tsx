@@ -1,6 +1,11 @@
+import TVOverlay from '@/components/home/tvOverlay';
+import AnimatedModel from '@/components/home/animatedModel';
 import PhoneAction from '@/components/home/actions/phoneAction';
 import PCActions from '@/components/home/actions/pcActions/pcActions';
 import TitleBackground from '@/components/home/signs/title/titleBackground';
+
+const secondaryTitle = 'Sewing Kits';
+const loggedUser = 'Guest';
 
 const Home: React.FC = () => {
 	return (
@@ -11,17 +16,19 @@ const Home: React.FC = () => {
 		>
 			<div className='bg-[#CA0034] w-full h-full rounded-5xl relative overflow-hidden'>
 				<TitleBackground />
-				<div className='absolute top-0 z-20 h-screen w-full flex justify-center'>
-					<img
-						src='/landingPage/model1.png'
-						className='h-full object-cover drop-shadow-[-5px_-5px_0px_rgba(255,255,255,1)]'
-					/>
-				</div>
+				<AnimatedModel />
 				<TitleBackground foreground />
+				<span className='absolute top-32 -left-16 -rotate-90 z-40 text-5xl text-white font-secondary drop-shadow-glow select-none'>
+					{secondaryTitle}
+				</span>
+				<span className='absolute bottom-20 right-0 -rotate-90 z-40 text-5xl text-white font-secondary drop-shadow-glow select-none'>
+					{loggedUser}
+				</span>
+				<TVOverlay />
 			</div>
 			<div>
-				<PCActions />
 				<PhoneAction />
+				<PCActions />
 			</div>
 		</div>
 	);

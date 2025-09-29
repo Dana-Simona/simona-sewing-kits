@@ -1,4 +1,3 @@
-import { Button } from '@/commons/button/button';
 import Link from 'next/link';
 
 interface Props {
@@ -7,9 +6,13 @@ interface Props {
 }
 const PCAction: React.FC<Props> = ({ title, href }) => {
 	return (
-		<Link href={href} className='flex flex-col h-full w-full gap-3'>
-			<div className='w-full h-full bg-gray-500 rounded-4xl'></div>
-			<Button>{title}</Button>
+		<Link
+			href={href}
+			className='flex flex-col h-full w-full gap-3'
+		>
+			<div className='w-full h-full bg-gray-500 rounded-4xl flex justify-center items-center text-center'>
+				{title}
+			</div>
 		</Link>
 	);
 };

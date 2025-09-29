@@ -111,7 +111,7 @@ const config = {
 				'122': '1.22',
 			},
 			dropShadow: {
-				glow: '0 0 35px rgba(255, 255, 255, 0.7)',
+				glow: '0 0 5px rgba(255, 255, 255, 0.7)',
 			},
 		},
 	},

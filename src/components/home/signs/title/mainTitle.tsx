@@ -1,6 +1,32 @@
+'use client';
+import { motion, Variants } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const MAIN_TITLE = 'SIMONA';
+
+const neonSignAnimation: Variants = {
+	turnOnSign: {
+		color: [
+			'#610B21',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#fff',
+			'#610B21',
+		],
+		transition: { duration: 16, ease: 'linear' },
+	},
+	foreground: {
+		opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+		transition: { duration: 16, ease: 'linear' },
+	},
+};
 
 interface Props {
 	foreground?: boolean;
@@ -8,11 +34,13 @@ interface Props {
 
 const MainTitle: React.FC<Props> = ({ foreground }) => {
 	return (
-		<span
+		<motion.span
 			className={cn(
 				'text-white',
 				foreground && 'text-outline-lite tablet:text-outline relative'
 			)}
+			variants={neonSignAnimation}
+			animate={foreground ? 'foreground' : 'turnOnSign'}
 		>
 			{MAIN_TITLE}
 			{foreground && (
@@ -25,7 +53,7 @@ const MainTitle: React.FC<Props> = ({ foreground }) => {
 					{MAIN_TITLE}
 				</span>
 			)}
-		</span>
+		</motion.span>
 	);
 };
 
