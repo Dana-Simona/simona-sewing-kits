@@ -23,7 +23,9 @@ const Browse: React.FC = () => {
 		<div className='flex flex-col'>
 			<PcHeader />
 			<Banner />
-			<TitleHighlight className='my-10'>{title}</TitleHighlight>
+			<TitleHighlight className='-mt-20 mb-10 h-36'>
+				{title}
+			</TitleHighlight>
 			<Filters
 				isModest={isModest}
 				setIsModest={setIsModest}

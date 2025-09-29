@@ -3,7 +3,7 @@ const newCollection = 'New collection';
 
 const Banner: React.FC = () => {
 	return (
-		<div className='flex flex-col bg-black h-96 m-10 rounded-5xl overflow-hidden relative'>
+		<div className='flex flex-col bg-black m-10 rounded-5xl overflow-hidden relative aspect-[3/1] z-40'>
 			<img
 				src='/placeholders/banner.png'
 				className='brightness-75'
