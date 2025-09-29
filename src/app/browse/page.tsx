@@ -2,6 +2,7 @@
 import { useState } from 'react';
 
 import Banner from '@/components/browse/banner';
+import TitleHighlight from '@/commons/title/title';
 import { BasicColors } from '@/models/enums/colors';
 import Filters from '@/components/browse/filters/filters';
 import PcHeader from '@/commons/header/pcHeader/pcHeader';
@@ -9,6 +10,8 @@ import BrowseItems from '@/components/browse/browseItems';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
 import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
 import { GarmentStyles } from '@/models/enums/garmentStyles';
+
+const title = 'All sewing kits';
 
 const Browse: React.FC = () => {
 	const [types, setTypes] = useState<GarmentTypes[]>([]);
@@ -20,6 +23,7 @@ const Browse: React.FC = () => {
 		<div className='flex flex-col'>
 			<PcHeader />
 			<Banner />
+			<TitleHighlight className='my-10'>{title}</TitleHighlight>
 			<Filters
 				isModest={isModest}
 				setIsModest={setIsModest}

@@ -1,5 +1,24 @@
+const bannerTitle = 'Claim your power';
+const newCollection = 'New collection';
+
 const Banner: React.FC = () => {
-	return <div className='flex flex-col bg-gray-600 h-96 m-10 rounded-5xl'></div>;
+	return (
+		<div className='flex flex-col bg-black h-96 m-10 rounded-5xl overflow-hidden relative'>
+			<img
+				src='/placeholders/banner.png'
+				className='brightness-75'
+			/>
+			<div
+				className='absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-center 
+					text-textColor'
+			>
+				<span className='text-[9vw] font-main drop-shadow-glow'>
+					{bannerTitle}
+				</span>
+				<span className='text-5xl font-secondary'>{newCollection}</span>
+			</div>
+		</div>
+	);
 };
 
 export default Banner;

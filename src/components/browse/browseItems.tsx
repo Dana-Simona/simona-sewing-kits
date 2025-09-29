@@ -3,14 +3,14 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { BasicColors } from '@/models/enums/colors';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
-import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { GarmentStyles } from '@/models/enums/garmentStyles';
+import useInfiniteData from '@/models/utils/db/useInfiniteData';
 import { CustomInfiniteScroll } from '@/commons/infiniteScroll';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
-import useInfiniteData from '@/models/utils/db/useInfiniteData';
 
 interface Props {
 	isModest: boolean;
