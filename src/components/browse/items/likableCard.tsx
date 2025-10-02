@@ -67,7 +67,6 @@ const LikableCard: React.FC<Props> = ({
 											displayedKit={displayedKit}
 											setDisplayedKit={setDisplayedKit}
 										/>
-										{/* <CardPrice product={bundle} /> */}
 									</>
 								) : (
 									<></>

@@ -193,7 +193,7 @@ layer(base);
 	}
 
 	.card {
-		@apply w-full object-cover rounded-5xl aspect-3/4 pc:rounded-3xl max-h-[85vh];
+		@apply w-full object-cover rounded-5xl aspect-3/4 laptop:rounded-3xl pc:rounded-5xl max-h-[85vh];
 	}
 	.text-outline-lite {
 		-webkit-text-fill-color: transparent;

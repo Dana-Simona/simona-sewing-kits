@@ -30,7 +30,7 @@ const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
 
 	return (
 		<button
-			className='bg-primary-color rounded-full h-full mt-2 flex justify-center items-center aspect-square'
+			className='bg-primary-color rounded-full h-full mt-2 flex justify-center items-center aspect-square p-3'
 			onClick={handleLike}
 		>
 			<motion.div

@@ -15,6 +15,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '../../ui/dialog';
+import { ChevronRight } from 'lucide-react';
 
 const FILTER_BY = 'Filter by';
 const clearFilters = 'Clear all filters';
@@ -49,10 +50,12 @@ const Filters: React.FC<Props> = ({
 
 	return (
 		<Dialog>
-			<DialogTrigger className='sticky top-10 z-50'>
-				<span className='bg-primary-color rounded-full p-5 px-10'>
-					{FILTER_BY}
-				</span>
+			<DialogTrigger className='sticky top-30 z-50 w-full flex justify-end'>
+				<div className='bg-secondary-color font-secondary text-text-color rounded-full p-5 px-10 cursor-pointer
+					mr-[25%] w-52 -mb-32 h-fit flex justify-evenly items-center hover:drop-shadow-glow hover:scale-105 transition-all'>
+					<span className='w-full'>{FILTER_BY}</span>
+					<ChevronRight />
+				</div>
 			</DialogTrigger>
 			<DialogContent aria-describedby={undefined}>
 				<DialogTitle className='flex justify-between items-center'>

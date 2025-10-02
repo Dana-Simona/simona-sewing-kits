@@ -15,6 +15,7 @@ import {
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import { useCustomInfiniteScroll } from './useInfiniteScroll';
+import { cn } from '@/lib/utils';
 
 interface Props {
 	bundles: ShopItemsBundle[];
@@ -51,13 +52,13 @@ export const CustomInfiniteScroll = ({
 			loader={<p>Loading...</p>}
 		>
 			<div
-				className='flex flex-col gap-12 
-					tablet:grid tablet:grid-cols-2 tablet:gap-12 tablet:mx-10
-					laptop:grid laptop:grid-cols-3 laptop:gap-5 laptop:mx-24
-					pc:grid pc:grid-cols-3 pc:mx-52 pc:gap-10'
+				className='flex flex-col gap-12 mt-40
+					tablet:grid tablet:grid-cols-2 tablet:mx-10
+					laptop:gap-5 laptop:mx-24
+					pc:mx-52'
 			>
 				<>
-					{filteredBundles.map((bundle) => {
+					{filteredBundles.map((bundle, index) => {
 						const displayKitByFilter: SewingKitItem | undefined =
 							kitsByColor.find(
 								(kit) =>
@@ -67,12 +68,21 @@ export const CustomInfiniteScroll = ({
 						return (
 							<>
 								{isLikable ? (
-									<LikableCard
-										bundle={bundle}
-										colors
-										initialDisplayedKit={displayKitByFilter}
-										key={bundle.id}
-									/>
+									<div
+										className={cn(
+											index % 2 == 0 && '-mt-40',
+											'mx-5'
+										)}
+									>
+										<LikableCard
+											bundle={bundle}
+											colors
+											initialDisplayedKit={
+												displayKitByFilter
+											}
+											key={bundle.id}
+										/>
+									</div>
 								) : (
 									<Card
 										key={bundle[ShopItemsBundleParser.ID]}

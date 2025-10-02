@@ -34,11 +34,11 @@ const Card: React.FC<Props> = ({
 				src={shownSrc}
 				className='opacity-25 card w-full h-full shadow-2xl'
 			/>
-			<div className='absolute w-full flex flex-col justify-evenly items-center'>
+			<div className='absolute w-full flex flex-col justify-evenly items-center h-full'>
 				{titleComponent}
 				<Link
 					href={URL_bundlePagePrefix + bundleId}
-					className='w-[80%]'
+					className='w-[75%]'
 				>
 					<img
 						src={shownSrc}
