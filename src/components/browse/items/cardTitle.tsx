@@ -9,13 +9,14 @@ interface Props {
 
 const CardTitle: React.FC<Props> = ({ product }) => {
 	const title = product[ShopItemsBundleParser.TITLE];
+	const ellipsisTitle = title.slice(0, 15);
 	return (
 		<div
-			className='text-2xl mb-2
-	tablet:text-xl
-	pc:text-5xl'
+			className='text-2xl mb-2 font-main text-text-color whitespace-nowrap
+				tablet:text-2xl
+				pc:text-3xl'
 		>
-			{title}
+			{ellipsisTitle}...
 		</div>
 	);
 };

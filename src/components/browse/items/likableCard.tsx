@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
 
+import useKitsInBundle from '@/models/utils/db/useKitsInBundle';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import useKitsInBundle from '@/models/utils/db/useKitsInBundle';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import Card from './card';
-import CardPrice from './cardPrice';
 import CardTitle from './cardTitle';
 import LikeButton from './likeButton';
 import CardColors from './cardColors/cardColors';
@@ -47,27 +46,35 @@ const LikableCard: React.FC<Props> = ({
 				laptop:mb-5
 				pc:mb-20'
 				>
-					<CardTitle product={bundle} />
 					<div className='flex flex-col w-full justify-center items-center relative'>
 						<Card
 							bundleId={bundle[ShopItemsBundleParser.ID]}
 							displayedKit={displayedKit}
-						/>
-						<LikeButton
-							product={displayedKit}
-							productIdKey={SewingKitItemParser.ID}
+							titleComponent={
+								<div className='flex justify-between w-full items-center pl-10 pr-5'>
+									<CardTitle product={bundle} />
+									<LikeButton
+										product={displayedKit}
+										productIdKey={SewingKitItemParser.ID}
+									/>
+								</div>
+							}
+							footerComponent={
+								colors ? (
+									<>
+										<CardColors
+											allKitsInBundle={allKitsInBundle}
+											displayedKit={displayedKit}
+											setDisplayedKit={setDisplayedKit}
+										/>
+										{/* <CardPrice product={bundle} /> */}
+									</>
+								) : (
+									<></>
+								)
+							}
 						/>
 					</div>
-					{colors && (
-						<>
-							<CardColors
-								allKitsInBundle={allKitsInBundle}
-								displayedKit={displayedKit}
-								setDisplayedKit={setDisplayedKit}
-							/>
-							<CardPrice product={bundle} />
-						</>
-					)}
 				</div>
 			)}
 		</div>

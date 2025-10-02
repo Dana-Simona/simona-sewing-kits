@@ -11,14 +11,17 @@ import {
 interface Props {
 	bundleId: string;
 	displayedKit: SewingKitItem | string;
+	titleComponent?: React.ReactElement;
+	footerComponent?: React.ReactElement;
 	className?: string;
 }
 
-const Card: React.FC<PropsWithChildren & Props> = ({
+const Card: React.FC<Props> = ({
 	bundleId,
 	displayedKit,
 	className,
-	children,
+	footerComponent,
+	titleComponent,
 }) => {
 	const shownSrc =
 		typeof displayedKit === 'string'
@@ -26,16 +29,25 @@ const Card: React.FC<PropsWithChildren & Props> = ({
 			: displayedKit?.[SewingKitItemParser.SRC];
 
 	return (
-		<Link
-			href={URL_bundlePagePrefix + bundleId}
-			className='w-full'
-		>
+		<div className='w-full relative flex flex-col justify-center items-center overflow-hidden'>
 			<img
 				src={shownSrc}
-				className={cn('card', className)}
+				className='opacity-25 card w-full h-full shadow-2xl'
 			/>
-			{children}
-		</Link>
+			<div className='absolute w-full flex flex-col justify-evenly items-center'>
+				{titleComponent}
+				<Link
+					href={URL_bundlePagePrefix + bundleId}
+					className='w-[80%]'
+				>
+					<img
+						src={shownSrc}
+						className={cn('shadow-2xl card', className)}
+					/>
+				</Link>
+				{footerComponent}
+			</div>
+		</div>
 	);
 };
 

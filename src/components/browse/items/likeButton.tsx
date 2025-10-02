@@ -1,5 +1,21 @@
 'use client';
+import { Heart } from 'lucide-react';
+import { motion, Variants } from 'framer-motion';
+
+import { cn } from '@/lib/utils';
+
 import useLikeButton from './useLikeButton';
+
+const heartVariants: Variants = {
+	liked: {
+		scale: 1.2,
+		color: '#ffffff',
+	},
+	unliked: {
+		scale: 1,
+		color: '#000000',
+	},
+};
 
 interface Props {
 	product: any;
@@ -14,12 +30,25 @@ const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
 
 	return (
 		<button
-			className={`size-12 rounded-full absolute top-0 left-0 shadow-2xl ${
-				isLiked ? 'bg-red-800' : 'bg-white'
-			}
-			pc:size-20`}
+			className='bg-primary-color rounded-full h-full mt-2 flex justify-center items-center aspect-square'
 			onClick={handleLike}
-		/>
+		>
+			<motion.div
+				animate={isLiked ? 'liked' : 'unliked'}
+				variants={heartVariants}
+				transition={{
+					duration: 0.3,
+					scale: {
+						type: 'spring',
+						stiffness: 300,
+					},
+				}}
+			>
+				<Heart
+					className={cn(isLiked ? 'fill-white' : 'fill-[#5b0a26]')}
+				/>
+			</motion.div>
+		</button>
 	);
 };
 

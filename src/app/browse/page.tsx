@@ -41,6 +41,7 @@ const Browse: React.FC = () => {
 				types={types}
 				styles={styles}
 				colors={colors}
+				isLikable
 			/>
 			<PhoneFooter />
 		</div>

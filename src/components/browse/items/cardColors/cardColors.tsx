@@ -19,7 +19,7 @@ const CardColors: React.FC<Props> = ({
 	setDisplayedKit,
 }) => {
 	return (
-		<div className='flex gap-5 w-full items-center justify-center mt-3 mb-2'>
+		<div className='flex gap-5 w-full items-center justify-center'>
 			{allKitsInBundle.map((kit) => (
 				<CardColor
 					kit={kit}
