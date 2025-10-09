@@ -66,7 +66,7 @@ export const CustomInfiniteScroll = ({
 									kit[SewingKitItemParser.BUNDLE_ID]
 							);
 						return (
-							<>
+							<div key={bundle[ShopItemsBundleParser.ID]}>
 								{isLikable ? (
 									<div
 										className={cn(
@@ -80,12 +80,10 @@ export const CustomInfiniteScroll = ({
 											initialDisplayedKit={
 												displayKitByFilter
 											}
-											key={bundle.id}
 										/>
 									</div>
 								) : (
 									<Card
-										key={bundle[ShopItemsBundleParser.ID]}
 										bundleId={
 											bundle[ShopItemsBundleParser.ID]
 										}
@@ -94,7 +92,7 @@ export const CustomInfiniteScroll = ({
 										}
 									/>
 								)}
-							</>
+							</div>
 						);
 					})}
 				</>

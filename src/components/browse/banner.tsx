@@ -15,10 +15,10 @@ const Banner: React.FC = () => {
 			>
 				<div className='flex flex-col text-[12vw] leading-15 font-main drop-shadow-glow tablet:hidden'>
 					{phoneTitleBreak.map((title) => (
-						<span>{title}</span>
+						<span key={title}>{title}</span>
 					))}
 				</div>
-				<span className='hidden tablet:flex leading-11 tablet:text-[9vw] font-main drop-shadow-glow'>
+				<span className='hidden tablet:flex leading-11 tablet:text-[9vw] font-main drop-shadow-glow pc:leading-28'>
 					{bannerTitle}
 				</span>
 				<span className='tablet:text-5xl font-secondary text-2xl'>
