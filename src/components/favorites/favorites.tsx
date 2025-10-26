@@ -1,17 +1,18 @@
 'use client';
 
 import useGetData from '@/models/utils/db/useGetData';
-import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
+import CustomCatalog from '@/commons/customCatalog/customCatalog';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
+import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
-import Favorite from './favorite';
 import NoFavoritesFound from './noFavoritesFound';
 import OutfitCard from '../exploreOutfits/outfitCard/outfitCard';
+import Favorite from './favorite';
 
 interface Props {
 	isOutfits?: boolean;
@@ -32,20 +33,42 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 			where: { [SewingKitItemParser.ID]: userFavorites },
 		});
 
+	const mappedFavKitIds = favoriteKits.map(
+		(kit) => kit[SewingKitItemParser.ID]
+	);
+
+	const mappedFavOutfitIds = favoriteOutfits.map(
+		(outfit) => outfit[OutfitParser.ID]
+	);
+
+	const renderKitCard = (kit: SewingKitItem): React.ReactElement => {
+		return <Favorite kit={kit} />;
+	};
+
+	const renderOutfitCard = (outfit: Outfit): React.ReactElement => {
+		return (
+			<OutfitCard
+				outfit={outfit}
+				key={outfit[OutfitParser.ID]}
+			/>
+		);
+	};
+
 	return (
 		<div>
 			{isOutfits ? (
 				isOutfitsLoading ? (
 					<span>outfits are loading</span>
 				) : (
-					<div className='grid grid-cols-2 gap-10'>
+					<div className='flex flex-col p-10 gap-10'>
 						{favoriteOutfits.length > 0 ? (
-							favoriteOutfits.map((outfit) => (
-								<OutfitCard
-									outfit={outfit}
-									key={outfit[OutfitParser.ID]}
-								/>
-							))
+							<CustomCatalog
+								fetchFromTable={TableNames.OUTFITS}
+								renderCard={renderOutfitCard}
+								whereClause={{
+									[OutfitParser.ID]: mappedFavOutfitIds,
+								}}
+							/>
 						) : (
 							<NoFavoritesFound isOutfitsTab />
 						)}
@@ -56,7 +79,13 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 			) : (
 				<div className='flex flex-col p-10 gap-10'>
 					{favoriteKits.length > 0 ? (
-						favoriteKits.map((kit) => <Favorite kit={kit} />)
+						<CustomCatalog
+							fetchFromTable={TableNames.SEWING_KIT_ITEMS}
+							renderCard={renderKitCard}
+							whereClause={{
+								[SewingKitItemParser.ID]: mappedFavKitIds,
+							}}
+						/>
 					) : (
 						<NoFavoritesFound />
 					)}

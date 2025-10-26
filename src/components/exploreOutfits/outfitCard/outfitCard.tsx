@@ -23,7 +23,10 @@ const OutfitCard: React.FC<Props> = ({ outfit }) => {
 		: URL_outfitBuilder;
 
 	return (
-		<div className='grid grid-cols-3 gap-3'>
+		<div
+			className='grid grid-cols-3 gap-3'
+			key={outfit[OutfitParser.ID]}
+		>
 			<Link
 				href={outfitUrl}
 				className='bg-gray-400 card flex justify-center items-center relative col-span-2'

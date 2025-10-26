@@ -5,7 +5,7 @@ import {
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
-import LikableCard from '../browse/items/likableCard';
+import BundleCard from '../browse/items/bundleCard';
 
 interface Props {
 	kit: SewingKitItem;
@@ -17,9 +17,9 @@ const Favorite: React.FC<Props> = ({ kit }) => {
 	return (
 		<div key={kit[SewingKitItemParser.ID]}>
 			{bundle ? (
-				<LikableCard
+				<BundleCard
 					bundle={bundle}
-					initialDisplayedKit={kit}
+					filterByKitId={[kit[SewingKitItemParser.ID]]}
 				/>
 			) : (
 				<span>Error - bundle not found</span>

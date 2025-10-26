@@ -34,17 +34,42 @@ const infiniteHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 			const conditions = Object.keys(where)
 				.map((key) => {
 					const value = where[key];
+
+					if (
+						typeof value === 'object' &&
+						value !== null &&
+						!Array.isArray(value)
+					) {
+						if (value.$overlap) {
+							params.push(value.$overlap);
+							return `${key} && $${paramIndex++}`;
+						} else if (value.$contains) {
+							params.push(value.$contains);
+							return `${key} @> $${paramIndex++}`;
+						} else if (value.$contained) {
+							params.push(value.$contained);
+							return `${key} <@ $${paramIndex++}`;
+						} else if (value.$length) {
+							params.push(value.$length);
+							return `array_length(${key}, 1) = $${paramIndex++}`;
+						} else if (value.$empty) {
+							return `${key} = '{}'`;
+						} else if (value.$not !== undefined) {
+							params.push(value.$not);
+							return `${key} <> $${paramIndex++}`;
+						}
+
+						params.push(value);
+						return `${key} = $${paramIndex++}`;
+					}
+
 					if (Array.isArray(value)) {
 						params.push(value);
-						const condition = `${key} = ANY($${paramIndex})`;
-						paramIndex++;
-						return condition;
-					} else {
-						params.push(value);
-						const condition = `${key} = $${paramIndex}`;
-						paramIndex++;
-						return condition;
+						return `${key} = ANY($${paramIndex++})`;
 					}
+
+					params.push(value);
+					return `${key} = $${paramIndex++}`;
 				})
 				.join(' AND ');
 
@@ -53,6 +78,9 @@ const infiniteHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 		const offset = page * pageSize;
 		const limit = pageSize;
+
+		const limitParamIndex = paramIndex;
+		const offsetParamIndex = paramIndex + 1;
 
 		const countQuery = `SELECT COUNT(*) FROM ${table} ${whereClause}`;
 		const countResult = await pool.query(countQuery, params);
@@ -63,7 +91,7 @@ const infiniteHandler = async (req: NextApiRequest, res: NextApiResponse) => {
             FROM ${table} 
             ${whereClause}
             ORDER BY id ASC 
-            LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
+            LIMIT $${limitParamIndex} OFFSET $${offsetParamIndex}
     `;
 
 		const dataParams = [...params, limit, offset];

@@ -1,5 +1,8 @@
+import { intersection } from 'lodash';
 import { useEffect, useState } from 'react';
 
+import { BasicColors } from '@/models/enums/colors';
+import { GarmentStyles } from '@/models/enums/garmentStyles';
 import useKitsInBundle from '@/models/utils/db/useKitsInBundle';
 import {
 	SewingKitItem,
@@ -18,16 +21,40 @@ import CardColors from './cardColors/cardColors';
 interface Props {
 	bundle: ShopItemsBundle;
 	colors?: boolean;
-	initialDisplayedKit?: SewingKitItem;
+	filterByColors?: BasicColors[];
+	filterByStyles?: GarmentStyles[];
+	filterByKitId?: string[];
 }
 
-const LikableCard: React.FC<Props> = ({
+const BundleCard: React.FC<Props> = ({
 	bundle,
-	colors,
-	initialDisplayedKit,
+	filterByColors,
+	filterByStyles,
+	filterByKitId,
 }) => {
 	const { data: allKitsInBundle, isLoading } = useKitsInBundle(
 		bundle[ShopItemsBundleParser.ID]
+	);
+
+	const bundleColors = allKitsInBundle.map(
+		(kit) => kit[SewingKitItemParser.COLOR]
+	);
+	const bundleStyles = allKitsInBundle.map(
+		(kit) => kit[SewingKitItemParser.STYLE_TAGS]
+	);
+	const bundleKitIds = allKitsInBundle.map(
+		(kit) => kit[SewingKitItemParser.ID]
+	);
+
+	const availableColors = intersection(filterByColors, bundleColors);
+	const availableStyles = intersection(filterByStyles, bundleStyles);
+	const availableIds = intersection(filterByKitId, bundleKitIds);
+
+	const initialDisplayedKit = allKitsInBundle.find(
+		(kit) =>
+			kit[SewingKitItemParser.ID] === availableIds[0] ||
+			kit[SewingKitItemParser.COLOR] === availableColors[0] ||
+			kit[SewingKitItemParser.STYLE_TAGS] === availableStyles[0]
 	);
 
 	const [displayedKit, setDisplayedKit] = useState<SewingKitItem>(
@@ -36,22 +63,25 @@ const LikableCard: React.FC<Props> = ({
 
 	useEffect(() => {
 		setDisplayedKit(() => initialDisplayedKit || allKitsInBundle[0]);
-	}, [allKitsInBundle]);
+	}, [allKitsInBundle, initialDisplayedKit]);
 
 	return (
 		<div>
 			{displayedKit && !isLoading && (
 				<div
 					className='flex flex-col justify-center items-center
-				laptop:mb-5
-				pc:mb-20'
+						laptop:mb-5
+						pc:mb-20'
 				>
 					<div className='flex flex-col w-full justify-center items-center relative'>
 						<Card
 							bundleId={bundle[ShopItemsBundleParser.ID]}
 							displayedKit={displayedKit}
 							titleComponent={
-								<div className='flex justify-between w-full items-center pl-10 pr-5'>
+								<div
+									className='flex justify-between w-full items-center pl-10
+										pr-5'
+								>
 									<CardTitle product={bundle} />
 									<LikeButton
 										product={displayedKit}
@@ -60,17 +90,11 @@ const LikableCard: React.FC<Props> = ({
 								</div>
 							}
 							footerComponent={
-								colors ? (
-									<>
-										<CardColors
-											allKitsInBundle={allKitsInBundle}
-											displayedKit={displayedKit}
-											setDisplayedKit={setDisplayedKit}
-										/>
-									</>
-								) : (
-									<></>
-								)
+								<CardColors
+									allKitsInBundle={allKitsInBundle}
+									displayedKit={displayedKit}
+									setDisplayedKit={setDisplayedKit}
+								/>
 							}
 						/>
 					</div>
@@ -80,4 +104,4 @@ const LikableCard: React.FC<Props> = ({
 	);
 };
 
-export default LikableCard;
+export default BundleCard;

@@ -54,6 +54,9 @@ const getHandler = async (req: NextApiRequest, res: NextApiResponse) => {
 							return `array_length(${key}, 1) = $${paramIndex++}`;
 						} else if (value.$empty) {
 							return `${key} = '{}'`;
+						} else if (value.$not !== undefined) {
+							params.push(value.$not);
+							return `${key} <> $${paramIndex++}`;
 						}
 						params.push(value);
 						return `${key} = $${paramIndex++}`;
