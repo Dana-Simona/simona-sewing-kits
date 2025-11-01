@@ -2,7 +2,7 @@
 
 import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
-import ViewColors from './viewColors';
+// import ViewColors from './viewColors';
 import ViewGallery from './viewGallery';
 import ViewPicture from './viewPicture';
 import ViewSize from './viewSize/viewSize';
@@ -10,6 +10,11 @@ import useBundleView from './useBundleView';
 import ViewTools from './viewTools/viewTools';
 import ViewOutfitInspo from './viewOutfitInspo';
 import PcBundleActions from './pcBundleActions/pcBundleActions';
+import ViewTitle from './viewTitle';
+import ViewBackground from './viewBackground';
+import ViewItem from './viewItem/viewItem';
+import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { SetStateAction } from 'react';
 
 const BundleView: React.FC = () => {
 	const {
@@ -35,31 +40,25 @@ const BundleView: React.FC = () => {
 				<p>loading...</p>
 			) : (
 				bundle && (
-					<div className='mb-32'>
-						<div
-							className='mb-20
-                        laptop:grid laptop:grid-cols-12 laptop:grid-rows-8 
-                        laptop:ml-10'
-						>
-							<h2
-								className='w-full flex justify-center text-3xl mt-10
-                            bg-secondary-color rounded-full font-main pt-2
-                            laptop:col-start-1 laptop:col-end-10 
-                            laptop:row-start-1 laptop:row-span-1
-                            laptop:h-full laptop:mt-0 laptop:items-center'
-							>
-								{bundle[ShopItemsBundleParser.TITLE]}
-							</h2>
+					<div className='mb-32 items-center justify-center overflow-hidden'>
+						<ViewBackground shownImageSrc={shownImageSrc} />
+						<ViewItem
+							bundle={bundle}
+							shownImageSrc={shownImageSrc}
+							setShownImageSrc={setShownImageSrc}
+							kits={kits}
+							selectedKit={selectedKit}
+							setSelectedKit={setSelectedKit}
+						/>
+						{/* <div className='mb-20'>
+							<ViewTitle
+								title={bundle[ShopItemsBundleParser.TITLE]}
+							/>
 							<div
 								className='grid grid-cols-4 gap-5 m-5
-                            justify-center items-center aspect-4/3
-                            laptop:col-span-5 laptop:mx-0
-                            laptop:row-start-2 laptop:row-span-full'
+                            justify-center items-center aspect-4/3'
 							>
-								<ViewPicture
-									bundle={bundle}
-									shownImageSrc={shownImageSrc}
-								/>
+								<ViewPicture shownImageSrc={shownImageSrc} />
 								<ViewGallery
 									bundle={bundle}
 									kits={kits}
@@ -67,34 +66,25 @@ const BundleView: React.FC = () => {
 									shownImageSrc={shownImageSrc}
 								/>
 							</div>
-							<div
-								className='flex flex-col mx-10 gap-5 -mt-5
-                            laptop:contents'
-							>
+							<div className='flex flex-col mx-10 gap-5 -mt-5'>
 								<ViewColors
 									kits={kits}
 									selectedKit={selectedKit}
 									setSelectedKit={setSelectedKit}
 									setShownImageSrc={setShownImageSrc}
 								/>
-								<div
-									className='contents laptop:flex laptop:flex-col laptop:col-span-3
-                                laptop:row-start-2 laptop:row-span-4 laptop:mx-5 laptop:mt-8
-                                laptop:justify-between'
-								>
-									<ViewSize
-										bundle={bundle}
-										setSelectedSize={setSelectedSize}
-									/>
-									<PcBundleActions
-										calculatedPrice={calcPrice}
-										bundle={bundle}
-										selectedKit={selectedKit}
-										selectedSize={selectedSize}
-										selectedTools={selectedTools}
-										className='laptop:flex hidden'
-									/>
-								</div>
+								<ViewSize
+									bundle={bundle}
+									setSelectedSize={setSelectedSize}
+								/>
+								<PcBundleActions
+									calculatedPrice={calcPrice}
+									bundle={bundle}
+									selectedKit={selectedKit}
+									selectedSize={selectedSize}
+									selectedTools={selectedTools}
+									className='laptop:flex hidden'
+								/>
 								<ViewTools
 									selectedTools={selectedTools}
 									setSelectedTools={setSelectedTools}
@@ -102,8 +92,11 @@ const BundleView: React.FC = () => {
 									tools={tools}
 								/>
 							</div>
-						</div>
-						<ViewOutfitInspo bundle={bundle} selectedKit={selectedKit}/>
+						</div> */}
+						{/* <ViewOutfitInspo
+							bundle={bundle}
+							selectedKit={selectedKit}
+						/> */}
 					</div>
 				)
 			)}

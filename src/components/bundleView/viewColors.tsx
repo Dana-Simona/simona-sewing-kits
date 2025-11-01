@@ -1,14 +1,16 @@
 'use client';
-import { Dispatch, SetStateAction } from 'react';
+import { isEqual } from 'lodash';
+import { Dispatch, PropsWithChildren, SetStateAction } from 'react';
 
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import CardColor from '../browse/items/cardColors/cardColor';
-import { isEqual } from 'lodash';
+import CircledItems from '@/commons/circledItems/circledItems';
+import { cn } from '@/lib/utils';
+import DecorativeSpinningCircles from './decorativeSpinningCircles';
 
 interface Props {
 	kits: SewingKitItem[];
@@ -17,31 +19,39 @@ interface Props {
 	setSelectedKit: Dispatch<SetStateAction<SewingKitItem>>;
 }
 
-const ViewColors: React.FC<Props> = ({
+const ViewColors: React.FC<Props & PropsWithChildren> = ({
+	children,
 	kits,
 	setShownImageSrc,
 	selectedKit,
 	setSelectedKit,
 }) => {
+	const colorElement = (kit: SewingKitItem) => {
+		return (
+			<CardColor
+				key={kit[SewingKitItemParser.ID]}
+				isSelected={isEqual(selectedKit, kit)}
+				kit={kit}
+				setDisplayedKit={setSelectedKit}
+				onClick={() => setShownImageSrc(kit[SewingKitItemParser.SRC])}
+			/>
+		);
+	};
+
 	return (
-		<div
-			className='flex gap-5 items-center
-				laptop:flex-col laptop:col-span-1 
-				laptop:row-start-2 laptop:row-span-full laptop:py-10 laptop:mt-14
-				laptop:bg-gray-400 laptop:h-fit laptop:rounded-r-5xl laptop:justify-center
-				laptop:mr-5'
-		>
-			{kits.map((kit) => (
-				<CardColor
-					isSelected={isEqual(selectedKit, kit)}
-					kit={kit}
-					setDisplayedKit={setSelectedKit}
-					onClick={() =>
-						setShownImageSrc(kit[SewingKitItemParser.SRC])
-					}
-					key={kit[SewingKitItemParser.ID]}
+		<div className='flex w-[90vw] h-[60vh] justify-center items-center relative '>
+			<DecorativeSpinningCircles />
+			<div className='w-8/10 absolute left-0 top-0'>{children}</div>
+			<div className='w-8/10 absolute right-0 h-full justify-center items-center flex'>
+				<CircledItems
+					items={kits}
+					element={colorElement}
+					radius={'300%'}
+					startDegree={-20}
+					endDegree={58}
+					containerClassName='absolute'
 				/>
-			))}
+			</div>
 		</div>
 	);
 };

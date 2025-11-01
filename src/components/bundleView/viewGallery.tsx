@@ -36,28 +36,30 @@ const ViewGallery: React.FC<Props> = ({
 	}, [kits]);
 
 	return (
-		<div
-			className='col-span-1 p-4 ring-slate-600 ring-1
-            		rounded-xl overflow-y-auto min-h-0 flex flex-col gap-3 
-					flex-1 h-full laptop:order-1'
-		>
-			{srcs.map((src) => (
-				<button
-					onClick={() => setShownImageSrc(src)}
-					key={src}
-				>
-					<img
-						className={cn(
-							'aspect-square object-cover rounded-lg',
-							src === shownImageSrc
-								? 'ring-4 ring-select-blue shadow-lg shadow-select-blue/20'
-								: 'brightness-50'
-						)}
-						src={src}
+		<div className='p-2 ring-2 ring-primary-color/50 rounded-3xl'>
+			<div
+				className='p-3 ring-primary-color/80 ring-2
+			rounded-2xl overflow-y-auto min-h-0 flex flex-1 w-full gap-3'
+			>
+				{srcs.map((src) => (
+					<button
+						className='aspect-square h-full w-full'
+						onClick={() => setShownImageSrc(src)}
 						key={src}
-					/>
-				</button>
-			))}
+					>
+						<img
+							className={cn(
+								'aspect-square object-cover rounded-xl transition-all',
+								src === shownImageSrc
+									? 'ring-2 ring-white shadow-lg drop-shadow-glow scale-105'
+									: 'brightness-50'
+							)}
+							src={src}
+							key={src}
+						/>
+					</button>
+				))}
+			</div>
 		</div>
 	);
 };

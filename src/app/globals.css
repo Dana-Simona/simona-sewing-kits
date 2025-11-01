@@ -156,16 +156,16 @@ layer(base);
 	}
 
 	.colorSwatchHover {
-		@apply hover:scale-105 hover:shadow-lg transition-all hover:border-black;
+		@apply hover:scale-110 transition-all;
 	}
 	.colorSwatchSelected {
-		@apply ring-3 ring-select-secondary shadow-inner border-[#747474] border;
+		@apply ring-2 ring-white drop-shadow-glow border-[#b4b4b4] border;
 	}
 	.colorSwatch-black {
-		@apply bg-[#353535];
+		@apply bg-[#353535] ring-1 ring-gray-400;
 	}
 	.colorSwatch-white {
-		@apply bg-white ring-1;
+		@apply bg-white;
 	}
 	.colorSwatch-red {
 		@apply bg-[#F60000];

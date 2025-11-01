@@ -1,11 +1,11 @@
 import { Dispatch, SetStateAction } from 'react';
 
+import { cn } from '@/lib/utils';
+import { ParseColorSwatchToClass } from '@/models/enums/colors';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import { cn } from '@/lib/utils';
-import { ParseColorSwatchToClass } from '@/models/enums/colors';
 
 interface Props {
 	kit: SewingKitItem;
@@ -28,8 +28,8 @@ const CardColor: React.FC<Props> = ({
 	return (
 		<button
 			className={cn(
-				`${ParseColorSwatchToClass[kit.color]}`,
-				'size-10 rounded-full colorSwatchHover aspect-square pc:size-12',
+				ParseColorSwatchToClass[kit.color],
+				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12',
 				isSelected && 'colorSwatchSelected'
 			)}
 			style={{
