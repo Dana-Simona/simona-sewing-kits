@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import PcHeader from '@/commons/header/pcHeader/pcHeader';
 import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
 import { URL_outfitBuilder } from '@/models/utils/urlPaths';

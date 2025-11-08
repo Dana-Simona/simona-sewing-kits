@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { useUploadImage } from '@/models/utils/imageCloud/useUploadImage';
 
 import { Label } from '../ui/label';

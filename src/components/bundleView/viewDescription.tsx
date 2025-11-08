@@ -1,12 +1,13 @@
-import { ShopItemsBundle, ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
-
 interface Props {
-	bundle: ShopItemsBundle;
+	description: string;
 }
 
-const ViewDescription: React.FC<Props> = ({bundle}) => {
-    // const description = bundle[ShopItemsBundleParser.]
-	return <div>Description</div>;
+const ViewDescription: React.FC<Props> = ({ description }) => {
+	return (
+		<div className='text-text-color font-secondary text-center text-2xl'>
+			{description}
+		</div>
+	);
 };
 
 export default ViewDescription;

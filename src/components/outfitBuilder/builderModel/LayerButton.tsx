@@ -6,7 +6,7 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { cn } from '@/lib/utils';
 import { Layer } from '@/models/interfaces/layer';
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 
 interface Props {
 	layer: Layer;

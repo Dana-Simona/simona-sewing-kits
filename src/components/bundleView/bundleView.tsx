@@ -15,6 +15,9 @@ import ViewBackground from './viewBackground';
 import ViewItem from './viewItem/viewItem';
 import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import { SetStateAction } from 'react';
+import ViewDescription from './viewDescription';
+import ViewColors from './viewColors';
+import ViewPrice from './viewPrice';
 
 const BundleView: React.FC = () => {
 	const {
@@ -50,49 +53,39 @@ const BundleView: React.FC = () => {
 							selectedKit={selectedKit}
 							setSelectedKit={setSelectedKit}
 						/>
-						{/* <div className='mb-20'>
-							<ViewTitle
-								title={bundle[ShopItemsBundleParser.TITLE]}
+						<div className='m-20 flex flex-col gap-5'>
+							<ViewDescription
+								description={
+									bundle[ShopItemsBundleParser.DESCRIPTION]
+								}
 							/>
-							<div
-								className='grid grid-cols-4 gap-5 m-5
-                            justify-center items-center aspect-4/3'
-							>
-								<ViewPicture shownImageSrc={shownImageSrc} />
-								<ViewGallery
-									bundle={bundle}
-									kits={kits}
-									setShownImageSrc={setShownImageSrc}
-									shownImageSrc={shownImageSrc}
-								/>
-							</div>
-							<div className='flex flex-col mx-10 gap-5 -mt-5'>
-								<ViewColors
-									kits={kits}
-									selectedKit={selectedKit}
-									setSelectedKit={setSelectedKit}
-									setShownImageSrc={setShownImageSrc}
-								/>
-								<ViewSize
-									bundle={bundle}
-									setSelectedSize={setSelectedSize}
-								/>
-								<PcBundleActions
-									calculatedPrice={calcPrice}
-									bundle={bundle}
-									selectedKit={selectedKit}
-									selectedSize={selectedSize}
-									selectedTools={selectedTools}
-									className='laptop:flex hidden'
-								/>
-								<ViewTools
-									selectedTools={selectedTools}
-									setSelectedTools={setSelectedTools}
-									setAddedToolPrice={setAddedToolPrice}
-									tools={tools}
-								/>
-							</div>
-						</div> */}
+							<ViewSize
+								bundle={bundle}
+								setSelectedSize={setSelectedSize}
+							/>
+							<ViewColors
+								layout='plain'
+								kits={kits}
+								selectedKit={selectedKit}
+								setSelectedKit={setSelectedKit}
+								setShownImageSrc={setShownImageSrc}
+							/>
+							<ViewPrice price={calcPrice} />
+							{/* <PcBundleActions
+								calculatedPrice={calcPrice}
+								bundle={bundle}
+								selectedKit={selectedKit}
+								selectedSize={selectedSize}
+								selectedTools={selectedTools}
+								className='laptop:flex hidden'
+							/> */}
+							{/* <ViewTools
+								selectedTools={selectedTools}
+								setSelectedTools={setSelectedTools}
+								setAddedToolPrice={setAddedToolPrice}
+								tools={tools}
+							/> */}
+						</div>
 						{/* <ViewOutfitInspo
 							bundle={bundle}
 							selectedKit={selectedKit}

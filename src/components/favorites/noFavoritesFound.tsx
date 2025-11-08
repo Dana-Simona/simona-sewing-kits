@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { URL_exploreOutfits, URL_home } from '@/models/utils/urlPaths';
 
 const primaryTitle = 'Nothing in your favorites yet';

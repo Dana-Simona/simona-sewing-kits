@@ -29,7 +29,7 @@ const CardColor: React.FC<Props> = ({
 		<button
 			className={cn(
 				ParseColorSwatchToClass[kit.color],
-				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12',
+				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12 transition-shadow',
 				isSelected && 'colorSwatchSelected'
 			)}
 			style={{

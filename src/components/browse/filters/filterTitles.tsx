@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { Dispatch, SetStateAction } from 'react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 
 interface Props {
 	setFilter: Dispatch<SetStateAction<any>>;

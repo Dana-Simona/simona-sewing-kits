@@ -2,7 +2,7 @@ import { uniqueId } from 'lodash';
 import { Plus } from 'lucide-react';
 import { Dispatch, SetStateAction, useRef } from 'react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { Layer } from '@/models/interfaces/layer';
 import { LayerType } from '@/models/enums/garmentTypes';
 import layerIcons from '@/models/utils/commonFunctions/layerTypeIcons';

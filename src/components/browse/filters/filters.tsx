@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction } from 'react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { BasicColors } from '@/models/enums/colors';
 import { GarmentTypes } from '@/models/enums/garmentTypes';
 import { GarmentStyles } from '@/models/enums/garmentStyles';

@@ -80,6 +80,7 @@ layer(base);
 	--scale-122: 1.22;
 
 	--drop-shadow-glow: 0 0 5px rgba(255, 255, 255, 0.7);
+	--drop-shadow-glow-xl: 0 0 15px rgba(255, 255, 255, 0.4);
 
 	@keyframes accordion-down {
 		from {

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { URL_outfitBuilder_byKitId } from '@/models/utils/urlPaths';
 import useKitIdsForOutfits from '@/models/utils/db/useKitIdForOutfits';
 import {

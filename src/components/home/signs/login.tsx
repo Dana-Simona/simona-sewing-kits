@@ -3,7 +3,7 @@ import { signIn } from 'next-auth/react';
 import { useEffect, useState } from 'react';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import SignInPopup from '@/components/home/signs/logPopUp';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';

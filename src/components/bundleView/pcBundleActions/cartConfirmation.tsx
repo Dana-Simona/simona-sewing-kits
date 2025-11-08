@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { URL_cart } from '@/models/utils/urlPaths';
 import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';

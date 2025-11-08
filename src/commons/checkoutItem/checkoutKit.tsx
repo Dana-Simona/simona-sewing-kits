@@ -12,7 +12,7 @@ import {
 	ShopItemsBundleParser,
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
-import { Button } from '../button/button';
+import { Button } from '../../components/ui/button';
 
 interface Props {
 	bundle: ShopItemsBundle;

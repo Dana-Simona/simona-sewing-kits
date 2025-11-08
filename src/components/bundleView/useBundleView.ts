@@ -2,16 +2,16 @@ import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
 import useGetData from '@/models/utils/db/useGetData';
-import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
+import useBundleWithKits from '@/models/utils/db/useBundleWithKits';
+import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
+import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
+import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import useBundleWithKits from '@/models/utils/db/useBundleWithKits';
-import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
-import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 
 import { AddToCartProps } from './pcBundleActions/pcBundleActions';
 

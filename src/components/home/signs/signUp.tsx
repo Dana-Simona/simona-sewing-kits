@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { useEffect, useState } from 'react';
 import { useSession, signIn } from 'next-auth/react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import useCreateData from '@/models/utils/db/useCreateData';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';

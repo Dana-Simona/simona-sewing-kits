@@ -2,21 +2,22 @@
 import { isEqual } from 'lodash';
 import { Dispatch, PropsWithChildren, SetStateAction } from 'react';
 
+import CircledItems from '@/commons/circledItems/circledItems';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import CardColor from '../browse/items/cardColors/cardColor';
-import CircledItems from '@/commons/circledItems/circledItems';
-import { cn } from '@/lib/utils';
 import DecorativeSpinningCircles from './decorativeSpinningCircles';
+import { ToggleGroup, ToggleGroupItem } from '../ui/toggle-group';
 
 interface Props {
 	kits: SewingKitItem[];
 	setShownImageSrc: Dispatch<SetStateAction<string>>;
 	selectedKit: SewingKitItem;
 	setSelectedKit: Dispatch<SetStateAction<SewingKitItem>>;
+	layout: 'circleDeco' | 'plain';
 }
 
 const ViewColors: React.FC<Props & PropsWithChildren> = ({
@@ -25,6 +26,7 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 	setShownImageSrc,
 	selectedKit,
 	setSelectedKit,
+	layout,
 }) => {
 	const colorElement = (kit: SewingKitItem) => {
 		return (
@@ -39,20 +41,31 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 	};
 
 	return (
-		<div className='flex w-[90vw] h-[60vh] justify-center items-center relative '>
-			<DecorativeSpinningCircles />
-			<div className='w-8/10 absolute left-0 top-0'>{children}</div>
-			<div className='w-8/10 absolute right-0 h-full justify-center items-center flex'>
-				<CircledItems
-					items={kits}
-					element={colorElement}
-					radius={'300%'}
-					startDegree={-20}
-					endDegree={58}
-					containerClassName='absolute'
-				/>
-			</div>
-		</div>
+		<>
+			{layout === 'circleDeco' && (
+				<div className='grid grid-cols-4 relative items-center'>
+					<DecorativeSpinningCircles />
+					<div className='h-full z-10 col-span-3'>{children}</div>
+					<div className='w-8/10 absolute right-0 h-full justify-center items-center flex z-20'>
+						<CircledItems
+							items={kits}
+							element={colorElement}
+							radius={'300%'}
+							startDegree={-20}
+							endDegree={58}
+							containerClassName='absolute'
+						/>
+					</div>
+				</div>
+			)}
+			{layout === 'plain' && (
+				<div className='flex w-full justify-center gap-4'>
+					{kits.map((kit) => (
+						<div>{colorElement(kit)}</div>
+					))}
+				</div>
+			)}
+		</>
 	);
 };
 

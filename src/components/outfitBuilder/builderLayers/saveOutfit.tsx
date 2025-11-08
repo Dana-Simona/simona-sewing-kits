@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { useParams, useRouter } from 'next/navigation';
 import { signIn, useSession } from 'next-auth/react';
 
-import { Button } from '@/commons/button/button';
+import { Button } from '@/components/ui/button';
 import { Layer } from '@/models/interfaces/layer';
 import useCreateData from '@/models/utils/db/useCreateData';
 import { URL_exploreOutfits } from '@/models/utils/urlPaths';

@@ -33,6 +33,7 @@ const ViewItem: React.FC<Props> = ({
 		<div className='my-5 mx-10 flex flex-col gap-5 items-start justify-center'>
 			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
 			<ViewColors
+				layout='circleDeco'
 				kits={kits}
 				selectedKit={selectedKit}
 				setSelectedKit={setSelectedKit}
@@ -40,12 +41,12 @@ const ViewItem: React.FC<Props> = ({
 			>
 				<ViewPicture shownImageSrc={shownImageSrc} />
 			</ViewColors>
-			{/* <ViewGallery
+			<ViewGallery
 				bundle={bundle}
 				kits={kits}
 				setShownImageSrc={setShownImageSrc}
 				shownImageSrc={shownImageSrc}
-			/> */}
+			/>
 		</div>
 	);
 };
