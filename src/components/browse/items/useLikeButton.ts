@@ -37,7 +37,7 @@ const useLikeButton = <T>({ product, productIdKey }: UseLikeButtonProps<T>) => {
 	const [isLiked, setIsLiked] = useState<boolean>(false);
 
 	const getProductId = (): string => {
-		const idValue = product[productIdKey];
+		const idValue = product?.[productIdKey];
 		if (typeof idValue === 'string') return idValue;
 		if (typeof idValue === 'number') return idValue.toString();
 		return '';

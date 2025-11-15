@@ -9,10 +9,10 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default:
-					'bg-primary-color rounded-2xl text-text-color font-secondary',
+				primary:
+					'bg-primary-color rounded-xl text-text-color font-secondary',
 				secondary:
-					'bg-secondary-color text-text-color font-secondary rounded-2xl',
+					'bg-secondary-color rounded-xl text-text-color font-secondary',
 			},
 			size: {
 				default: 'h-10 px-4 py-2',
@@ -22,7 +22,7 @@ const buttonVariants = cva(
 			},
 		},
 		defaultVariants: {
-			variant: 'default',
+			variant: 'primary',
 			size: 'default',
 		},
 	}

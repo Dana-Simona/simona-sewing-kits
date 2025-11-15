@@ -1,11 +1,15 @@
 'use client';
-import { isEqual, uniqWith } from 'lodash';
+import { isEqual, uniqWith, values } from 'lodash';
 
 import { cn } from '@/lib/utils';
-import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
-import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
+import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
+import {
+	ShopItemsBundle,
+	ShopItemsBundleParser,
+} from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import {
 	SewingKitItem,
@@ -13,8 +17,12 @@ import {
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
+import useLikeButton from '@/components/browse/items/useLikeButton';
+import { motion } from 'framer-motion';
+import { Heart } from 'lucide-react';
 
 const addToCart = 'Add to cart';
+const addToFavorites = 'Add to favorites';
 
 export interface AddToCartProps {
 	calculatedPrice: number;
@@ -28,7 +36,7 @@ interface Props {
 	className?: string;
 }
 
-const PcBundleActions: React.FC<AddToCartProps & Props> = ({
+const BundleActions: React.FC<AddToCartProps & Props> = ({
 	calculatedPrice,
 	bundle,
 	selectedKit,
@@ -36,6 +44,11 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 	selectedTools,
 	className,
 }) => {
+	const { isLiked, handleLike } = useLikeButton({
+		product: selectedKit,
+		productIdKey: SewingKitItemParser.ID,
+	});
+
 	const itemsToAddToCart: LocalStorageCart[] = [
 		{
 			itemId: selectedKit?.[SewingKitItemParser.ID],
@@ -66,15 +79,28 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 	};
 
 	return (
-		<div className={cn('justify-between px-4 items-center', className)}>
+		<div
+			className={cn(
+				'justify-between px-5 items-center flex gap-5',
+				className
+			)}
+		>
+			<Button
+				className='w-full'
+				onClick={handleLike}
+			>
+				{/* TODO: Add favorites animation button click */}
+				<motion.span>
+					{isLiked ? <Heart /> : addToFavorites}
+				</motion.span>
+			</Button>
 			<Dialog>
-				<DialogTrigger>
-					<div
-						className='laptop:hover:scale-10 bg-primary-color p-2 px-4 rounded-full'
-						onClick={() => handleAddToCart(fullAddedToCart)}
-					>
-						{addToCart}
-					</div>
+				<DialogTrigger
+					variant='secondary'
+					onClick={() => handleAddToCart(fullAddedToCart)}
+					className='w-full'
+				>
+					{addToCart}
 				</DialogTrigger>
 				<CartConfirmation
 					calculatedPrice={calculatedPrice}
@@ -83,9 +109,8 @@ const PcBundleActions: React.FC<AddToCartProps & Props> = ({
 					selectedTools={selectedTools}
 				/>
 			</Dialog>
-			<p>${calculatedPrice}</p>
 		</div>
 	);
 };
 
-export default PcBundleActions;
+export default BundleActions;

@@ -9,7 +9,7 @@ import ViewSize from './viewSize/viewSize';
 import useBundleView from './useBundleView';
 import ViewTools from './viewTools/viewTools';
 import ViewOutfitInspo from './viewOutfitInspo';
-import PcBundleActions from './pcBundleActions/pcBundleActions';
+import BundleActions from './pcBundleActions/pcBundleActions';
 import ViewTitle from './viewTitle';
 import ViewBackground from './viewBackground';
 import ViewItem from './viewItem/viewItem';
@@ -71,14 +71,13 @@ const BundleView: React.FC = () => {
 								setShownImageSrc={setShownImageSrc}
 							/>
 							<ViewPrice price={calcPrice} />
-							{/* <PcBundleActions
+							<BundleActions
 								calculatedPrice={calcPrice}
 								bundle={bundle}
 								selectedKit={selectedKit}
 								selectedSize={selectedSize}
 								selectedTools={selectedTools}
-								className='laptop:flex hidden'
-							/> */}
+							/>
 							{/* <ViewTools
 								selectedTools={selectedTools}
 								setSelectedTools={setSelectedTools}

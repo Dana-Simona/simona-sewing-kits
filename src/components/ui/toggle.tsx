@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import * as TogglePrimitive from '@radix-ui/react-toggle';
 
 const toggleVariants = cva(
-	'inline-flex items-center justify-center rounded-md text-sm font-medium -offset-background transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-primary-color data-[state=on]:text-accent-text-color [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 gap-2 data-[state=on]:drop-shadow-glow-xl data-[state=on]:text-outline-glow',
+	'inline-flex items-center justify-center rounded-md text-sm font-medium -offset-background transition-colors hover:bg-primary-color hover:scale-105 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-primary-color data-[state=on]:text-accent-text-color [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 gap-2 data-[state=on]:drop-shadow-glow-xl data-[state=on]:text-outline-glow',
 	{
 		variants: {
 			variant: {

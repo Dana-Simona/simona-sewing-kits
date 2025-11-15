@@ -1,14 +1,27 @@
 'use client';
 
 import * as React from 'react';
-import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+
+import { ButtonProps, buttonVariants } from './button';
 
 const Dialog = DialogPrimitive.Root;
 
-const DialogTrigger = DialogPrimitive.Trigger;
+const DialogTrigger = React.forwardRef<
+	React.ElementRef<typeof DialogPrimitive.Trigger>,
+	ButtonProps
+>(({ className, children, variant, size, ...props }, ref) => (
+	<DialogPrimitive.Trigger
+		ref={ref}
+		className={cn(buttonVariants({ variant, size, className }))}
+		{...props}
+	>
+		{children}
+	</DialogPrimitive.Trigger>
+));
 
 const DialogPortal = DialogPrimitive.Portal;
 

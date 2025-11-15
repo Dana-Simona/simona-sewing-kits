@@ -61,7 +61,9 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 			{layout === 'plain' && (
 				<div className='flex w-full justify-center gap-4'>
 					{kits.map((kit) => (
-						<div>{colorElement(kit)}</div>
+						<div key={kit[SewingKitItemParser.ID]}>
+							{colorElement(kit)}
+						</div>
 					))}
 				</div>
 			)}

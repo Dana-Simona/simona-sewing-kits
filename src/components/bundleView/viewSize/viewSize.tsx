@@ -31,6 +31,7 @@ const ViewSize: React.FC<Props> = ({ bundle, setSelectedSize }) => {
 					<ToggleGroupItem
 						value={size}
 						className='aspect-square size-1/5 text-3xl rounded-3xl'
+						key={size}
 					>
 						{size}
 					</ToggleGroupItem>

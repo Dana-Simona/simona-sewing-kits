@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-import PcBundleActions, {
+import BundleActions, {
 	AddToCartProps,
 } from '@/components/bundleView/pcBundleActions/pcBundleActions';
 
@@ -24,13 +24,13 @@ const BundleViewFooterActions: React.FC = () => {
 	return (
 		<div className='flex justify-evenly w-full items-center'>
 			{bundleData && (
-				<PcBundleActions
+				<BundleActions
 					calculatedPrice={bundleData?.calculatedPrice}
 					bundle={bundleData.bundle}
 					selectedKit={bundleData.selectedKit}
 					selectedSize={bundleData.selectedSize}
 					selectedTools={bundleData.selectedTools}
-					className='flex w-full flex-row-reverse justify-evenly'
+					className='flex w-full justify-evenly'
 				/>
 			)}
 		</div>

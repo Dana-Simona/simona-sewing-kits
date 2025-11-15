@@ -25,7 +25,7 @@ interface Props {
 const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
 	const { isLiked, handleLike } = useLikeButton({
 		product,
-		productIdKey: productIdKey,
+		productIdKey,
 	});
 
 	return (
