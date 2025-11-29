@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { PropsWithChildren } from 'react';
 
 import { cn } from '@/lib/utils';
 import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
@@ -7,6 +6,7 @@ import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { motion } from 'framer-motion';
 
 interface Props {
 	bundleId: string;
@@ -28,6 +28,7 @@ const Card: React.FC<Props> = ({
 			? displayedKit
 			: displayedKit?.[SewingKitItemParser.SRC];
 
+
 	return (
 		<div className='w-full relative flex flex-col justify-center items-center overflow-hidden'>
 			<img
@@ -40,8 +41,9 @@ const Card: React.FC<Props> = ({
 					href={URL_bundlePagePrefix + bundleId}
 					className='w-[75%]'
 				>
-					<img
+					<motion.img
 						src={shownSrc}
+						layoutId={shownSrc}
 						className={cn('shadow-2xl card', className)}
 					/>
 				</Link>

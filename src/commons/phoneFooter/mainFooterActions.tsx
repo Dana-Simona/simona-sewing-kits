@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 
 import { cn } from '@/lib/utils';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-
 import {
 	URL_cart,
 	URL_exploreOutfits,
@@ -13,6 +12,14 @@ import {
 	URL_favorite_outfits,
 	URL_home,
 } from '@/models/utils/urlPaths';
+
+import {
+	HeartIcon,
+	HouseIcon,
+	ShirtIcon,
+	ShoppingCartIcon,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const MainFooterActions: React.FC = () => {
 	const pathName = usePathname();
@@ -31,49 +38,69 @@ const MainFooterActions: React.FC = () => {
 		};
 	}, []);
 
+	interface Action {
+		url: string;
+		icon: React.ReactElement;
+		activateUrls?: string[];
+	}
+
+	const actions: Action[] = [
+		{ url: URL_home, icon: <HouseIcon /> },
+		{ url: URL_exploreOutfits, icon: <ShirtIcon /> },
+		{
+			url: URL_favorite_kits,
+			icon: <HeartIcon />,
+			activateUrls: [URL_favorite_kits, URL_favorite_outfits],
+		},
+		{
+			url: URL_cart,
+			icon: (
+				<div className='flex flex-col items-center'>
+					<ShoppingCartIcon />
+					<span className={cn(pathName !== URL_cart && 'hidden')}>
+						${pathName === URL_cart && price}
+					</span>
+				</div>
+			),
+		},
+	];
+
 	return (
-		<div className='flex justify-evenly w-full items-center'>
-			<Link
-				href={URL_home}
-				className={cn(
-					pathName === URL_home && 'bg-slate-300',
-					'rounded-full'
-				)}
-			>
-				home
-			</Link>
-			<Link
-				href={URL_exploreOutfits}
-				className={cn(
-					pathName === URL_exploreOutfits && 'bg-slate-300',
-					'rounded-full'
-				)}
-			>
-				outfits
-			</Link>
-			<Link
-				href={URL_favorite_kits}
-				className={cn(
-					(pathName === URL_favorite_kits ||
-						pathName === URL_favorite_outfits) &&
-						'bg-slate-300',
-					'rounded-full'
-				)}
-			>
-				favorites
-			</Link>
-			<Link
-				href={URL_cart}
-				className={cn(
-					pathName === URL_cart && 'bg-slate-300',
-					'rounded-full, flex flex-col justify-center items-center'
-				)}
-			>
-				<span>cart</span>
-				<span className={cn(pathName !== URL_cart && 'hidden')}>
-					${pathName === URL_cart && price}
-				</span>
-			</Link>
+		<div className='flex justify-evenly w-full items-center text-text-color h-full '>
+			{actions.map((action) => (
+				<motion.div
+					key={action.url}
+					initial={false}
+					className='h-full flex justify-center items-center relative'
+				>
+					{pathName ===
+						(action.activateUrls?.find((url) => url === pathName) ||
+							action.url) && (
+						<motion.div
+							layoutId='selectedAction'
+							className='absolute -top-10 flex'
+						>
+							<div className='border-background-main border-20 border-t-transparent border-l-transparent' />
+							<div className='bg-background-main size-10' />
+							<div className='border-background-main border-20 border-t-transparent border-r-transparent' />
+						</motion.div>
+					)}
+					<Link href={action.url}>
+						<motion.div
+							className={cn(
+								pathName ===
+									(action.activateUrls?.find(
+										(url) => url === pathName
+									) || action.url) && '-translate-y-10',
+								'drop-shadow-glow '
+							)}
+							layoutId={action.url}
+						>
+							{action.icon}
+						</motion.div>
+					</Link>
+				</motion.div>
+			))}
 		</div>
 	);
 };
