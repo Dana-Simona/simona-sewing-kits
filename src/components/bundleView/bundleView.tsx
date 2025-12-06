@@ -2,22 +2,15 @@
 
 import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
-// import ViewColors from './viewColors';
-import ViewGallery from './viewGallery';
-import ViewPicture from './viewPicture';
+import ViewPrice from './viewPrice';
+import ViewColors from './viewColors';
+import ViewItem from './viewItem/viewItem';
 import ViewSize from './viewSize/viewSize';
 import useBundleView from './useBundleView';
-import ViewTools from './viewTools/viewTools';
-import ViewOutfitInspo from './viewOutfitInspo';
-import BundleActions from './pcBundleActions/pcBundleActions';
-import ViewTitle from './viewTitle';
 import ViewBackground from './viewBackground';
-import ViewItem from './viewItem/viewItem';
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import { SetStateAction } from 'react';
 import ViewDescription from './viewDescription';
-import ViewColors from './viewColors';
-import ViewPrice from './viewPrice';
+import BundleActions from './pcBundleActions/pcBundleActions';
+import ViewTools from './viewTools/viewTools';
 
 const BundleView: React.FC = () => {
 	const {
@@ -78,12 +71,12 @@ const BundleView: React.FC = () => {
 								selectedSize={selectedSize}
 								selectedTools={selectedTools}
 							/>
-							{/* <ViewTools
+							<ViewTools
 								selectedTools={selectedTools}
 								setSelectedTools={setSelectedTools}
 								setAddedToolPrice={setAddedToolPrice}
 								tools={tools}
-							/> */}
+							/>
 						</div>
 						{/* <ViewOutfitInspo
 							bundle={bundle}

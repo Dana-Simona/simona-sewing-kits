@@ -1,10 +1,13 @@
 'use client';
+import { xorBy } from 'lodash';
+import { motion } from 'framer-motion';
+import { CheckCircle } from 'lucide-react';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import { cn } from '@/lib/utils';
+import { ToggleGroupItem } from '@/components/ui/toggle-group';
 import { UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
-import { xorBy } from 'lodash';
 
 interface Props {
 	tool: Tools;
@@ -58,25 +61,54 @@ const ViewTool: React.FC<Props> = ({
 	const toolPrice = tool[ToolsParser.MARKUP_PRICE];
 
 	return (
-		<div className='flex flex-col items-center gap-2 text-center'>
+		<ToggleGroupItem
+			value={tool[ToolsParser.ID]}
+			className='flex flex-col items-center gap-2 text-center w-full h-full p-0'
+			onClick={handleToolClick}
+			variant='default'
+		>
 			{isAlreadyOwned && <div>{toolOwnedChip}</div>}
 			{!isInStock && <span>{outOfStock}</span>}
-			<img
+			<div
 				className={cn(
-					isSelected
-						? 'shadow-xl ring-4 ring-select-blue shadow-select-blue/30'
-						: 'brightness-50 opacity-60',
-					'rounded-3xl aspect-square transition-all w-full tablet:rounded-5xl',
-					'laptop:rounded-3xl'
+					isSelected &&
+						'shadow-xl ring-4 ring-text-color drop-shadow-glow/40',
+					'rounded-4xl aspect-square transition-all w-full h-full'
 				)}
-				onClick={handleToolClick}
-				src={tool[ToolsParser.SRC]}
-			/>
-			<div className='flex flex-col justify-center items-center'>
-				<span className='leading-4'>{tool[ToolsParser.TITLE]}</span>
-				<span>+${toolPrice}</span>
+			>
+				<img
+					className='rounded-4xl'
+					src={tool[ToolsParser.SRC]}
+				/>
+				<motion.div
+					initial={{ opacity: 0 }}
+					animate={{ opacity: isSelected ? 1 : 0 }}
+					className='absolute flex justify-center items-center w-full h-full bg-blue-800/60 top-0 left-0 rounded-4xl'
+				>
+					<motion.div
+						animate={{
+							scale: isSelected ? 1 : 0,
+							transition: {
+								type: 'spring',
+								stiffness: 500,
+								damping: 20,
+								delay: 0.1,
+							},
+						}}
+					>
+						<CheckCircle className='text-white rounded-full size-14' />
+					</motion.div>
+				</motion.div>
 			</div>
-		</div>
+			<div className='flex flex-col justify-between items-center h-full tracking-wide'>
+				<span className='leading-4 font-secondary text-lg'>
+					{tool[ToolsParser.TITLE]}
+				</span>
+				<span className='font-secondary -ml-2 text-xl scale-60'>
+					+ ${toolPrice.toFixed(2)}
+				</span>
+			</div>
+		</ToggleGroupItem>
 	);
 };
 

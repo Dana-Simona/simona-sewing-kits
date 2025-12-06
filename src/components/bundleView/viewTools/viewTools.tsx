@@ -1,9 +1,11 @@
 'use client';
 import { Dispatch, SetStateAction } from 'react';
 
+import { Button } from '@/components/ui/button';
 import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 
 import ViewTool from './viewTool';
+import { ToggleGroup } from '@/components/ui/toggle-group';
 
 interface Props {
 	selectedTools: Tools[];
@@ -13,7 +15,7 @@ interface Props {
 }
 
 const toolsTitle = 'Tools Needed For this Project:';
-const toolsSubtitle = 'Select the tools you need';
+const buttonLabel = 'Add selected tools to cart';
 
 const ViewTools: React.FC<Props> = ({
 	selectedTools,
@@ -22,24 +24,19 @@ const ViewTools: React.FC<Props> = ({
 	setAddedToolPrice,
 }) => {
 	return (
-		<div
-			className='laptop:row-span-full laptop:order-1 laptop:col-span-3
-				laptop:row-start-1 laptop:bg-background-main laptop:shadow-[-20px_-15px_33px_-22px_#0000002e] laptop:h-[85vh]
-				laptop:ml-10 laptop:overflow-auto'
-		>
-			<div className='flex flex-col justify-center items-center my-10 text-center'>
+		<div className='text-text-color flex flex-col gap-5'>
+			<div className='flex flex-col justify-center items-center mt-15 text-center'>
 				<h3
-					className='w-full text-2xl tablet:text-3xl justify-center flex
+					className='w-full font-secondary text-3xl drop-shadow-glow tablet:text-3xl justify-center flex
 						laptop:px-3 laptop:text-2xl'
 				>
 					{toolsTitle}
 				</h3>
-				<h5>{toolsSubtitle}</h5>
 			</div>
 			<div className='flex w-full justify-center items-center'>
-				<div
-					className='w-8/12 grid grid-cols-2 gap-5
-						laptop:gap-2 laptop:grid-cols-1'
+				<ToggleGroup
+					type='multiple'
+					className='grid grid-cols-3 gap-4'
 				>
 					{tools.map((tool) => (
 						<ViewTool
@@ -50,8 +47,14 @@ const ViewTools: React.FC<Props> = ({
 							key={tool[ToolsParser.ID]}
 						/>
 					))}
-				</div>
+				</ToggleGroup>
 			</div>
+			<Button
+				variant='secondary'
+				className='w-full tracking-wide'
+			>
+				{buttonLabel}
+			</Button>
 		</div>
 	);
 };

@@ -10,7 +10,6 @@ import {
 
 import CardColor from '../browse/items/cardColors/cardColor';
 import DecorativeSpinningCircles from './decorativeSpinningCircles';
-import { ToggleGroup, ToggleGroupItem } from '../ui/toggle-group';
 
 interface Props {
 	kits: SewingKitItem[];
