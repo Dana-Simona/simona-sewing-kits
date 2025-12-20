@@ -39,11 +39,12 @@ const ViewGallery: React.FC<Props> = ({
 		<div className='p-2 ring-2 ring-primary-color/50 rounded-3xl'>
 			<div
 				className='p-3 ring-primary-color/80 ring-2
-			rounded-2xl overflow-y-auto min-h-0 flex flex-1 w-full gap-3'
+					rounded-2xl overflow-y-auto min-h-0 flex flex-row flex-1 w-full gap-3
+					laptop:flex-col'
 			>
 				{srcs.map((src) => (
 					<button
-						className='aspect-square h-full w-full'
+						className='aspect-square h-full w-full max-w-[20vw]'
 						onClick={() => setShownImageSrc(src)}
 						key={src}
 					>

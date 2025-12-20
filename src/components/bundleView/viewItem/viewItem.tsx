@@ -1,6 +1,7 @@
 'use client';
 import { Dispatch, SetStateAction } from 'react';
 
+import { cn } from '@/lib/utils';
 import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 import {
 	ShopItemsBundle,
@@ -19,6 +20,7 @@ interface Props {
 	selectedKit: SewingKitItem;
 	setShownImageSrc: Dispatch<SetStateAction<string>>;
 	setSelectedKit: Dispatch<SetStateAction<SewingKitItem>>;
+	className?: string;
 }
 
 const ViewItem: React.FC<Props> = ({
@@ -28,25 +30,35 @@ const ViewItem: React.FC<Props> = ({
 	setShownImageSrc,
 	selectedKit,
 	setSelectedKit,
+	className,
 }) => {
 	return (
-		<div className='mx-10 flex flex-col gap-5 items-start justify-center'>
+		<div
+			className={cn(
+				'mx-10 flex flex-col gap-5 items-start justify-center',
+				className
+			)}
+		>
 			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
-			<ViewColors
-				layout='circleDeco'
-				kits={kits}
-				selectedKit={selectedKit}
-				setSelectedKit={setSelectedKit}
-				setShownImageSrc={setShownImageSrc}
-			>
-				<ViewPicture shownImageSrc={shownImageSrc} />
-			</ViewColors>
-			<ViewGallery
-				bundle={bundle}
-				kits={kits}
-				setShownImageSrc={setShownImageSrc}
-				shownImageSrc={shownImageSrc}
-			/>
+			<div className='contents laptop:flex laptop:flex-row-reverse laptop:bg-amber'>
+				<div className='flex flex-col'>
+					<ViewColors
+						layout='circleDeco'
+						kits={kits}
+						selectedKit={selectedKit}
+						setSelectedKit={setSelectedKit}
+						setShownImageSrc={setShownImageSrc}
+					>
+						<ViewPicture shownImageSrc={shownImageSrc} />
+					</ViewColors>
+				</div>
+				<ViewGallery
+					bundle={bundle}
+					kits={kits}
+					setShownImageSrc={setShownImageSrc}
+					shownImageSrc={shownImageSrc}
+				/>
+			</div>
 		</div>
 	);
 };

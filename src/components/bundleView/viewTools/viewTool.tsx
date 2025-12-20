@@ -74,12 +74,12 @@ const ViewTool: React.FC<Props> = ({
 				className={cn(
 					isSelected &&
 						'shadow-xl ring-4 ring-text-color drop-shadow-glow/40',
-					'aspect-square transition-all w-full h-full',
+					'aspect-square transition-all w-full h-full laptop:max-w-[10vw] min-w-20 max-w-[20vw]',
 					borderRadius
 				)}
 			>
 				<img
-					className='rounded-3xl'
+					className={cn(borderRadius, 'w-full h-full')}
 					src={tool[ToolsParser.SRC]}
 				/>
 				<motion.div

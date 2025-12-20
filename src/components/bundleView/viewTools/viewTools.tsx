@@ -24,7 +24,7 @@ const ViewTools: React.FC<Props> = ({
 	setAddedToolPrice,
 }) => {
 	return (
-		<div className='text-text-color flex flex-col gap-5'>
+		<div className='text-text-color flex flex-col gap-5 laptop:justify-center laptop:items-center'>
 			<div className='flex flex-col justify-center items-center mt-15 text-center'>
 				<h3
 					className='w-full font-secondary text-3xl drop-shadow-glow tablet:text-3xl justify-center flex
@@ -51,7 +51,7 @@ const ViewTools: React.FC<Props> = ({
 			</div>
 			<Button
 				variant='secondary'
-				className='w-full tracking-wide'
+				className='w-full tracking-wide laptop:w-fit laptop:px-20'
 			>
 				{buttonLabel}
 			</Button>

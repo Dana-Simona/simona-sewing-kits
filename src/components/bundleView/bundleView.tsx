@@ -48,45 +48,58 @@ const BundleView: React.FC = () => {
 								<ArrowLeftIcon />
 							</Button>
 						</Link>
-						<ViewItem
-							bundle={bundle}
-							shownImageSrc={shownImageSrc}
-							setShownImageSrc={setShownImageSrc}
-							kits={kits}
-							selectedKit={selectedKit}
-							setSelectedKit={setSelectedKit}
-						/>
-						<div className='m-20 flex flex-col gap-5'>
-							<ViewDescription
-								description={
-									bundle[ShopItemsBundleParser.DESCRIPTION]
-								}
-							/>
-							<ViewSize
-								bundle={bundle}
-								setSelectedSize={setSelectedSize}
-							/>
-							<ViewColors
-								layout='plain'
-								kits={kits}
-								selectedKit={selectedKit}
-								setSelectedKit={setSelectedKit}
-								setShownImageSrc={setShownImageSrc}
-							/>
-							<ViewPrice price={calcPrice} />
-							<BundleActions
-								calculatedPrice={calcPrice}
-								bundle={bundle}
-								selectedKit={selectedKit}
-								selectedSize={selectedSize}
-								selectedTools={selectedTools}
-							/>
-							<ViewTools
-								selectedTools={selectedTools}
-								setSelectedTools={setSelectedTools}
-								setAddedToolPrice={setAddedToolPrice}
-								tools={tools}
-							/>
+						<div className='contents laptop:flex laptop:flex-col'>
+							<div className='laptop:grid laptop:grid-cols-5 laptop:items-start laptop:justify-between laptop:m-10 laptop:gap-10'>
+								<ViewItem
+									bundle={bundle}
+									shownImageSrc={shownImageSrc}
+									setShownImageSrc={setShownImageSrc}
+									kits={kits}
+									selectedKit={selectedKit}
+									setSelectedKit={setSelectedKit}
+									className='laptop:col-span-3 laptop:m-0'
+								/>
+								<div
+									className='p-20 flex flex-col gap-5 w-full laptop:col-span-2'
+								>
+									<ViewDescription
+										description={
+											bundle[
+												ShopItemsBundleParser
+													.DESCRIPTION
+											]
+										}
+									/>
+									<ViewSize
+										bundle={bundle}
+										setSelectedSize={setSelectedSize}
+									/>
+									<ViewColors
+										layout='plain'
+										kits={kits}
+										selectedKit={selectedKit}
+										setSelectedKit={setSelectedKit}
+										setShownImageSrc={setShownImageSrc}
+									/>
+									<ViewPrice price={calcPrice} />
+								</div>
+							</div>
+
+							<div className='flex flex-col p-20 w-full'>
+								<BundleActions
+									calculatedPrice={calcPrice}
+									bundle={bundle}
+									selectedKit={selectedKit}
+									selectedSize={selectedSize}
+									selectedTools={selectedTools}
+								/>
+								<ViewTools
+									selectedTools={selectedTools}
+									setSelectedTools={setSelectedTools}
+									setAddedToolPrice={setAddedToolPrice}
+									tools={tools}
+								/>
+							</div>
 						</div>
 						{/* <ViewOutfitInspo
 							bundle={bundle}
