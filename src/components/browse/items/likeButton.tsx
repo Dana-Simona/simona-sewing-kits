@@ -5,6 +5,7 @@ import { motion, Variants } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 import useLikeButton from './useLikeButton';
+import ConfettiBurst from '@/commons/confetti/confettiBurst';
 
 const heartVariants: Variants = {
 	liked: {
@@ -44,9 +45,13 @@ const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
 					},
 				}}
 			>
-				<Heart
-					className={cn(isLiked ? 'fill-white' : 'fill-[#5b0a26]')}
-				/>
+				<ConfettiBurst trigger={isLiked}>
+					<Heart
+						className={cn(
+							isLiked ? 'fill-white' : 'fill-[#5b0a26]'
+						)}
+					/>
+				</ConfettiBurst>
 			</motion.div>
 		</button>
 	);

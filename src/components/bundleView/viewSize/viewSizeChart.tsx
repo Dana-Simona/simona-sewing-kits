@@ -12,7 +12,7 @@ const ViewSizeChart: React.FC = () => {
 	return (
 		<div className='w-full'>
 			<Dialog>
-				<DialogTrigger className='text-blue-400 underline p-2 bg-transparent font-'>
+				<DialogTrigger className='text-blue-400 underline p-2 bg-transparent font- '>
 					{sizeChart}
 				</DialogTrigger>
 				<DialogContent aria-describedby={undefined}>

@@ -1,14 +1,11 @@
-'use client';
-import { isEqual, uniqWith, values } from 'lodash';
+import { isEqual, uniqWith } from 'lodash';
 
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import {
 	ShopItemsBundle,
-	ShopItemsBundleParser,
 } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import {
@@ -17,12 +14,9 @@ import {
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 import CartConfirmation from './cartConfirmation';
-import useLikeButton from '@/components/browse/items/useLikeButton';
-import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
+import LikeActionButton from './likeActionButton';
 
 const addToCart = 'Add to cart';
-const addToFavorites = 'Add to favorites';
 
 export interface AddToCartProps {
 	calculatedPrice: number;
@@ -44,11 +38,6 @@ const BundleActions: React.FC<AddToCartProps & Props> = ({
 	selectedTools,
 	className,
 }) => {
-	const { isLiked, handleLike } = useLikeButton({
-		product: selectedKit,
-		productIdKey: SewingKitItemParser.ID,
-	});
-
 	const itemsToAddToCart: LocalStorageCart[] = [
 		{
 			itemId: selectedKit?.[SewingKitItemParser.ID],
@@ -81,19 +70,11 @@ const BundleActions: React.FC<AddToCartProps & Props> = ({
 	return (
 		<div
 			className={cn(
-				'justify-between px-5 items-center flex gap-2 scale-150',
+				'justify-between px-5 items-center flex gap-2 -mx-20',
 				className
 			)}
 		>
-			<Button
-				className='w-full'
-				onClick={handleLike}
-			>
-				{/* TODO: Add favorites animation button click */}
-				<motion.span>
-					{isLiked ? <Heart /> : addToFavorites}
-				</motion.span>
-			</Button>
+			<LikeActionButton selectedKit={selectedKit} />
 			<Dialog>
 				<DialogTrigger
 					variant='secondary'

@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
 
-import { Button } from '@/components/ui/button';
 import {
 	ShopItemsBundle,
 	ShopItemsBundleParser,
@@ -30,7 +29,7 @@ const ViewSize: React.FC<Props> = ({ bundle, setSelectedSize }) => {
 				{Object.keys(bundleSizes).map((size) => (
 					<ToggleGroupItem
 						value={size}
-						className='aspect-square size-1/5 text-3xl rounded-3xl'
+						className='aspect-square size-1/5 text-3xl rounded-3xl max-h-20 max-w-20'
 						key={size}
 					>
 						{size}

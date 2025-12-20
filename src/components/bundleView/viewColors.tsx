@@ -39,6 +39,8 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 		);
 	};
 
+	const startRadius = -25 * kits.length + 80;
+
 	return (
 		<>
 			{layout === 'circleDeco' && (
@@ -50,8 +52,8 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 							items={kits}
 							element={colorElement}
 							radius={'300%'}
-							startDegree={-20}
-							endDegree={58}
+							startDegree={startRadius}
+							endDegree={62}
 							containerClassName='absolute'
 						/>
 					</div>

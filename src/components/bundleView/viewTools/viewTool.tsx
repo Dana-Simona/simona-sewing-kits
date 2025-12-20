@@ -59,6 +59,7 @@ const ViewTool: React.FC<Props> = ({
 	}, []);
 
 	const toolPrice = tool[ToolsParser.MARKUP_PRICE];
+	const borderRadius = 'rounded-3xl';
 
 	return (
 		<ToggleGroupItem
@@ -73,17 +74,21 @@ const ViewTool: React.FC<Props> = ({
 				className={cn(
 					isSelected &&
 						'shadow-xl ring-4 ring-text-color drop-shadow-glow/40',
-					'rounded-4xl aspect-square transition-all w-full h-full'
+					'aspect-square transition-all w-full h-full',
+					borderRadius
 				)}
 			>
 				<img
-					className='rounded-4xl'
+					className='rounded-3xl'
 					src={tool[ToolsParser.SRC]}
 				/>
 				<motion.div
 					initial={{ opacity: 0 }}
 					animate={{ opacity: isSelected ? 1 : 0 }}
-					className='absolute flex justify-center items-center w-full h-full bg-blue-800/60 top-0 left-0 rounded-4xl'
+					className={cn(
+						'absolute flex justify-center items-center w-full h-full bg-blue-800/60 top-0 left-0',
+						borderRadius
+					)}
 				>
 					<motion.div
 						animate={{

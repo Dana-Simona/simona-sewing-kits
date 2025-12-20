@@ -30,7 +30,7 @@ const ViewItem: React.FC<Props> = ({
 	setSelectedKit,
 }) => {
 	return (
-		<div className='my-5 mx-10 flex flex-col gap-5 items-start justify-center'>
+		<div className='mx-10 flex flex-col gap-5 items-start justify-center'>
 			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
 			<ViewColors
 				layout='circleDeco'
