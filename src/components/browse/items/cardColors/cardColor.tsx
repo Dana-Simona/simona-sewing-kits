@@ -12,6 +12,7 @@ interface Props {
 	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem>>;
 	isSelected: boolean;
 	onClick?: () => void;
+	className?: string;
 }
 
 const CardColor: React.FC<Props> = ({
@@ -19,6 +20,7 @@ const CardColor: React.FC<Props> = ({
 	setDisplayedKit,
 	isSelected,
 	onClick,
+	className,
 }) => {
 	const handleClick = () => {
 		setDisplayedKit(kit);
@@ -31,7 +33,8 @@ const CardColor: React.FC<Props> = ({
 				ParseColorSwatchToClass[kit.color],
 				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12 transition-shadow',
 				'laptop:size-[5vw]',
-				isSelected && 'colorSwatchSelected'
+				isSelected && 'colorSwatchSelected',
+				className
 			)}
 			style={{
 				backgroundColor: kit[SewingKitItemParser.CUSTOM_HEX],

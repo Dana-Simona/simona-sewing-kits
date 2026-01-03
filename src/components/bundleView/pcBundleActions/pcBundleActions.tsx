@@ -70,7 +70,7 @@ const BundleActions: React.FC<AddToCartProps & Props> = ({
 	return (
 		<div
 			className={cn(
-				'justify-between px-5 items-center flex gap-2 -mx-20 laptop:mx-0 laptop:',
+				'justify-between px-5 items-center flex gap-2 -mx-10 laptop:mx-0',
 				className
 			)}
 		>

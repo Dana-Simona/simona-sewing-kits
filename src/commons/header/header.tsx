@@ -1,5 +1,3 @@
-import Account from './account';
-import HeaderActions from './headerActions/headerActions';
 import PcHeader from './pcHeader/pcHeader';
 import PhoneHeader from './phoneHeader/phoneHeader';
 

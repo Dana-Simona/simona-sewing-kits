@@ -24,7 +24,7 @@ const actions: HeaderActionType[] = [
 
 const HeaderActions: React.FC = () => {
 	return (
-		<div className='gap-10 laptop:flex justify-center font-main'>
+		<div className='gap-10 laptop:flex justify-center font-main text-xl'>
 			{actions.map((action) => (
 				<HeaderAction
 					key={action.title}

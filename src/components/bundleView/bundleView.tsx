@@ -43,8 +43,11 @@ const BundleView: React.FC = () => {
 				bundle && (
 					<div className='mb-32 items-center justify-center overflow-hidden'>
 						<ViewBackground shownImageSrc={shownImageSrc} />
-						<Link href={URL_home}>
-							<Button className='mt-10 ml-10 rounded-full'>
+						<Link
+							href={URL_home}
+							className='absolute -top-8 -left-8'
+						>
+							<Button className='mt-10 ml-10 rounded-full' variant={'secondary'}>
 								<ArrowLeftIcon />
 							</Button>
 						</Link>
@@ -59,9 +62,7 @@ const BundleView: React.FC = () => {
 									setSelectedKit={setSelectedKit}
 									className='laptop:col-span-3 laptop:m-0'
 								/>
-								<div
-									className='p-20 flex flex-col gap-5 w-full laptop:col-span-2'
-								>
+								<div className='px-15 py-5 flex flex-col gap-5 w-full laptop:col-span-2'>
 									<ViewDescription
 										description={
 											bundle[
@@ -80,12 +81,13 @@ const BundleView: React.FC = () => {
 										selectedKit={selectedKit}
 										setSelectedKit={setSelectedKit}
 										setShownImageSrc={setShownImageSrc}
+										itemClassName='size-13'
 									/>
 									<ViewPrice price={calcPrice} />
 								</div>
 							</div>
 
-							<div className='flex flex-col p-20 w-full'>
+							<div className='flex flex-col px-10 w-full gap-10'>
 								<BundleActions
 									calculatedPrice={calcPrice}
 									bundle={bundle}

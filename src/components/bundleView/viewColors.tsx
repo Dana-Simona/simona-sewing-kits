@@ -17,6 +17,7 @@ interface Props {
 	selectedKit: SewingKitItem;
 	setSelectedKit: Dispatch<SetStateAction<SewingKitItem>>;
 	layout: 'circleDeco' | 'plain';
+	itemClassName?: string;
 }
 
 const ViewColors: React.FC<Props & PropsWithChildren> = ({
@@ -26,6 +27,7 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 	selectedKit,
 	setSelectedKit,
 	layout,
+	itemClassName,
 }) => {
 	const colorElement = (kit: SewingKitItem) => {
 		return (
@@ -35,6 +37,7 @@ const ViewColors: React.FC<Props & PropsWithChildren> = ({
 				kit={kit}
 				setDisplayedKit={setSelectedKit}
 				onClick={() => setShownImageSrc(kit[SewingKitItemParser.SRC])}
+				className={itemClassName}
 			/>
 		);
 	};

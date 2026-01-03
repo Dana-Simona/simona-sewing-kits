@@ -40,7 +40,7 @@ const ViewItem: React.FC<Props> = ({
 			)}
 		>
 			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
-			<div className='contents laptop:flex laptop:flex-row-reverse laptop:bg-amber'>
+			<div className='contents laptop:flex laptop:flex-row-reverse w-full'>
 				<div className='flex flex-col'>
 					<ViewColors
 						layout='circleDeco'
