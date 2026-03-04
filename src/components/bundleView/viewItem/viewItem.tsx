@@ -35,12 +35,12 @@ const ViewItem: React.FC<Props> = ({
 	return (
 		<div
 			className={cn(
-				'mx-10 flex flex-col gap-5 items-start justify-center',
+				'mx-10 flex flex-col gap-5 items-start justify-center laptop:p-10',
 				className
 			)}
 		>
 			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
-			<div className='contents laptop:flex laptop:flex-row-reverse w-full'>
+			<div className='contents laptop:flex laptop:flex-row-reverse w-full laptop:gap-4'>
 				<div className='flex flex-col'>
 					<ViewColors
 						layout='circleDeco'

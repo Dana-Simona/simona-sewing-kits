@@ -29,7 +29,7 @@ const FilterButtonTrigger: React.FC = () => {
 
 	return (
 		<DialogTrigger
-			className='z-50 w-full flex justify-end sticky top-30'
+			className='z-50 w-full flex justify-end sticky top-30 h-0 p-0 bg-transparent'
 			ref={ref}
 		>
 			<motion.div

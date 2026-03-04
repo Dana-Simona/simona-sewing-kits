@@ -27,7 +27,7 @@ const LikeActionButton: React.FC<Props> = ({ selectedKit }) => {
 
 	return (
 		<Button
-			className='w-full'
+			className='w-full pc:h-full pc:text-2xl hover:scale-105 transition-transform origin-top-right'
 			onClick={handleLike}
 		>
 			<div className='relative flex justify-center items-center'>

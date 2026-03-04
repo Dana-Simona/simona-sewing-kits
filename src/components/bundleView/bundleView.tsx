@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { ArrowLeftIcon } from 'lucide-react';
 
+import { URL_home } from '@/models/utils/urlPaths';
 import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
 
 import ViewPrice from './viewPrice';
@@ -14,8 +16,6 @@ import ViewBackground from './viewBackground';
 import ViewTools from './viewTools/viewTools';
 import ViewDescription from './viewDescription';
 import BundleActions from './pcBundleActions/pcBundleActions';
-import Link from 'next/link';
-import { URL_home } from '@/models/utils/urlPaths';
 
 const BundleView: React.FC = () => {
 	const {
@@ -45,14 +45,14 @@ const BundleView: React.FC = () => {
 						<ViewBackground shownImageSrc={shownImageSrc} />
 						<Link
 							href={URL_home}
-							className='absolute -top-8 -left-8'
+							className='absolute mt-10 ml-10 -top-8 -left-8 laptop:top-10 laptop:left-0'
 						>
-							<Button className='mt-10 ml-10 rounded-full' variant={'secondary'}>
+							<Button className='rounded-full' variant={'secondary'}>
 								<ArrowLeftIcon />
 							</Button>
 						</Link>
-						<div className='contents laptop:flex laptop:flex-col'>
-							<div className='laptop:grid laptop:grid-cols-5 laptop:items-start laptop:justify-between laptop:m-10 laptop:gap-10'>
+						<div className='contents laptop:flex laptop:flex-col laptop:gap-4'>
+							<div className='laptop:grid laptop:grid-cols-5 laptop:items-center laptop:justify-between laptop:mx-10 laptop:gap-10 pc:px-30'>
 								<ViewItem
 									bundle={bundle}
 									shownImageSrc={shownImageSrc}
@@ -62,7 +62,7 @@ const BundleView: React.FC = () => {
 									setSelectedKit={setSelectedKit}
 									className='laptop:col-span-3 laptop:m-0'
 								/>
-								<div className='px-15 py-5 flex flex-col gap-5 w-full laptop:col-span-2'>
+								<div className='px-15 py-5 flex flex-col gap-5 w-full laptop:col-span-2 laptop:mt-30 pc:mt-0'>
 									<ViewDescription
 										description={
 											bundle[

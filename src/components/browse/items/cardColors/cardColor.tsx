@@ -31,8 +31,8 @@ const CardColor: React.FC<Props> = ({
 		<button
 			className={cn(
 				ParseColorSwatchToClass[kit.color],
-				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12 transition-shadow',
-				'laptop:size-[5vw]',
+				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12',
+				'laptop:size-[5vw] pc:size-[3.5vw]',
 				isSelected && 'colorSwatchSelected',
 				className
 			)}

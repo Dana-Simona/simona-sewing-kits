@@ -44,7 +44,7 @@ const ViewGallery: React.FC<Props> = ({
 			>
 				{srcs.map((src) => (
 					<button
-						className='aspect-square h-full w-full max-w-[20vw] laptop:flex laptop:justify-center laptop:items-center laptop:h-fit'
+						className='aspect-square h-full w-full max-w-[20vw] cursor-pointer laptop:flex laptop:justify-center laptop:items-center laptop:h-fit'
 						onClick={() => setShownImageSrc(src)}
 						key={src}
 					>

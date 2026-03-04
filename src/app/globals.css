@@ -157,40 +157,40 @@ layer(base);
 	}
 
 	.colorSwatchHover {
-		@apply hover:scale-110 transition-all;
+		@apply hover:scale-110 transition ease-in-out duration-150 hover:saturate-130;
 	}
 	.colorSwatchSelected {
-		@apply ring-2 ring-white drop-shadow-glow border-[#b4b4b4] border;
+		@apply ring-2 ring-white drop-shadow-glow;
 	}
 	.colorSwatch-black {
 		@apply bg-[#353535] ring-1 ring-gray-400;
 	}
 	.colorSwatch-white {
-		@apply bg-white;
+		@apply bg-white hover:shadow-[0_0px_35px_#ffffff52];
 	}
 	.colorSwatch-red {
-		@apply bg-[#F60000];
+		@apply bg-[#F60000] hover:shadow-[0_0px_35px_#F6000052];
 	}
 	.colorSwatch-orange {
-		@apply bg-[#FFBD6E];
+		@apply bg-[#FFBD6E] hover:shadow-[0_0px_35px_#FFBD6E52];
 	}
 	.colorSwatch-yellow {
-		@apply bg-[#FFF7AE];
+		@apply bg-[#FFF7AE] hover:shadow-[0_0px_35px_#FFF7AE52];
 	}
 	.colorSwatch-green {
-		@apply bg-[#A9E494];
+		@apply bg-[#A9E494] hover:shadow-[0_0px_35px_#A9E49452];
 	}
 	.colorSwatch-blue {
-		@apply bg-[#7366BE];
+		@apply bg-[#7366BE] hover:shadow-[0_0px_35px_#7366BE52];
 	}
 	.colorSwatch-purple {
-		@apply bg-[#B51FB8];
+		@apply bg-[#B51FB8] hover:shadow-[0_0px_35px_#B51FB852];
 	}
 	.colorSwatch-pink {
-		@apply bg-[#FF3B8E];
+		@apply bg-[#FF3B8E] hover:shadow-[0_0px_35px_#FF3B8E52];
 	}
 	.colorSwatch-brown {
-		@apply bg-[#745E44];
+		@apply bg-[#745E44] hover:shadow-[0_0px_35px_#745E4452];
 	}
 
 	.card {
