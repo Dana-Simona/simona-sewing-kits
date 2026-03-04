@@ -9,6 +9,7 @@ import { ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import ButtonShine from '@/commons/animations/buttonShine';
 
 const addToCart = 'Add to cart';
 
@@ -48,11 +49,12 @@ const CartActionButton: React.FC<AddToCartProps> = ({
 	return (
 		<Dialog>
 			<DialogTrigger
+				asChild
 				variant='secondary'
 				onClick={() => handleAddToCart(fullAddedToCart)}
 				className='w-full pc:h-full pc:text-2xl hover:scale-105 transition-transform origin-top-left'
 			>
-				{addToCart}
+				<ButtonShine>{addToCart}</ButtonShine>
 			</DialogTrigger>
 			<CartConfirmation
 				calculatedPrice={calculatedPrice}
