@@ -1,15 +1,18 @@
 'use client';
 import { isEqual, uniqWith } from 'lodash';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 import CartConfirmation from './cartConfirmation';
 import { AddToCartProps } from './pcBundleActions';
+import CartButtonAnimation from './cartButtonAnimation';
 
+import ButtonShine from '@/commons/animations/buttonShine';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
 import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import ButtonShine from '@/commons/animations/buttonShine';
 
 const addToCart = 'Add to cart';
 
@@ -45,16 +48,51 @@ const CartActionButton: React.FC<AddToCartProps> = ({
 	}));
 
 	const fullAddedToCart = [...itemsToAddToCart, ...toolsToAddToCart];
+	const [isAdded, setIsAdded] = useState<boolean>(false);
+	const [isOpen, setIsOpen] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (!isAdded) {
+			setIsOpen(false);
+			return;
+		};
+
+		handleAddToCart(fullAddedToCart);
+
+		const timer = setTimeout(() => {
+			setIsOpen(true);
+		}, 2000);
+
+		return () => clearTimeout(timer);
+	}, [isAdded]);
 
 	return (
-		<Dialog>
+		<Dialog
+			open={isOpen}
+			onOpenChange={setIsAdded}
+		>
 			<DialogTrigger
 				asChild
 				variant='secondary'
-				onClick={() => handleAddToCart(fullAddedToCart)}
 				className='w-full pc:h-full pc:text-2xl hover:scale-105 transition-transform origin-top-left'
 			>
-				<ButtonShine>{addToCart}</ButtonShine>
+				<ButtonShine>
+					<AnimatePresence>
+						{isAdded ? (
+							<CartButtonAnimation isAdded={isAdded}/>
+						) : (
+							<motion.span
+								key='action-button-cart-text'
+								exit={{ scale: 0 }}
+								initial={{ scale: 0 }}
+								animate={{ scale: 1 }}
+								className='absolute'
+							>
+								{addToCart}
+							</motion.span>
+						)}
+					</AnimatePresence>
+				</ButtonShine>
 			</DialogTrigger>
 			<CartConfirmation
 				calculatedPrice={calculatedPrice}

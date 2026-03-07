@@ -3,14 +3,13 @@
 import { Heart } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { Button } from '@/components/ui/button';
+import ButtonShine from '@/commons/animations/buttonShine';
 import ConfettiBurst from '@/commons/confetti/confettiBurst';
 import useLikeButton from '@/components/browse/items/useLikeButton';
 import {
 	SewingKitItem,
 	SewingKitItemParser,
 } from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import ButtonShine from '@/commons/animations/buttonShine';
 
 const addToFavorites = 'Add to favorites';
 
@@ -27,10 +26,6 @@ const LikeActionButton: React.FC<Props> = ({ selectedKit }) => {
 	const MotionHeart = motion(Heart);
 
 	return (
-		// <Button
-		// 	className='w-full pc:h-full pc:text-2xl hover:scale-105 transition-transform origin-top-right'
-		// 	onClick={handleLike}
-		// >
 			<ButtonShine
 			className='w-full pc:h-full pc:text-2xl hover:scale-105 transition-transform origin-top-right'
 			onClick={handleLike}
