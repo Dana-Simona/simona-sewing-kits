@@ -22,10 +22,12 @@ const ViewBackground: React.FC<Props> = ({ shownImageSrc }) => {
 				animate='shown'
 				exit='fade'
 			>
-				<img
-					src={shownImageSrc}
-					className='shadow-2xl card'
-				/>
+				{shownImageSrc && (
+					<img
+						src={shownImageSrc}
+						className='shadow-2xl card'
+					/>
+				)}
 			</motion.div>
 		</AnimatePresence>
 	);
