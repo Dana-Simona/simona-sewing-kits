@@ -1,20 +1,18 @@
 
 import { cn } from '@/lib/utils';
-import { Tools } from '@/models/interfaces/dbInterfaces/tools';
-import { ShopItemsBundle } from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import { Bundle } from '@/models/interfaces/dbInterfaces/bundle';
 import {
-	SewingKitItem,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+} from '@/models/interfaces/dbInterfaces/item';
 
 import LikeActionButton from './likeActionButton';
 import CartActionButton from './cartActionButton';
 
 export interface AddToCartProps {
 	calculatedPrice: number;
-	bundle: ShopItemsBundle;
-	selectedKit: SewingKitItem;
+	bundle: Bundle;
+	selectedItem: Item;
 	selectedSize: string;
-	selectedTools: Tools[];
 }
 
 interface Props {
@@ -24,9 +22,8 @@ interface Props {
 const BundleActions: React.FC<AddToCartProps & Props> = ({
 	calculatedPrice,
 	bundle,
-	selectedKit,
+	selectedItem,
 	selectedSize,
-	selectedTools,
 	className,
 }) => {
 	return (
@@ -36,13 +33,12 @@ const BundleActions: React.FC<AddToCartProps & Props> = ({
 				className,
 			)}
 		>
-			<LikeActionButton selectedKit={selectedKit} />
+			<LikeActionButton selectedItem={selectedItem} />
 			<CartActionButton
 				bundle={bundle}
 				calculatedPrice={calculatedPrice}
-				selectedKit={selectedKit}
+				selectedItem={selectedItem}
 				selectedSize={selectedSize}
-				selectedTools={selectedTools}
 			/>
 		</div>
 	);

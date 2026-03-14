@@ -1,25 +1,25 @@
 'use client';
 import useBundle from '@/models/utils/db/useBundle';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 import BundleCard from '../browse/items/bundleCard';
 
 interface Props {
-	kit: SewingKitItem;
+	item: Item;
 }
 
-const Favorite: React.FC<Props> = ({ kit }) => {
-	const { data: bundle } = useBundle(kit[SewingKitItemParser.BUNDLE_ID]);
+const Favorite: React.FC<Props> = ({ item }) => {
+	const { data: bundle } = useBundle(item[ItemParser.BUNDLE_ID]);
 
 	return (
-		<div key={kit[SewingKitItemParser.ID]}>
+		<div key={item[ItemParser.ID]}>
 			{bundle ? (
 				<BundleCard
 					bundle={bundle}
-					filterByKitId={[kit[SewingKitItemParser.ID]]}
+					filterByItemId={[item[ItemParser.ID]]}
 				/>
 			) : (
 				<span>Error - bundle not found</span>

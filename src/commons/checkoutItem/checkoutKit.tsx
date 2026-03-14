@@ -2,21 +2,21 @@ import { Trash } from 'lucide-react';
 
 import Card from '@/components/browse/items/card';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
-import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
+import calculateItemPrice from '@/models/utils/commonFunctions/calculateItemPrice';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 import { Button } from '../../components/ui/button';
 
 interface Props {
-	bundle: ShopItemsBundle;
-	selectedKit: SewingKitItem;
+	bundle: Bundle;
+	selectedKit: Item;
 	selectedSize: string;
 }
 
@@ -25,7 +25,7 @@ const CheckoutKit: React.FC<Props> = ({
 	selectedKit,
 	selectedSize,
 }) => {
-	const kitPrice = calculateKitPrice(selectedSize, bundle);
+	const kitPrice = calculateItemPrice(selectedSize, bundle);
 
 	const handleRemoveItem = () => {
 		const localStorageCart = localStorage.getItem('Cart');
@@ -33,7 +33,7 @@ const CheckoutKit: React.FC<Props> = ({
 			localStorageCart && JSON.parse(localStorageCart);
 		const removeItem = parsedCart.filter(
 			(cartItem) =>
-				cartItem.itemId !== selectedKit[SewingKitItemParser.ID]
+				cartItem.itemId !== selectedKit[ItemParser.ID]
 		);
 		localStorage.setItem('Cart', JSON.stringify(removeItem));
 		window.dispatchEvent(new Event('localStorageChange'));
@@ -42,17 +42,17 @@ const CheckoutKit: React.FC<Props> = ({
 	return (
 		<div className='flex gap-5 p-10 bg-gray-300'>
 			<Card
-				bundleId={bundle[ShopItemsBundleParser.ID]}
-				displayedKit={selectedKit?.[SewingKitItemParser.SRC]}
+				bundleId={bundle[BundleParser.ID]}
+				displayedItem={selectedKit?.[ItemParser.SRC]}
 				className='w-full'
 			/>
 			<div>
 				<div className='text-xl'>
-					{bundle[ShopItemsBundleParser.TITLE]}
+					{bundle[BundleParser.TITLE]}
 				</div>
 				<div>${kitPrice}</div>
 				<div>{selectedSize}</div>
-				<div>{selectedKit[SewingKitItemParser.COLOR]}</div>
+				<div>{selectedKit[ItemParser.COLOR]}</div>
 			</div>
 			<div>
 				<Button onClick={handleRemoveItem}>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import Account from '../account';
 import HeaderActions from '../headerActions/headerActions';
-import { URL_cart, URL_favorite_kits } from '@/models/utils/urlPaths';
+import { URL_cart, URL_favorites } from '@/models/utils/urlPaths';
 import { HeartIcon, LoaderPinwheelIcon, ShoppingCartIcon } from 'lucide-react';
 
 const PcHeader: React.FC = () => {
@@ -16,7 +16,7 @@ const PcHeader: React.FC = () => {
 			<HeaderActions />
 			<div className='flex gap-20 items-center '>
 				<div className='flex gap-3'>
-					<Link href={URL_favorite_kits}>
+					<Link href={URL_favorites}>
 						<HeartIcon />
 					</Link>
 					<Link href={URL_cart}>

@@ -8,9 +8,9 @@ import { emitter } from '@/models/utils/eventEmitter/emitter';
 import {
 	URL_cart,
 	URL_exploreOutfits,
-	URL_favorite_kits,
+	URL_favorites,
 	URL_favorite_outfits,
-	URL_home,
+	URL_catalog,
 } from '@/models/utils/urlPaths';
 
 import {
@@ -45,12 +45,12 @@ const MainFooterActions: React.FC = () => {
 	}
 
 	const actions: Action[] = [
-		{ url: URL_home, icon: <HouseIcon /> },
+		{ url: URL_catalog, icon: <HouseIcon /> },
 		{ url: URL_exploreOutfits, icon: <ShirtIcon /> },
 		{
-			url: URL_favorite_kits,
+			url: URL_favorites,
 			icon: <HeartIcon />,
-			activateUrls: [URL_favorite_kits, URL_favorite_outfits],
+			activateUrls: [URL_favorites, URL_favorite_outfits],
 		},
 		{
 			url: URL_cart,

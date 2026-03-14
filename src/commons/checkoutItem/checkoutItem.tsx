@@ -1,34 +1,30 @@
-import { Tools } from '@/models/interfaces/dbInterfaces/tools';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import CheckoutKit from './checkoutKit';
-import CheckoutTool from './checkoutTool';
 import useBundle from '@/models/utils/db/useBundle';
 
 interface Props {
-	kit?: {
-		selectedKit: SewingKitItem;
+	item?: {
+		selectedItem: Item;
 		selectedSize: string;
 	};
-	tool?: Tools;
 }
 
-const CheckoutItem: React.FC<Props> = ({ kit, tool }) => {
+const CheckoutItem: React.FC<Props> = ({ item }) => {
 	const { data: bundle } = useBundle(
-		kit?.selectedKit[SewingKitItemParser.BUNDLE_ID]
+		item?.selectedItem[ItemParser.BUNDLE_ID]
 	);
 	return (
 		<div className='flex'>
-			{kit && bundle && (
+			{item && bundle && (
 				<CheckoutKit
 					bundle={bundle}
-					selectedKit={kit.selectedKit}
-					selectedSize={kit.selectedSize}
+					selectedKit={item.selectedItem}
+					selectedSize={item.selectedSize}
 				/>
 			)}
-			{tool && <CheckoutTool tool={tool} />}
 		</div>
 	);
 };

@@ -27,9 +27,8 @@ const BundleViewFooterActions: React.FC = () => {
 				<BundleActions
 					calculatedPrice={bundleData?.calculatedPrice}
 					bundle={bundleData.bundle}
-					selectedKit={bundleData.selectedKit}
+					selectedItem={bundleData.selectedItem}
 					selectedSize={bundleData.selectedSize}
-					selectedTools={bundleData.selectedTools}
 					className='flex w-full justify-evenly'
 				/>
 			)}

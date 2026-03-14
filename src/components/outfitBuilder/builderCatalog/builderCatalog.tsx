@@ -8,13 +8,13 @@ import { UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import { layerToGarmentTypeParser } from '@/models/enums/garmentTypes';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 import CatalogItem from './catalogItem';
 import { ResizablePanel } from '../../ui/resizable';
@@ -37,21 +37,21 @@ const BuilderCatalog: React.FC<Props> = ({
 	const [isAdminMode, setIsAdminMode] = useState<boolean>(false);
 
 	const bundleWhereClause = {
-		[`${ShopItemsBundleParser.TAGS}->>'${ShopItemsBundleParser.TYPE}'`]:
+		[`${BundleParser.TAGS}->>'${BundleParser.TYPE}'`]:
 			layerToGarmentTypeParser(activeLayer?.category),
 	};
 
-	const { data: bundles } = useGetData<ShopItemsBundle>(
-		TableNames.SHOP_ITEM_BUNDLES,
+	const { data: bundles } = useGetData<Bundle>(
+		TableNames.BUNDLES,
 		{ where: bundleWhereClause }
 	);
 
-	const bundleIds = bundles.map((bundle) => bundle[ShopItemsBundleParser.ID]);
+	const bundleIds = bundles.map((bundle) => bundle[BundleParser.ID]);
 
-	const { data: kits } = useGetData<SewingKitItem>(
-		TableNames.SEWING_KIT_ITEMS,
+	const { data: items } = useGetData<Item>(
+		TableNames.ITEMS,
 		{
-			where: { [SewingKitItemParser.BUNDLE_ID]: bundleIds },
+			where: { [ItemParser.BUNDLE_ID]: bundleIds },
 		}
 	);
 
@@ -69,12 +69,12 @@ const BuilderCatalog: React.FC<Props> = ({
 				/>
 			) : (
 				<div className='grid grid-cols-3 gap-3 mx-5 overflow-auto h-full'>
-					{kits.map((kit) => (
+					{items.map((item) => (
 						<CatalogItem
-							kit={kit}
+							item={item}
 							activeLayer={activeLayer}
 							setActiveLayer={setActiveLayer}
-							key={kit[SewingKitItemParser.ID]}
+							key={item[ItemParser.ID]}
 							setLayers={setLayers}
 							onClick={() => setIsAdminMode(true)}
 						/>

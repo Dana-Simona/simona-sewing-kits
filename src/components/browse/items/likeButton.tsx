@@ -44,6 +44,7 @@ const LikeButton: React.FC<Props> = ({ product, productIdKey }) => {
 						stiffness: 300,
 					},
 				}}
+				className='w-full h-full flex justify-center items-center'
 			>
 				<ConfettiBurst trigger={isLiked}>
 					<Heart

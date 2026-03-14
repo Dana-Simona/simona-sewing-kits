@@ -1,34 +1,34 @@
 import { Dispatch, SetStateAction } from 'react';
 
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 import CardColor from './cardColor';
 
 interface Props {
-	allKitsInBundle: SewingKitItem[];
-	displayedKit: SewingKitItem | undefined;
-	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem>>;
+	allItemsInBundle: Item[];
+	displayedItem: Item | undefined;
+	setDisplayedItem: Dispatch<SetStateAction<Item>>;
 }
 
 const CardColors: React.FC<Props> = ({
-	allKitsInBundle,
-	displayedKit,
-	setDisplayedKit,
+	allItemsInBundle,
+	displayedItem,
+	setDisplayedItem,
 }) => {
 	return (
 		<div className='flex gap-5 w-full items-center justify-center'>
-			{allKitsInBundle.map((kit) => (
+			{allItemsInBundle.map((item) => (
 				<CardColor
-					kit={kit}
-					setDisplayedKit={setDisplayedKit}
+					item={item}
+					setDisplayedItem={setDisplayedItem}
 					isSelected={
-						displayedKit?.[SewingKitItemParser.ID] ===
-						kit?.[SewingKitItemParser.ID]
+						displayedItem?.[ItemParser.ID] ===
+						item?.[ItemParser.ID]
 					}
-					key={kit[SewingKitItemParser.ID]}
+					key={item[ItemParser.ID]}
 				/>
 			))}
 		</div>

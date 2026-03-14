@@ -11,7 +11,7 @@ import useCreateData from '@/models/utils/db/useCreateData';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { useUploadImage } from '@/models/utils/imageCloud/useUploadImage';
 import VariationsSlider from '../builderLayers/variationsSlider/variationsSlider';
-import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { ItemParser } from '@/models/interfaces/dbInterfaces/item';
 import {
 	OutfitVariations,
 	OutfitVariationsParser,
@@ -34,8 +34,8 @@ const OutfitBuilderAdmin: React.FC<Props> = ({
 	const { createData: createOutfitVariations } = useCreateData(
 		TableNames.OUTFIT_VARIATIONS
 	);
-	const { updateData: updateKit } = useUpdateData(
-		TableNames.SEWING_KIT_ITEMS
+	const { updateData: updateItem } = useUpdateData(
+		TableNames.ITEMS
 	);
 
 	const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -52,16 +52,16 @@ const OutfitBuilderAdmin: React.FC<Props> = ({
 	};
 
 	const handleUploadVariant = () => {
-		const kitId = activeLayer?.itemId;
+		const itemId = activeLayer?.itemId;
 		const newVariationId = uuid();
 		const folder = 'outfits/outfitVariations';
 		const newImagePath = folder + newVariationId + '.png';
-		if (kitId && selectedFile) {
+		if (itemId && selectedFile) {
 			uploadImage(selectedFile, folder, newVariationId);
 
 			const newVariation: OutfitVariations = {
 				[OutfitVariationsParser.ID]: newVariationId,
-				[OutfitVariationsParser.ITEM_ID]: kitId,
+				[OutfitVariationsParser.ITEM_ID]: itemId,
 				[OutfitVariationsParser.PNG_SRC]: newImagePath,
 				[OutfitVariationsParser.X]: 0,
 				[OutfitVariationsParser.Y]: 0,
@@ -70,10 +70,10 @@ const OutfitBuilderAdmin: React.FC<Props> = ({
 
 			createOutfitVariations(newVariation);
 
-			updateKit({
-				where: { [SewingKitItemParser.ID]: kitId },
+			updateItem({
+				where: { [ItemParser.ID]: itemId },
 				updateFields: {
-					[SewingKitItemParser.OUTFIT_VARIATIONS_IDS]: {
+					[ItemParser.OUTFIT_VARIATIONS_IDS]: {
 						$append: newVariationId,
 					},
 				},

@@ -1,18 +1,18 @@
 import axios from 'axios';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 interface BundleWithKits {
-	bundle: ShopItemsBundle | null;
-	kits: SewingKitItem[];
+	bundle: Bundle | null;
+	items: Item[];
 }
 
 interface UseBundleWithKitsResult {
@@ -23,9 +23,9 @@ interface UseBundleWithKitsResult {
 	refetch: () => Promise<any>;
 }
 
-const useBundleWithKits = (
+const useBundleWithItems = (
 	bundleId?: string,
-	kitId?: string
+	itemId?: string
 ): UseBundleWithKitsResult => {
 	const queryClient = useQueryClient();
 
@@ -33,47 +33,47 @@ const useBundleWithKits = (
 		BundleWithKits,
 		Error
 	>({
-		queryKey: ['bundle-with-kits', bundleId, kitId],
+		queryKey: ['bundle-with-kits', bundleId, itemId],
 		queryFn: async (): Promise<BundleWithKits> => {
 			let targetBundleId = bundleId;
 
-			if (kitId && !bundleId) {
+			if (itemId && !bundleId) {
 				const kitResponse = await axios.post('/api/db-get', {
-					table: TableNames.SEWING_KIT_ITEMS,
-					where: { [SewingKitItemParser.ID]: kitId },
+					table: TableNames.ITEMS,
+					where: { [ItemParser.ID]: itemId },
 				});
 
-				const kits = kitResponse.data || [];
-				if (kits.length === 0) {
-					throw new Error(`Kit with ID ${kitId} not found`);
+				const items = kitResponse.data || [];
+				if (items.length === 0) {
+					throw new Error(`Kit with ID ${itemId} not found`);
 				}
 
-				targetBundleId = kits[0].bundle_id;
+				targetBundleId = items[0].bundle_id;
 			}
 
 			if (!targetBundleId) {
 				throw new Error('Either bundleId or kitId must be provided');
 			}
 
-			const cachedBundle = queryClient.getQueryData<ShopItemsBundle>([
+			const cachedBundle = queryClient.getQueryData<Bundle>([
 				'bundle',
 				targetBundleId,
 			]);
 
-			const cachedKits = queryClient.getQueryData<SewingKitItem[]>([
+			const cachedKits = queryClient.getQueryData<Item[]>([
 				'kits-for-bundle',
 				targetBundleId,
 			]);
 
-			let bundle: ShopItemsBundle | null = null;
-			let kits: SewingKitItem[] = [];
+			let bundle: Bundle | null = null;
+			let items: Item[] = [];
 
 			if (cachedBundle) {
 				bundle = cachedBundle;
 			} else {
 				const bundleResponse = await axios.post('/api/db-get', {
-					table: TableNames.SHOP_ITEM_BUNDLES,
-					where: { [ShopItemsBundleParser.ID]: targetBundleId },
+					table: TableNames.BUNDLES,
+					where: { [BundleParser.ID]: targetBundleId },
 				});
 
 				const bundles = bundleResponse.data || [];
@@ -88,28 +88,28 @@ const useBundleWithKits = (
 			}
 
 			if (cachedKits) {
-				kits = cachedKits;
+				items = cachedKits;
 			} else {
 				const kitsResponse = await axios.post('/api/db-get', {
-					table: TableNames.SEWING_KIT_ITEMS,
-					where: { [SewingKitItemParser.BUNDLE_ID]: targetBundleId },
+					table: TableNames.ITEMS,
+					where: { [ItemParser.BUNDLE_ID]: targetBundleId },
 				});
 
-				kits = kitsResponse.data || [];
+				items = kitsResponse.data || [];
 				queryClient.setQueryData(
 					['kits-for-bundle', targetBundleId],
-					kits
+					items
 				);
 			}
 
-			return { bundle, kits };
+			return { bundle, items };
 		},
-		enabled: !!bundleId || !!kitId,
+		enabled: !!bundleId || !!itemId,
 		staleTime: 10 * 60 * 1000,
 	});
 
 	return {
-		data: data || { bundle: null, kits: [] },
+		data: data || { bundle: null, items: [] },
 		isLoading,
 		isError,
 		error,
@@ -117,4 +117,4 @@ const useBundleWithKits = (
 	};
 };
 
-export default useBundleWithKits;
+export default useBundleWithItems;

@@ -2,9 +2,9 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { URL_home } from '@/models/utils/urlPaths';
+import { URL_catalog } from '@/models/utils/urlPaths';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
-import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { ItemParser } from '@/models/interfaces/dbInterfaces/item';
 
 import useCartItems from './useCartItems';
 
@@ -14,40 +14,40 @@ const checkout = 'Checkout';
 const continueShopping = 'Continue shopping';
 
 const CartItems: React.FC = () => {
-	const { cartKits, cartTools, kits, tools, totalPrice, isKitsLoading } =
+	const { cartItems: cartItems, items: items, totalPrice, isItemsLoading } =
 		useCartItems();
 
 	return (
 		<div className='flex flex-col m-10'>
-			{isKitsLoading ? (
+			{isItemsLoading ? (
 				<p>loading</p>
 			) : (
 				<>
-					{!!cartKits?.length || !!cartTools?.length ? (
+					{!!cartItems?.length ? (
 						<div className='flex flex-col gap-10'>
-							{cartKits?.map((cartKit) => {
-								const correspondingSize = cartKit?.size;
+							{cartItems?.map((cartItem) => {
+								const correspondingSize = cartItem?.size;
 
-								const correspondingKit = kits.find(
-									(kit) =>
-										kit[SewingKitItemParser.ID] ===
-										cartKit?.itemId
+								const correspondingItems = items.find(
+									(item) =>
+										item[ItemParser.ID] ===
+										cartItem?.itemId
 								);
 
 								return (
 									<div
 										key={
-											cartKit.itemId +
-											cartKit.size +
-											cartKit.color
+											cartItem.itemId +
+											cartItem.size +
+											cartItem.color
 										}
 									>
 										{correspondingSize &&
-											correspondingKit && (
+											correspondingItems && (
 												<CheckoutItem
-													kit={{
-														selectedKit:
-															correspondingKit,
+													item={{
+														selectedItem:
+															correspondingItems,
 														selectedSize:
 															correspondingSize,
 													}}
@@ -56,12 +56,6 @@ const CartItems: React.FC = () => {
 									</div>
 								);
 							})}
-							{tools.map((tool) => (
-								<CheckoutItem
-									tool={tool}
-									key={tool.id}
-								/>
-							))}
 							<div className='mb-10 flex justify-center items-start gap-5'>
 								<div className='flex justify-center items-center gap-2 pt-2'>
 									{subTotal}:{' '}
@@ -71,7 +65,7 @@ const CartItems: React.FC = () => {
 								</div>
 								<div className='flex flex-col justify-center items-center gap-2'>
 									<Button>{checkout}</Button>
-									<Link href={URL_home}>
+									<Link href={URL_catalog}>
 										<Button>{continueShopping}</Button>
 									</Link>
 								</div>
@@ -80,7 +74,7 @@ const CartItems: React.FC = () => {
 					) : (
 						<div className='flex justify-center items-center gap-3 h-[80vh] w-full flex-col'>
 							<span>{cartEmpty}</span>
-							<Link href={URL_home}>
+							<Link href={URL_catalog}>
 								<Button>{continueShopping}</Button>
 							</Link>
 						</div>

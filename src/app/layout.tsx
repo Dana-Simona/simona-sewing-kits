@@ -3,8 +3,8 @@ import './globals.css';
 import QueryProvider from './_providers/QueryProviders';
 
 export const metadata = {
-	title: 'Simona Sewing Kits',
-	description: 'Simona Sewing Kits',
+	title: 'Dana\'s project',
+	description: 'Dana Simone Usher',
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {

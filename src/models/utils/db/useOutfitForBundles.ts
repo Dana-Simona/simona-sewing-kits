@@ -1,16 +1,11 @@
 import axios from 'axios';
 
 import { useQuery } from '@tanstack/react-query';
-import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
-import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 import {
 	OutfitLayer,
 	OutfitLayersParser,
@@ -21,7 +16,7 @@ import {
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
 
 const useOutfitForBundles = (outfitId: string) => {
-	return useQuery<ShopItemsBundle[], Error>({
+	return useQuery<Bundle[], Error>({
 		queryKey: ['outfit-for-bundles', outfitId],
 		queryFn: async () => {
 			const outfitLayersResponse = await axios.post('/api/db-get', {
@@ -40,15 +35,15 @@ const useOutfitForBundles = (outfitId: string) => {
 				},
 			});
 
-			const kitIds = (variationsResponse.data as OutfitVariations[]).map(
+			const itemIds = (variationsResponse.data as OutfitVariations[]).map(
 				(variant) => variant[OutfitVariationsParser.ITEM_ID]
 			);
 
 			const bundlesResponse = await axios.post('/api/db-get', {
-				table: TableNames.SHOP_ITEM_BUNDLES,
+				table: TableNames.BUNDLES,
 				where: {
-					[ShopItemsBundleParser.ITEM_IDS_PER_COLOR]: {
-						$overlap: kitIds,
+					[BundleParser.ITEM_IDS_PER_COLOR]: {
+						$overlap: itemIds,
 					},
 				},
 			});

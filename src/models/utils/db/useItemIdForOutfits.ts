@@ -12,13 +12,13 @@ import {
 	OutfitVariationsParser,
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
 
-const useKitIdsForOutfits = (kitIds: string[]) => {
+const useItemIdsForOutfits = (itemIds: string[]) => {
 	return useQuery<Outfit[], Error>({
-		queryKey: ['kit-for-outfit', kitIds],
+		queryKey: ['kit-for-outfit', itemIds],
 		queryFn: async () => {
 			const variantsResponse = await axios.post('/api/db-get', {
 				table: TableNames.OUTFIT_VARIATIONS,
-				where: { [OutfitVariationsParser.ITEM_ID]: kitIds },
+				where: { [OutfitVariationsParser.ITEM_ID]: itemIds },
 			});
 
 			const variationIds = (
@@ -53,4 +53,4 @@ const useKitIdsForOutfits = (kitIds: string[]) => {
 	});
 };
 
-export default useKitIdsForOutfits;
+export default useItemIdsForOutfits;

@@ -1,14 +1,14 @@
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 interface Props {
-	product: ShopItemsBundle;
+	product: Bundle;
 }
 
 const CardTitle: React.FC<Props> = ({ product }) => {
-	const title = product[ShopItemsBundleParser.TITLE];
+	const title = product[BundleParser.TITLE];
 	const ellipsisTitle = title.slice(0, 15);
 	return (
 		<div

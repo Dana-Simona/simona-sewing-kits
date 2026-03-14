@@ -2,17 +2,17 @@ import { uniqueId } from 'lodash';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import useKit from '@/models/utils/db/useKit';
+import useItem from '@/models/utils/db/useItem';
 import { Layer } from '@/models/interfaces/layer';
 import useGetData from '@/models/utils/db/useGetData';
 import useOutfitForBundles from '@/models/utils/db/useOutfitForBundles';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { garmentTypeToLayerTypeParser } from '@/models/enums/garmentTypes';
-import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { ItemParser } from '@/models/interfaces/dbInterfaces/item';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 import {
 	OutfitLayer,
 	OutfitLayersParser,
@@ -23,7 +23,7 @@ import {
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
 
 const useOutfitBuilder = () => {
-	const kitId = useParams()?.kitId?.[0];
+	const itemId = useParams()?.itemId?.[0];
 	const outfitIdFromUrl = useParams()?.outfitId?.[0] as string;
 
 	const { data: outfitLayersFromUrl } = useGetData<OutfitLayer>(
@@ -40,33 +40,33 @@ const useOutfitBuilder = () => {
 		(outfit) => outfit[OutfitLayersParser.VARIATION_ID]
 	);
 
-	const { data: kitFromUrl } = useKit(kitId);
-	const { data: bundleFromKit } = useGetData<ShopItemsBundle>(
-		TableNames.SHOP_ITEM_BUNDLES,
+	const { data: itemFromUrl } = useItem(itemId);
+	const { data: bundleFromItem } = useGetData<Bundle>(
+		TableNames.BUNDLES,
 		{
 			where: {
-				[ShopItemsBundleParser.ID]:
-					kitFromUrl?.[SewingKitItemParser.BUNDLE_ID],
+				[BundleParser.ID]:
+					itemFromUrl?.[ItemParser.BUNDLE_ID],
 			},
-			returnFields: [ShopItemsBundleParser.TAGS],
-			enabled: !!kitFromUrl,
+			returnFields: [BundleParser.TAGS],
+			enabled: !!itemFromUrl,
 		}
 	);
 
-	const kitType =
-		bundleFromKit[0]?.[ShopItemsBundleParser.TAGS]?.[
-			ShopItemsBundleParser.TYPE
+	const itemType =
+		bundleFromItem[0]?.[BundleParser.TAGS]?.[
+			BundleParser.TYPE
 		];
-	const kitFirstVariation =
-		kitFromUrl?.[SewingKitItemParser.OUTFIT_VARIATIONS_IDS]?.[0];
+	const itemFirstVariation =
+		itemFromUrl?.[ItemParser.OUTFIT_VARIATIONS_IDS]?.[0];
 
 	const defaultLayer: Layer | undefined =
-		!!kitId && !!kitFirstVariation
+		!!itemId && !!itemFirstVariation
 			? {
-					category: garmentTypeToLayerTypeParser(kitType),
-					itemId: kitId,
+					category: garmentTypeToLayerTypeParser(itemType),
+					itemId: itemId,
 					layerId: uniqueId(),
-					variationId: kitFirstVariation,
+					variationId: itemFirstVariation,
 					zIndex: 1,
 			  }
 			: undefined;
@@ -92,26 +92,26 @@ const useOutfitBuilder = () => {
 		if (outfitIdFromUrl) {
 			const layersFromUrl = variationIdsFromUrl.map(
 				(variantId, index) => {
-					const correspondingKitId = outfitVariationFromUrl.find(
+					const correspondingItemId = outfitVariationFromUrl.find(
 						(variation) =>
 							variation[OutfitVariationsParser.ID] === variantId
 					)?.[OutfitVariationsParser.ITEM_ID];
 
-					const correspondingBundle = correspondingKitId
+					const correspondingBundle = correspondingItemId
 						? bundlesFromOutfitId?.find((bundle) =>
 								bundle[
-									ShopItemsBundleParser.ITEM_IDS_PER_COLOR
-								]?.includes(correspondingKitId)
+									BundleParser.ITEM_IDS_PER_COLOR
+								]?.includes(correspondingItemId)
 						  )
 						: undefined;
 
 					return {
 						category: garmentTypeToLayerTypeParser(
-							correspondingBundle?.[ShopItemsBundleParser.TAGS]?.[
-								ShopItemsBundleParser.TYPE
+							correspondingBundle?.[BundleParser.TAGS]?.[
+								BundleParser.TYPE
 							]
 						),
-						itemId: correspondingKitId || '',
+						itemId: correspondingItemId || '',
 						layerId: uniqueId(),
 						zIndex: variationIdsFromUrl.length - index,
 						variationId: variantId,

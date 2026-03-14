@@ -4,36 +4,36 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import { cn } from '@/lib/utils';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 interface Props {
-	bundle: ShopItemsBundle;
-	kits: SewingKitItem[];
+	bundle: Bundle;
+	items: Item[];
 	setShownImageSrc: Dispatch<SetStateAction<string>>;
 	shownImageSrc: string;
 }
 
 const ViewGallery: React.FC<Props> = ({
 	bundle,
-	kits,
+	items,
 	setShownImageSrc,
 	shownImageSrc,
 }) => {
 	const [srcs, setSrcs] = useState<string[]>(
-		bundle[ShopItemsBundleParser.ADDITIONAL_IMAGES_SRC] ?? []
+		bundle[BundleParser.ADDITIONAL_IMAGES_SRC] ?? []
 	);
 
 	useEffect(() => {
-		kits.forEach((kit) => {
-			setSrcs((prev) => uniq([kit[SewingKitItemParser.SRC], ...prev]));
+		items.forEach((item) => {
+			setSrcs((prev) => uniq([item[ItemParser.SRC], ...prev]));
 		});
-	}, [kits]);
+	}, [items]);
 
 	return (
 		<div className='p-2 ring-2 ring-primary-color/50 rounded-3xl laptop:w-[10vw] laptop:min-w-32 flex justify-center laptop:h-fit'>

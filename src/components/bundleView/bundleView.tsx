@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { ArrowLeftIcon } from 'lucide-react';
 
-import { URL_home } from '@/models/utils/urlPaths';
-import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import { URL_catalog } from '@/models/utils/urlPaths';
+import { BundleParser } from '@/models/interfaces/dbInterfaces/bundle';
 
 import ViewPrice from './viewPrice';
 import ViewColors from './viewColors';
@@ -13,26 +13,21 @@ import ViewItem from './viewItem/viewItem';
 import ViewSize from './viewSize/viewSize';
 import useBundleView from './useBundleView';
 import ViewBackground from './viewBackground';
-import ViewTools from './viewTools/viewTools';
 import ViewDescription from './viewDescription';
 import BundleActions from './pcBundleActions/pcBundleActions';
 
 const BundleView: React.FC = () => {
 	const {
 		bundle,
-		kits,
+		items,
 		shownImageSrc,
-		selectedKit,
+		selectedItems,
 		selectedSize,
-		selectedTools,
 		calcPrice,
 		isLoading,
-		tools,
 		setShownImageSrc,
-		setSelectedKit,
+		setSelectedItems,
 		setSelectedSize,
-		setSelectedTools,
-		setAddedToolPrice,
 	} = useBundleView();
 
 	return (
@@ -44,7 +39,7 @@ const BundleView: React.FC = () => {
 					<div className='mb-32 items-center justify-center overflow-hidden'>
 						<ViewBackground shownImageSrc={shownImageSrc} />
 						<Link
-							href={URL_home}
+							href={URL_catalog}
 							className='absolute mt-10 ml-10 -top-8 -left-8 laptop:top-10 laptop:left-0'
 						>
 							<Button className='rounded-full' variant={'secondary'}>
@@ -57,29 +52,28 @@ const BundleView: React.FC = () => {
 									bundle={bundle}
 									shownImageSrc={shownImageSrc}
 									setShownImageSrc={setShownImageSrc}
-									kits={kits}
-									selectedKit={selectedKit}
-									setSelectedKit={setSelectedKit}
+									items={items}
+									selectedItems={selectedItems}
+									setSelectedItems={setSelectedItems}
 									className='laptop:col-span-3 laptop:m-0'
 								/>
 								<div className='px-15 py-5 flex flex-col gap-5 w-full laptop:col-span-2 laptop:mt-30 pc:mt-0'>
 									<ViewDescription
 										description={
 											bundle[
-												ShopItemsBundleParser
+												BundleParser
 													.DESCRIPTION
 											]
 										}
 									/>
 									<ViewSize
-										bundle={bundle}
 										setSelectedSize={setSelectedSize}
 									/>
 									<ViewColors
 										layout='plain'
-										kits={kits}
-										selectedKit={selectedKit}
-										setSelectedKit={setSelectedKit}
+										items={items}
+										selectedItems={selectedItems}
+										setSelectedItems={setSelectedItems}
 										setShownImageSrc={setShownImageSrc}
 										itemClassName='size-13'
 									/>
@@ -91,15 +85,8 @@ const BundleView: React.FC = () => {
 								<BundleActions
 									calculatedPrice={calcPrice}
 									bundle={bundle}
-									selectedKit={selectedKit}
+									selectedItem={selectedItems}
 									selectedSize={selectedSize}
-									selectedTools={selectedTools}
-								/>
-								<ViewTools
-									selectedTools={selectedTools}
-									setSelectedTools={setSelectedTools}
-									setAddedToolPrice={setAddedToolPrice}
-									tools={tools}
 								/>
 							</div>
 						</div>

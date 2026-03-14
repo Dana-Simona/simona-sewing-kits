@@ -7,20 +7,20 @@ import ButtonShine from '@/commons/animations/buttonShine';
 import ConfettiBurst from '@/commons/confetti/confettiBurst';
 import useLikeButton from '@/components/browse/items/useLikeButton';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 const addToFavorites = 'Add to favorites';
 
 interface Props {
-	selectedKit: SewingKitItem;
+	selectedItem: Item;
 }
 
-const LikeActionButton: React.FC<Props> = ({ selectedKit }) => {
+const LikeActionButton: React.FC<Props> = ({ selectedItem }) => {
 	const { isLiked, handleLike } = useLikeButton({
-		product: selectedKit,
-		productIdKey: SewingKitItemParser.ID,
+		product: selectedItem,
+		productIdKey: ItemParser.ID,
 	});
 
 	const MotionHeart = motion(Heart);

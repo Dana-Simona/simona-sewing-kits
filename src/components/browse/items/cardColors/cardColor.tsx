@@ -1,44 +1,38 @@
 import { Dispatch, SetStateAction } from 'react';
 
 import { cn } from '@/lib/utils';
+import { Item } from '@/models/interfaces/dbInterfaces/item';
 import { ParseColorSwatchToClass } from '@/models/enums/colors';
-import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
 
 interface Props {
-	kit: SewingKitItem;
-	setDisplayedKit: Dispatch<SetStateAction<SewingKitItem>>;
+	item: Item;
+	setDisplayedItem: Dispatch<SetStateAction<Item>>;
 	isSelected: boolean;
 	onClick?: () => void;
 	className?: string;
 }
 
 const CardColor: React.FC<Props> = ({
-	kit,
-	setDisplayedKit,
+	item,
+	setDisplayedItem,
 	isSelected,
 	onClick,
 	className,
 }) => {
 	const handleClick = () => {
-		setDisplayedKit(kit);
+		setDisplayedItem(item);
 		onClick && onClick();
 	};
 
 	return (
 		<button
 			className={cn(
-				ParseColorSwatchToClass[kit.color],
+				ParseColorSwatchToClass[item.color],
 				'size-[10vw] rounded-full colorSwatchHover aspect-square pc:size-12',
 				'laptop:size-[5vw] pc:size-[3.5vw]',
 				isSelected && 'colorSwatchSelected',
-				className
+				className,
 			)}
-			style={{
-				backgroundColor: kit[SewingKitItemParser.CUSTOM_HEX],
-			}}
 			onClick={handleClick}
 		/>
 	);

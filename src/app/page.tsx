@@ -4,7 +4,7 @@ import PhoneAction from '@/components/home/actions/phoneAction';
 import PCActions from '@/components/home/actions/pcActions/pcActions';
 import TitleBackground from '@/components/home/signs/title/titleBackground';
 
-const secondaryTitle = 'Sewing Kits';
+const secondaryTitle = 'Portfolio piece';
 const loggedUser = 'Guest';
 
 const Home: React.FC = () => {
@@ -18,7 +18,7 @@ const Home: React.FC = () => {
 				<TitleBackground />
 				<AnimatedModel />
 				<TitleBackground foreground />
-				<span className='absolute top-32 -left-16 -rotate-90 z-40 text-5xl text-white font-secondary drop-shadow-glow select-none'>
+				<span className='absolute top-38 -left-25 -rotate-90 z-40 text-5xl text-white font-secondary drop-shadow-glow select-none'>
 					{secondaryTitle}
 				</span>
 				<span className='absolute bottom-20 right-0 -rotate-90 z-40 text-5xl text-white font-secondary drop-shadow-glow select-none'>

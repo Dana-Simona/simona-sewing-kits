@@ -1,7 +1,7 @@
 import {
 	URL_exploreOutfits,
-	URL_favorite_kits,
-	URL_home,
+	URL_favorites,
+	URL_catalog,
 } from '@/models/utils/urlPaths';
 
 import HeaderAction from './header action/headerAction';
@@ -9,8 +9,8 @@ import { HeaderActionType } from './headerActionsType';
 
 const actions: HeaderActionType[] = [
 	{
-		title: 'Sewing kits',
-		linkSrc: URL_home,
+		title: 'Explore',
+		linkSrc: URL_catalog,
 	},
 	{
 		title: 'Outfits',
@@ -18,7 +18,7 @@ const actions: HeaderActionType[] = [
 	},
 	{
 		title: 'favorites',
-		linkSrc: URL_favorite_kits,
+		linkSrc: URL_favorites,
 	},
 ];
 

@@ -2,11 +2,11 @@
 import { Dispatch, SetStateAction } from 'react';
 
 import { cn } from '@/lib/utils';
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { Item } from '@/models/interfaces/dbInterfaces/item';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 import ViewTitle from '../viewTitle';
 import ViewColors from '../viewColors';
@@ -15,21 +15,21 @@ import ViewPicture from '../viewPicture';
 
 interface Props {
 	shownImageSrc: string;
-	kits: SewingKitItem[];
-	bundle: ShopItemsBundle;
-	selectedKit: SewingKitItem;
+	items: Item[];
+	bundle: Bundle;
+	selectedItems: Item;
 	setShownImageSrc: Dispatch<SetStateAction<string>>;
-	setSelectedKit: Dispatch<SetStateAction<SewingKitItem>>;
+	setSelectedItems: Dispatch<SetStateAction<Item>>;
 	className?: string;
 }
 
 const ViewItem: React.FC<Props> = ({
 	bundle,
 	shownImageSrc,
-	kits,
+	items,
 	setShownImageSrc,
-	selectedKit,
-	setSelectedKit,
+	selectedItems,
+	setSelectedItems,
 	className,
 }) => {
 	return (
@@ -39,14 +39,14 @@ const ViewItem: React.FC<Props> = ({
 				className
 			)}
 		>
-			<ViewTitle title={bundle[ShopItemsBundleParser.TITLE]} />
+			<ViewTitle title={bundle[BundleParser.TITLE]} />
 			<div className='contents laptop:flex laptop:flex-row-reverse w-full laptop:gap-4'>
 				<div className='flex flex-col'>
 					<ViewColors
 						layout='circleDeco'
-						kits={kits}
-						selectedKit={selectedKit}
-						setSelectedKit={setSelectedKit}
+						items={items}
+						selectedItems={selectedItems}
+						setSelectedItems={setSelectedItems}
 						setShownImageSrc={setShownImageSrc}
 					>
 						<ViewPicture shownImageSrc={shownImageSrc} />
@@ -54,7 +54,7 @@ const ViewItem: React.FC<Props> = ({
 				</div>
 				<ViewGallery
 					bundle={bundle}
-					kits={kits}
+					items={items}
 					setShownImageSrc={setShownImageSrc}
 					shownImageSrc={shownImageSrc}
 				/>

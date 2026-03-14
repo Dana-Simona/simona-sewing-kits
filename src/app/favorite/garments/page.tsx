@@ -2,7 +2,7 @@ import PcHeader from '@/commons/header/pcHeader/pcHeader';
 import PhoneFooter from '@/commons/phoneFooter/phoneFooter';
 import FavoritesPage from '@/components/favorites/favoritesPage';
 
-const FavoriteKits: React.FC = () => {
+const FavoriteGarments: React.FC = () => {
 	return (
 		<div className='flex flex-col'>
 			<PcHeader />
@@ -12,4 +12,4 @@ const FavoriteKits: React.FC = () => {
 	);
 };
 
-export default FavoriteKits;
+export default FavoriteGarments;

@@ -14,15 +14,15 @@ import BundleCard from '@/components/browse/items/bundleCard';
 import CustomCatalog from '@/commons/customCatalog/customCatalog';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
-const title = 'All sewing kits';
+const title = 'All Garments';
 
 const Browse: React.FC = () => {
 	const [types, setTypes] = useState<GarmentTypes[]>([]);
@@ -30,24 +30,24 @@ const Browse: React.FC = () => {
 	const [colors, setColors] = useState<BasicColors[]>([]);
 	const [isModest, setIsModest] = useState<boolean>(false);
 
-	const { data: filteredKitIds } = useGetData<SewingKitItem>(
-		TableNames.SEWING_KIT_ITEMS,
+	const { data: filteredItemIds } = useGetData<Item>(
+		TableNames.ITEMS,
 		{
 			where: {
-				...(colors?.length && { [SewingKitItemParser.COLOR]: colors }),
+				...(colors?.length && { [ItemParser.COLOR]: colors }),
 				...(styles?.length && {
-					[SewingKitItemParser.STYLE_TAGS]: styles,
+					[ItemParser.STYLE_TAGS]: styles,
 				}),
 			},
-			returnFields: [SewingKitItemParser.ID],
+			returnFields: [ItemParser.ID],
 		}
 	);
 
-	const mappedKitIds = filteredKitIds.map(
-		(kit) => kit[SewingKitItemParser.ID]
+	const mappedItemIds = filteredItemIds.map(
+		(item) => item[ItemParser.ID]
 	);
 
-	const handleBundleCard = (bundle: ShopItemsBundle): React.ReactElement => {
+	const handleBundleCard = (bundle: Bundle): React.ReactElement => {
 		return (
 			<BundleCard
 				bundle={bundle}
@@ -76,14 +76,14 @@ const Browse: React.FC = () => {
 				setColors={setColors}
 			/>
 			<CustomCatalog
-				fetchFromTable={TableNames.SHOP_ITEM_BUNDLES}
+				fetchFromTable={TableNames.BUNDLES}
 				whereClause={{
-					[ShopItemsBundleParser.TAGS]: {
-						[ShopItemsBundleParser.TYPE]: types,
-						[ShopItemsBundleParser.IS_MODEST]: isModest,
+					[BundleParser.TAGS]: {
+						[BundleParser.TYPE]: types,
+						[BundleParser.IS_MODEST]: isModest,
 					},
-					[ShopItemsBundleParser.ITEM_IDS_PER_COLOR]: {
-						$overlap: mappedKitIds,
+					[BundleParser.ITEM_IDS_PER_COLOR]: {
+						$overlap: mappedItemIds,
 					},
 				}}
 				renderCard={handleBundleCard}

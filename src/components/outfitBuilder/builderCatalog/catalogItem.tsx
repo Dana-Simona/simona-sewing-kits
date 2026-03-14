@@ -3,12 +3,11 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { cn } from '@/lib/utils';
 import { Layer } from '@/models/interfaces/layer';
-import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import {
 	OutfitVariations,
 	OutfitVariationsParser,
@@ -16,7 +15,7 @@ import {
 import useManualGetData from '@/models/utils/db/useManualGetData';
 
 interface Props {
-	kit: SewingKitItem;
+	item: Item;
 	activeLayer: Layer | undefined;
 	setActiveLayer: Dispatch<SetStateAction<Layer | undefined>>;
 	setLayers: Dispatch<SetStateAction<Layer[]>>;
@@ -24,7 +23,7 @@ interface Props {
 }
 
 const CatalogItem: React.FC<Props> = ({
-	kit,
+	item,
 	setActiveLayer,
 	activeLayer,
 	setLayers,
@@ -37,7 +36,7 @@ const CatalogItem: React.FC<Props> = ({
 	const handleClickItem = async () => {
 		const outfitVariations = await getData({
 			where: {
-				[OutfitVariationsParser.ITEM_ID]: kit[SewingKitItemParser.ID],
+				[OutfitVariationsParser.ITEM_ID]: item[ItemParser.ID],
 			},
 			returnFields: [OutfitVariationsParser.ID],
 		});
@@ -47,7 +46,7 @@ const CatalogItem: React.FC<Props> = ({
 
 		const updatedLayer: Layer | undefined = activeLayer && {
 			...activeLayer,
-			itemId: kit[SewingKitItemParser.ID],
+			itemId: item[ItemParser.ID],
 			variationId:
 				outfitVariations[0]?.[OutfitVariationsParser.ID] || null,
 		};
@@ -66,11 +65,11 @@ const CatalogItem: React.FC<Props> = ({
 		<img
 			className={cn(
 				'card',
-				kit[SewingKitItemParser.ID] === activeLayer?.itemId &&
+				item[ItemParser.ID] === activeLayer?.itemId &&
 					'ring-4 shadow-lg'
 			)}
-			src={kit[SewingKitItemParser.SRC]}
-			key={kit[SewingKitItemParser.ID]}
+			src={item[ItemParser.SRC]}
+			key={item[ItemParser.ID]}
 			onClick={handleClickItem}
 		/>
 	);

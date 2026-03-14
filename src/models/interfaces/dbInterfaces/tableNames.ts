@@ -5,7 +5,6 @@ export enum TableNames {
 	OUTFIT_LAYERS = 'outfit_layers',
 	OUTFIT_VARIATIONS = 'outfit_variations',
 	OUTFITS = 'outfits',
-	SEWING_KIT_ITEMS = 'sewing_kit_items',
-	SHOP_ITEM_BUNDLES = 'shop_item_bundles',
-	TOOLS = 'tools',
+	ITEMS = 'items',
+	BUNDLES = 'bundles',
 }

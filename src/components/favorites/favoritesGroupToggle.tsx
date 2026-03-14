@@ -13,7 +13,7 @@ import {
 import Favorites from './favorites';
 
 enum TabGroups {
-	kits = 'kits',
+	items = 'items',
 	outfits = 'outfits',
 }
 

@@ -1,91 +1,68 @@
 import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
-import useGetData from '@/models/utils/db/useGetData';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-import useBundleWithKits from '@/models/utils/db/useBundleWithKits';
-import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
-import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
-import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
-import { ShopItemsBundleParser } from '@/models/interfaces/dbInterfaces/shopItemBundle';
+import useBundleWithItems from '@/models/utils/db/useBundleWithItems';
+import calculateItemPrice from '@/models/utils/commonFunctions/calculateItemPrice';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 import { AddToCartProps } from './pcBundleActions/pcBundleActions';
 
 const useBundleView = () => {
 	const bundleId = useParams()?.bundleId as string;
-	const { data: bundlesAndKits, isLoading } = useBundleWithKits(bundleId);
-	const { data: tools } = useGetData<Tools>(TableNames.TOOLS, {
-		where: {
-			[ToolsParser.ID]:
-				bundlesAndKits?.bundle?.[ShopItemsBundleParser.TOOLS_ID_NEEDED],
-			[ToolsParser.IS_NEGOTIABLE]: true,
-		},
-		returnFields: [
-			ToolsParser.ID,
-			ToolsParser.IN_STOCK,
-			ToolsParser.MARKUP_PRICE,
-			ToolsParser.SRC,
-			ToolsParser.TITLE,
-		],
-	});
+	const { data: bundlesAndItems, isLoading } = useBundleWithItems(bundleId);
 
 	const [shownImageSrc, setShownImageSrc] = useState<string>('');
-	const [selectedKit, setSelectedKit] = useState<SewingKitItem>(
-		bundlesAndKits?.kits?.[0]
+	const [selectedItems, setSelectedItems] = useState<Item>(
+		bundlesAndItems?.items?.[0]
 	);
 	const [selectedSize, setSelectedSize] = useState<string>('m');
-	const [selectedTools, setSelectedTools] = useState<Tools[]>([]);
 
 	const [addedToolPrice, setAddedToolPrice] = useState<number>(0);
 	const [calcPrice, setCalcPrice] = useState<number>(0);
 
 	useEffect(() => {
-		setSelectedKit(bundlesAndKits?.kits?.[0]);
-	}, [bundlesAndKits?.bundle]);
+		setSelectedItems(bundlesAndItems?.items?.[0]);
+	}, [bundlesAndItems?.bundle]);
 
 	useEffect(() => {
 		setShownImageSrc(
-			bundlesAndKits?.kits?.[0]?.[SewingKitItemParser.SRC] ?? ''
+			bundlesAndItems?.items?.[0]?.[ItemParser.SRC] ?? ''
 		);
-	}, [bundlesAndKits?.kits]);
+	}, [bundlesAndItems?.items]);
 
 	useEffect(() => {
-		if (bundlesAndKits?.bundle) {
+		if (bundlesAndItems?.bundle) {
 			const priceWithTools =
-				calculateKitPrice(selectedSize, bundlesAndKits?.bundle) +
+				calculateItemPrice(selectedSize, bundlesAndItems?.bundle) +
 				addedToolPrice;
 
 			setCalcPrice(priceWithTools);
 
 			const dataForFooter: AddToCartProps = {
 				calculatedPrice: priceWithTools,
-				selectedKit,
-				bundle: bundlesAndKits?.bundle,
+				selectedItem: selectedItems,
+				bundle: bundlesAndItems?.bundle,
 				selectedSize,
-				selectedTools,
 			};
 			emitter.emit('footerBundleData', dataForFooter);
 		}
-	}, [selectedSize, bundlesAndKits?.bundle, selectedTools, selectedKit]);
+	}, [selectedSize, bundlesAndItems?.bundle, selectedItems]);
 
 	return {
-		bundle: bundlesAndKits?.bundle,
-		kits: bundlesAndKits?.kits,
+		bundle: bundlesAndItems?.bundle,
+		items: bundlesAndItems?.items,
 		shownImageSrc,
-		selectedKit,
+		selectedItems,
 		selectedSize,
-		selectedTools,
 		calcPrice,
 		isLoading,
-		tools,
 		setShownImageSrc,
-		setSelectedKit,
+		setSelectedItems,
 		setSelectedSize,
-		setSelectedTools,
 		setAddedToolPrice,
 	};
 };

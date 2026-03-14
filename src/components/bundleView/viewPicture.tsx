@@ -10,7 +10,6 @@ const ViewPicture: React.FC<Props> = ({ shownImageSrc }) => {
 			{shownImageSrc && (
 				<motion.img
 					src={shownImageSrc}
-					layoutId={shownImageSrc} //TODO: fix transition animation
 					className='shadow-2xl card'
 				/>
 			)}

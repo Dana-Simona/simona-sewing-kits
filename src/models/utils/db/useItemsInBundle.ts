@@ -2,17 +2,17 @@ import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
-const useKitsInBundle = (bundleId: string) => {
-	const result = useQuery<SewingKitItem[], Error>({
-		queryKey: ['kits-in-bundle', bundleId],
+const useItemsInBundle = (bundleId: string) => {
+	const result = useQuery<Item[], Error>({
+		queryKey: ['items-in-bundle', bundleId],
 		queryFn: async () => {
 			const response = await axios.post('/api/db-get', {
-				table: TableNames.SEWING_KIT_ITEMS,
-				where: { [SewingKitItemParser.BUNDLE_ID]: bundleId },
+				table: TableNames.ITEMS,
+				where: { [ItemParser.BUNDLE_ID]: bundleId },
 			});
 			return response.data;
 		},
@@ -25,4 +25,4 @@ const useKitsInBundle = (bundleId: string) => {
 	};
 };
 
-export default useKitsInBundle;
+export default useItemsInBundle;

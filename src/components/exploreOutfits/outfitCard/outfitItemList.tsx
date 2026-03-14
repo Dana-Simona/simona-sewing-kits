@@ -6,13 +6,13 @@ import {
 	OutfitVariationsParser,
 } from '@/models/interfaces/dbInterfaces/outfitVariations';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 import OutfitItem from './outfitItem';
 
@@ -21,30 +21,30 @@ interface Props {
 }
 
 const OutfitItemList: React.FC<Props> = ({ variations }) => {
-	const kitIds = variations?.map(
+	const itemIds = variations?.map(
 		(variation) => variation[OutfitVariationsParser.ITEM_ID]
 	);
-	const { data: bundleIdsFromKits } = useGetData<SewingKitItem>(
-		TableNames.SEWING_KIT_ITEMS,
+	const { data: bundleIdsFromItems } = useGetData<Item>(
+		TableNames.ITEMS,
 		{
 			where: {
-				[SewingKitItemParser.ID]: kitIds,
+				[ItemParser.ID]: itemIds,
 			},
-			returnFields: [SewingKitItemParser.BUNDLE_ID],
+			returnFields: [ItemParser.BUNDLE_ID],
 		}
 	);
 
-	const bundleIds = bundleIdsFromKits.map(
-		(bundleId) => bundleId[SewingKitItemParser.BUNDLE_ID]
+	const bundleIds = bundleIdsFromItems.map(
+		(bundleId) => bundleId[ItemParser.BUNDLE_ID]
 	);
 
-	const { data: bundles } = useGetData<ShopItemsBundle>(
-		TableNames.SHOP_ITEM_BUNDLES,
+	const { data: bundles } = useGetData<Bundle>(
+		TableNames.BUNDLES,
 		{
-			where: { [ShopItemsBundleParser.ID]: bundleIds },
+			where: { [BundleParser.ID]: bundleIds },
 			returnFields: [
-				ShopItemsBundleParser.ID,
-				ShopItemsBundleParser.TITLE,
+				BundleParser.ID,
+				BundleParser.TITLE,
 			],
 		}
 	);
@@ -53,7 +53,7 @@ const OutfitItemList: React.FC<Props> = ({ variations }) => {
 		<div className='flex flex-col justify-center gap-3 col-span-1'>
 			{bundleIds.map((bundleId, index) => {
 				const correspondingBundle = bundles?.find(
-					(bundle) => bundle[ShopItemsBundleParser.ID] === bundleId
+					(bundle) => bundle[BundleParser.ID] === bundleId
 				);
 				return (
 					<>
@@ -62,7 +62,7 @@ const OutfitItemList: React.FC<Props> = ({ variations }) => {
 								bundle={correspondingBundle}
 								key={
 									correspondingBundle[
-										ShopItemsBundleParser.ID
+										BundleParser.ID
 									] + index
 								}
 							/>

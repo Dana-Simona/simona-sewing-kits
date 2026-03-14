@@ -3,25 +3,22 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { URL_cart } from '@/models/utils/urlPaths';
-import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import CheckoutItem from '@/commons/checkoutItem/checkoutItem';
-import { SewingKitItem } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import { Item } from '@/models/interfaces/dbInterfaces/item';
 import { DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const addedToCart = 'Added to your cart';
 
 interface Props {
 	calculatedPrice: number;
-	selectedKit: SewingKitItem;
+	selectedItem: Item;
 	selectedSize: string;
-	selectedTools: Tools[];
 }
 
 const CartConfirmation: React.FC<Props> = ({
 	calculatedPrice,
-	selectedKit,
+	selectedItem,
 	selectedSize,
-	selectedTools,
 }) => {
 	return (
 		<DialogContent
@@ -32,17 +29,11 @@ const CartConfirmation: React.FC<Props> = ({
 				{addedToCart}
 			</DialogTitle>
 			<CheckoutItem
-				kit={{
-					selectedKit: selectedKit,
+				item={{
+					selectedItem: selectedItem,
 					selectedSize: selectedSize,
 				}}
 			/>
-			{selectedTools.map((tool) => (
-				<CheckoutItem
-					tool={tool}
-					key={tool[ToolsParser.ID]}
-				/>
-			))}
 			<span>{calculatedPrice}$</span>
 			<Link
 				href={URL_cart}

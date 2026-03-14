@@ -6,9 +6,9 @@ import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { User, UsersParser } from '@/models/interfaces/dbInterfaces/user';
 import { Outfit, OutfitParser } from '@/models/interfaces/dbInterfaces/outfit';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 import NoFavoritesFound from './noFavoritesFound';
 import OutfitCard from '../exploreOutfits/outfitCard/outfitCard';
@@ -28,21 +28,21 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 			where: { [OutfitParser.ID]: userFavorites },
 		});
 
-	const { data: favoriteKits, isLoading: isKitsLoading } =
-		useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS, {
-			where: { [SewingKitItemParser.ID]: userFavorites },
+	const { data: favoriteItem, isLoading: isGarmentsLoading } =
+		useGetData<Item>(TableNames.ITEMS, {
+			where: { [ItemParser.ID]: userFavorites },
 		});
 
-	const mappedFavKitIds = favoriteKits.map(
-		(kit) => kit[SewingKitItemParser.ID]
+	const mappedFavItemIds = favoriteItem.map(
+		(item) => item[ItemParser.ID]
 	);
 
 	const mappedFavOutfitIds = favoriteOutfits.map(
 		(outfit) => outfit[OutfitParser.ID]
 	);
 
-	const renderKitCard = (kit: SewingKitItem): React.ReactElement => {
-		return <Favorite kit={kit} />;
+	const renderItemCard = (item: Item): React.ReactElement => {
+		return <Favorite item={item} />;
 	};
 
 	const renderOutfitCard = (outfit: Outfit): React.ReactElement => {
@@ -74,16 +74,16 @@ const Favorites: React.FC<Props> = ({ isOutfits }) => {
 						)}
 					</div>
 				)
-			) : isKitsLoading ? (
-				<span>sewing kits are loading</span>
+			) : isGarmentsLoading ? (
+				<span>Items are loading</span>
 			) : (
 				<div className='flex flex-col p-10 gap-10'>
-					{favoriteKits.length > 0 ? (
+					{favoriteItem.length > 0 ? (
 						<CustomCatalog
-							fetchFromTable={TableNames.SEWING_KIT_ITEMS}
-							renderCard={renderKitCard}
+							fetchFromTable={TableNames.ITEMS}
+							renderCard={renderItemCard}
 							whereClause={{
-								[SewingKitItemParser.ID]: mappedFavKitIds,
+								[ItemParser.ID]: mappedFavItemIds,
 							}}
 						/>
 					) : (

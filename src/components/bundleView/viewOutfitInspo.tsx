@@ -2,30 +2,30 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { URL_outfitBuilder_byKitId } from '@/models/utils/urlPaths';
-import useKitIdsForOutfits from '@/models/utils/db/useKitIdForOutfits';
+import { URL_outfitBuilder_byItemId } from '@/models/utils/urlPaths';
+import useItemIdsForOutfits from '@/models/utils/db/useItemIdForOutfits';
 import {
-	ShopItemsBundle,
-	ShopItemsBundleParser,
-} from '@/models/interfaces/dbInterfaces/shopItemBundle';
+	Bundle,
+	BundleParser,
+} from '@/models/interfaces/dbInterfaces/bundle';
 
 import OutfitsCatalog from '../exploreOutfits/outfitsCatalog';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 const outfitInspoTitle = 'Outfit inspo';
 const createYourOwnOutfit = 'Crate your own outfit';
 
 interface Props {
-	bundle: ShopItemsBundle;
-	selectedKit: SewingKitItem;
+	bundle: Bundle;
+	selectedItem: Item;
 }
 
-const ViewOutfitInspo: React.FC<Props> = ({ bundle, selectedKit }) => {
-	const kitIds: string[] = bundle[ShopItemsBundleParser.ITEM_IDS_PER_COLOR];
-	const { data: outfits } = useKitIdsForOutfits(kitIds);
+const ViewOutfitInspo: React.FC<Props> = ({ bundle, selectedItem }) => {
+	const itemIds: string[] = bundle[BundleParser.ITEM_IDS_PER_COLOR];
+	const { data: outfits } = useItemIdsForOutfits(itemIds);
 
 	return (
 		<div className='flex flex-col items-center w-full gap-10'>
@@ -38,9 +38,9 @@ const ViewOutfitInspo: React.FC<Props> = ({ bundle, selectedKit }) => {
 				</h3>
 				<Link
 					href={
-						URL_outfitBuilder_byKitId +
+						URL_outfitBuilder_byItemId +
 						'/' +
-						selectedKit?.[SewingKitItemParser.ID]
+						selectedItem?.[ItemParser.ID]
 					}
 				>
 					<Button>+ {createYourOwnOutfit}</Button>
@@ -48,10 +48,11 @@ const ViewOutfitInspo: React.FC<Props> = ({ bundle, selectedKit }) => {
 			</div>
 			<div className='w-full'>
 				{!!outfits ? (
-					<OutfitsCatalog
-						outfits={outfits}
-						title={outfitInspoTitle}
-					/>
+					<></>
+					// <OutfitsCatalog
+					// 	outfits={outfits}
+					// 	title={outfitInspoTitle}
+					// />
 				) : (
 					<span>
 						No one designed an outfit for this piece yet, Be the

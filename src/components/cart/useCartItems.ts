@@ -4,56 +4,36 @@ import { useEffect, useState } from 'react';
 import useGetData from '@/models/utils/db/useGetData';
 import { TableNames } from '@/models/interfaces/dbInterfaces/tableNames';
 import { emitter } from '@/models/utils/eventEmitter/emitter';
-import { Tools, ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 const useCartItems = () => {
-	const [cartKits, setCartKits] = useState<LocalStorageCart[]>([]);
+	const [cartItems, setCartItems] = useState<LocalStorageCart[]>([]);
 	const [cartTools, setCartTools] = useState<LocalStorageCart[]>([]);
 	const [totalPrice, setTotalPrice] = useState<number>(0);
 
-	const cartKitsIds = cartKits
-		? cartKits.map((cartKit) => cartKit.itemId)
+	const cartItemsIds = cartItems
+		? cartItems.map((cartItem) => cartItem.itemId)
 		: [];
-	const cartToolsIds = cartTools
-		? cartTools.map((cartTool) => cartTool.itemId)
-		: [];
+		//TODO: check if necessary
+	// const cartToolsIds = cartTools
+	// 	? cartTools.map((cartTool) => cartTool.itemId)
+	// 	: [];
 
 	const {
-		data: fullKits,
-		isLoading: isKitsLoading,
-		refetch: refetchKits,
-	} = useGetData<SewingKitItem>(TableNames.SEWING_KIT_ITEMS, {
-		where: { [SewingKitItemParser.ID]: cartKitsIds },
+		data: fullItems,
+		isLoading: isItemsLoading,
+		refetch: refetchItems,
+	} = useGetData<Item>(TableNames.ITEMS, {
+		where: { [ItemParser.ID]: cartItemsIds },
 	});
-	const { data: tools, refetch: refetchTools } = useGetData<Tools>(
-		TableNames.TOOLS,
-		{
-			where: {
-				[ToolsParser.ID]: cartToolsIds,
-				[ToolsParser.IS_NEGOTIABLE]: true,
-			},
-			returnFields: [
-				ToolsParser.ID,
-				ToolsParser.IN_STOCK,
-				ToolsParser.MARKUP_PRICE,
-				ToolsParser.SRC,
-				ToolsParser.TITLE,
-			],
-		}
-	);
 
 	useEffect(() => {
-		refetchTools();
-	}, [cartTools]);
-
-	useEffect(() => {
-		refetchKits();
-	}, [cartKits]);
+		refetchItems();
+	}, [cartItems]);
 
 	useEffect(() => {
 		const updateOnLocalStorageChange = () => {
@@ -61,12 +41,12 @@ const useCartItems = () => {
 			const cartItems: LocalStorageCart[] =
 				localStorageCart && JSON.parse(localStorageCart);
 
-			const findCartKits: LocalStorageCart[] =
+			const findCartItems: LocalStorageCart[] =
 				cartItems && cartItems.filter((item) => item.color);
 			const findCartTools: LocalStorageCart[] =
 				cartItems && cartItems?.filter((item) => !item.color);
 
-			setCartKits(findCartKits);
+			setCartItems(findCartItems);
 			setCartTools(findCartTools);
 		};
 
@@ -85,29 +65,28 @@ const useCartItems = () => {
 	}, []);
 
 	useEffect(() => {
-		if (fullKits) {
+		if (fullItems) {
 			emitter.emit('footerCartData', totalPrice);
 		}
-		if (!!cartKits.length || !!cartTools.length) {
-			const kitsPrice = cartKits.reduce((accumulator, cartKit) => {
-				return accumulator + cartKit.price;
+		if (!!cartItems.length || !!cartTools.length) {
+			const itemsPrice = cartItems.reduce((accumulator, cartItem) => {
+				return accumulator + cartItem.price;
 			}, 0);
 			const toolsPrice = cartTools.reduce(
 				(accumulator, cartTool) => accumulator + cartTool.price,
 				0
 			);
 
-			setTotalPrice(Math.round((kitsPrice + toolsPrice) * 100) / 100);
+			setTotalPrice(Math.round((itemsPrice + toolsPrice) * 100) / 100);
 		}
-	}, [fullKits, cartKits, cartTools]);
+	}, [fullItems, cartItems, cartTools]);
 
 	return {
-		cartKits,
+		cartItems,
 		cartTools,
-		kits: fullKits,
-		tools,
+		items: fullItems,
 		totalPrice,
-		isKitsLoading,
+		isItemsLoading,
 	};
 };
 

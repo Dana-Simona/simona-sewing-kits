@@ -9,10 +9,9 @@ import CartButtonAnimation from './cartButtonAnimation';
 
 import ButtonShine from '@/commons/animations/buttonShine';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
-import { ToolsParser } from '@/models/interfaces/dbInterfaces/tools';
 import { LocalStorageCart } from '@/models/interfaces/localStorageCart';
-import calculateKitPrice from '@/models/utils/commonFunctions/calculateKitPrice';
-import { SewingKitItemParser } from '@/models/interfaces/dbInterfaces/sewingKitItem';
+import calculateItemPrice from '@/models/utils/commonFunctions/calculateItemPrice';
+import { ItemParser } from '@/models/interfaces/dbInterfaces/item';
 
 const addToCart = 'Add to cart';
 
@@ -29,25 +28,18 @@ const handleAddToCart = (addItemsToCart: LocalStorageCart[]) => {
 const CartActionButton: React.FC<AddToCartProps> = ({
 	bundle,
 	calculatedPrice,
-	selectedKit,
+	selectedItem,
 	selectedSize,
-	selectedTools,
 }) => {
 	const itemsToAddToCart: LocalStorageCart[] = [
 		{
-			itemId: selectedKit?.[SewingKitItemParser.ID],
-			color: selectedKit?.[SewingKitItemParser.COLOR],
+			itemId: selectedItem?.[ItemParser.ID],
+			color: selectedItem?.[ItemParser.COLOR],
 			size: selectedSize,
-			price: calculateKitPrice(selectedSize, bundle),
+			price: calculateItemPrice(selectedSize, bundle),
 		},
 	];
 
-	const toolsToAddToCart: LocalStorageCart[] = selectedTools.map((tool) => ({
-		itemId: tool[ToolsParser.ID],
-		price: tool[ToolsParser.MARKUP_PRICE],
-	}));
-
-	const fullAddedToCart = [...itemsToAddToCart, ...toolsToAddToCart];
 	const [isAdded, setIsAdded] = useState<boolean>(false);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -57,7 +49,7 @@ const CartActionButton: React.FC<AddToCartProps> = ({
 			return;
 		};
 
-		handleAddToCart(fullAddedToCart);
+		handleAddToCart(itemsToAddToCart);
 
 		const timer = setTimeout(() => {
 			setIsOpen(true);
@@ -96,9 +88,8 @@ const CartActionButton: React.FC<AddToCartProps> = ({
 			</DialogTrigger>
 			<CartConfirmation
 				calculatedPrice={calculatedPrice}
-				selectedKit={selectedKit}
+				selectedItem={selectedItem}
 				selectedSize={selectedSize}
-				selectedTools={selectedTools}
 			/>
 		</Dialog>
 	);

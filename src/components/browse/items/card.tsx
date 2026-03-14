@@ -1,16 +1,16 @@
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
 import { URL_bundlePagePrefix } from '@/models/utils/urlPaths';
 import {
-	SewingKitItem,
-	SewingKitItemParser,
-} from '@/models/interfaces/dbInterfaces/sewingKitItem';
-import { motion } from 'framer-motion';
+	Item,
+	ItemParser,
+} from '@/models/interfaces/dbInterfaces/item';
 
 interface Props {
 	bundleId: string;
-	displayedKit: SewingKitItem | string;
+	displayedItem: Item | string;
 	titleComponent?: React.ReactElement;
 	footerComponent?: React.ReactElement;
 	className?: string;
@@ -18,16 +18,15 @@ interface Props {
 
 const Card: React.FC<Props> = ({
 	bundleId,
-	displayedKit,
+	displayedItem,
 	className,
 	footerComponent,
 	titleComponent,
 }) => {
 	const shownSrc =
-		typeof displayedKit === 'string'
-			? displayedKit
-			: displayedKit?.[SewingKitItemParser.SRC];
-
+		typeof displayedItem === 'string'
+			? displayedItem
+			: displayedItem?.[ItemParser.SRC];
 
 	return (
 		<div className='w-full relative flex flex-col justify-center items-center overflow-hidden'>
@@ -43,7 +42,6 @@ const Card: React.FC<Props> = ({
 				>
 					<motion.img
 						src={shownSrc}
-						layoutId={shownSrc}
 						className={cn('shadow-2xl card', className)}
 					/>
 				</Link>

@@ -9,7 +9,7 @@ import { HeaderActionType } from '../headerActions/headerActionsType';
 const actions: HeaderActionType[] = [
 	{
 		title: 'home',
-		linkSrc: '/sewingKits',
+		linkSrc: '/browse',
 		icon: <HomeIcon />,
 	},
 	{
